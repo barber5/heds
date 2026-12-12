@@ -19,23 +19,33 @@ Phase 2 Forensic Serum Proteomics Audit & Cross-Platform Reconciliation for hEDS
    - Exact direction & effect-size comparison across all 63 shared proteins (Complement, ECM, Coagulation, Hemolysis).
 
 Outputs saved to:
-  /Users/rickbarber/.gemini/antigravity/brain/23bb1ff1-4824-480d-ad65-f002bbc27f75/scratch/heds/phase2_proteomics_audit.json
+  --out-dir / phase2_proteomics_audit.json (default: results/phase2_proteomics_audit.json)
 """
 
+import argparse
 import json
 import math
 import os
 import re
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, ttest_ind, pearsonr, spearmanr, fisher_exact
 import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
 
-OUT_JSON = "/Users/rickbarber/.gemini/antigravity/brain/23bb1ff1-4824-480d-ad65-f002bbc27f75/scratch/heds/phase2_proteomics_audit.json"
+def _resolve_defaults():
+    script_dir = Path(__file__).resolve().parent
+    if (script_dir.parent / "data" / "italy_olink").exists():
+        return script_dir.parent / "data", script_dir.parent / "results"
+    if (script_dir / "data" / "heds_proteomics").exists():
+        return script_dir / "data" / "heds_proteomics", script_dir.parent / "heds_repo" / "results"
+    return Path("data"), Path("results")
 
-PXD_DIR = "forge3d_bio/data/heds_proteomics/pxd062941"
-OLINK_DIR = "forge3d_bio/data/heds_proteomics/italy_olink"
+_DEF_DATA, _DEF_OUT = _resolve_defaults()
+OUT_JSON = str(_DEF_OUT / "phase2_proteomics_audit.json")
+PXD_DIR = str(_DEF_DATA / "pxd062941")
+OLINK_DIR = str(_DEF_DATA / "italy_olink")
 
 COMPLEMENT_GENES = {
     "C1QA", "C1QB", "C1QC", "C1R", "C1S", "C2", "C3", "C4A", "C4B", "C4BPA", "C4BPB",
@@ -500,18 +510,27 @@ def audit_olink():
     }
 
 def main():
+    global OUT_JSON, PXD_DIR, OLINK_DIR
+    ap = argparse.ArgumentParser(description="Portable V3 Serum Proteomics Audit (Cinquina Olink + Griggs PXD062941)")
+    ap.add_argument("--data-dir", type=Path, default=_DEF_DATA, help="Directory containing italy_olink/ and pxd062941/")
+    ap.add_argument("--out-dir", type=Path, default=_DEF_OUT, help="Directory to write phase2_proteomics_audit.json")
+    args = ap.parse_args()
+    PXD_DIR = str(args.data_dir / "pxd062941")
+    OLINK_DIR = str(args.data_dir / "italy_olink")
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    OUT_JSON = str(args.out_dir / "phase2_proteomics_audit.json")
+
     n_full = parse_norris_report(os.path.join(PXD_DIR, "Norris_Report_full.tsv"), "FULL_35v32")
     n_nop2 = parse_norris_report(os.path.join(PXD_DIR, "Norris_Report_noplate2.tsv"), "NOPLATE2_26v27")
     ol = audit_olink()
 
-    # Cross-platform 63-protein reconciliation (Norris FULL & NOPLATE2 vs Olink ALL & Hemo-Adjusted)
+    # Cross-platform 53-protein reconciliation (2x2: Full & NoPlate2 MS vs Olink Unadjusted & Index-Adjusted)
     print("\n============================================================")
     print("=== AUDIT 3: CROSS-PLATFORM RECONCILIATION (US MS x OLINK) ===")
     print("============================================================")
     ndf = n_full["proteins_df"].copy()
     ndf2 = n_nop2["proteins_df"].copy()
     odf = ol["olink_df"].copy()
-    # Deduplicate by gene symbol (keep lowest p / primary assay if duplicated across panels)
     ndf_g = ndf.sort_values("welch_p").drop_duplicates("gene").set_index("gene")
     ndf2_g = ndf2.sort_values("welch_p").drop_duplicates("gene").set_index("gene")
     odf_g = odf.sort_values("ols_p_unadj").drop_duplicates("gene").set_index("gene")
@@ -522,29 +541,38 @@ def main():
         nr = ndf_g.loc[g]
         orr = odf_g.loc[g]
         nr2 = ndf2_g.loc[g] if g in ndf2_g.index else None
+        nop2_g = float(nr2["hedges_g"]) if nr2 is not None else np.nan
         m_rows.append({
             "gene": g,
             "class": "Complement" if g in COMPLEMENT_GENES else ("Hemolysis" if g in HEMOLYSIS_GENES else ("ECM" if g in ECM_GENES else "Other")),
             "ms_log2fc": float(nr["log2fc"]), "ms_g": float(nr["hedges_g"]), "ms_p": float(nr["welch_p"]), "ms_adj_p": float(nr["adj_p"]) if pd.notna(nr["adj_p"]) else None,
-            "ms_nop2_g": float(nr2["hedges_g"]) if nr2 is not None else None,
+            "ms_nop2_g": float(nop2_g) if np.isfinite(nop2_g) else None,
             "ms_nop2_p": float(nr2["welch_p"]) if nr2 is not None else None,
             "ol_b_unadj": float(orr["ols_b_unadj"]), "ol_g": float(orr["hedges_g"]), "ol_p_unadj": float(orr["ols_p_unadj"]),
             "ol_b_adj": float(orr["ols_b_hemo_adj"]), "ol_p_adj": float(orr["ols_p_hemo_adj"]), "ol_q_adj": float(orr["ols_q_hemo_adj"]),
             "ol_r_hemo_c": float(orr["r_hemo_ctrl"]),
-            "same_dir_unadj": bool((nr["hedges_g"] * orr["hedges_g"]) > 0),
-            "same_dir_adj": bool((nr["hedges_g"] * orr["ols_b_hemo_adj"]) > 0),
+            "same_dir_full_unadj": bool((nr["hedges_g"] * orr["hedges_g"]) > 0),
+            "same_dir_full_adj": bool((nr["hedges_g"] * orr["ols_b_hemo_adj"]) > 0),
+            "same_dir_nop2_unadj": bool((nop2_g * orr["hedges_g"]) > 0) if np.isfinite(nop2_g) else None,
+            "same_dir_nop2_adj": bool((nop2_g * orr["ols_b_hemo_adj"]) > 0) if np.isfinite(nop2_g) else None,
         })
     mdf = pd.DataFrame(m_rows)
-    r_unadj, p_unadj = spearmanr(mdf["ms_g"], mdf["ol_g"])
-    r_adj, p_adj = spearmanr(mdf["ms_g"], mdf["ol_b_adj"])
-    print(f"Shared quantified proteins (MS >=70% x Olink QC): n = {len(mdf)}")
-    print(f"  Cross-platform Spearman r (Unadjusted): r = {r_unadj:+.3f} (p = {p_unadj:.3f}) | Same direction: {mdf['same_dir_unadj'].sum()}/{len(mdf)}")
-    print(f"  Cross-platform Spearman r (Hemo-Adj)  : r = {r_adj:+.3f} (p = {p_adj:.3f}) | Same direction: {mdf['same_dir_adj'].sum()}/{len(mdf)}")
-    print("\n  Key shared proteins (Complement, Hemolysis, ECM, or nominal p<0.05 in either platform):")
-    sub_show = mdf[(mdf["class"] != "Other") | (mdf["ms_p"] < 0.05) | (mdf["ol_p_unadj"] < 0.05) | (mdf["ol_p_adj"] < 0.05)].sort_values(["class", "ol_p_adj"])
-    for _, r in sub_show.iterrows():
-        print(f"    [{r['class']:<10s}] {r['gene']:<10s} | MS g={r['ms_g']:+.2f} (p={r['ms_p']:.2e}) | "
-              f"OL unadj_g={r['ol_g']:+.2f} (p={r['ol_p_unadj']:.2e}) | OL_ADJ b={r['ol_b_adj']:+.3f} (p={r['ol_p_adj']:.2e}) | dir={'SAME' if r['same_dir_unadj'] else 'OPP '}")
+    r_fu, p_fu = spearmanr(mdf["ms_g"], mdf["ol_g"])
+    r_fa, p_fa = spearmanr(mdf["ms_g"], mdf["ol_b_adj"])
+    mdf_n2 = mdf.dropna(subset=["ms_nop2_g"])
+    r_nu, p_nu = spearmanr(mdf_n2["ms_nop2_g"], mdf_n2["ol_g"])
+    r_na, p_na = spearmanr(mdf_n2["ms_nop2_g"], mdf_n2["ol_b_adj"])
+    ecm_df = mdf[mdf["class"] == "ECM"]
+    ecm_n2 = mdf_n2[mdf_n2["class"] == "ECM"]
+    sens_2x2 = {
+        "full_unadj": {"n_shared": len(mdf), "same_dir": int(mdf["same_dir_full_unadj"].sum()), "ecm_same": int(ecm_df["same_dir_full_unadj"].sum()), "ecm_total": len(ecm_df), "spearman_r": round(float(r_fu), 4), "spearman_p": float(p_fu)},
+        "full_adj": {"n_shared": len(mdf), "same_dir": int(mdf["same_dir_full_adj"].sum()), "ecm_same": int(ecm_df["same_dir_full_adj"].sum()), "ecm_total": len(ecm_df), "spearman_r": round(float(r_fa), 4), "spearman_p": float(p_fa)},
+        "nop2_unadj": {"n_shared": len(mdf_n2), "same_dir": int(mdf_n2["same_dir_nop2_unadj"].sum()), "ecm_same": int(ecm_n2["same_dir_nop2_unadj"].sum()), "ecm_total": len(ecm_n2), "spearman_r": round(float(r_nu), 4), "spearman_p": float(p_nu)},
+        "nop2_adj": {"n_shared": len(mdf_n2), "same_dir": int(mdf_n2["same_dir_nop2_adj"].sum()), "ecm_same": int(ecm_n2["same_dir_nop2_adj"].sum()), "ecm_total": len(ecm_n2), "spearman_r": round(float(r_na), 4), "spearman_p": float(p_na)},
+    }
+    print(f"Shared quantified proteins (MS >=70% x Olink QC): n = {len(mdf)} (ECM = {len(ecm_df)})")
+    for k, v in sens_2x2.items():
+        print(f"  {k:12s}: Same sign = {v['same_dir']}/{v['n_shared']} | ECM = {v['ecm_same']}/{v['ecm_total']} | Spearman rho = {v['spearman_r']:+.4f} (p = {v['spearman_p']:.4g})")
 
     # Save structured JSON (convert DataFrames to records cleanly)
     out = {
@@ -556,10 +584,11 @@ def main():
         "olink_proteins": ol["olink_df"].to_dict(orient="records"),
         "shared_reconciliation": {
             "n_shared": len(mdf),
-            "spearman_r_unadj": float(r_unadj), "spearman_p_unadj": float(p_unadj),
-            "n_same_dir_unadj": int(mdf["same_dir_unadj"].sum()),
-            "spearman_r_hemo_adj": float(r_adj), "spearman_p_hemo_adj": float(p_adj),
-            "n_same_dir_hemo_adj": int(mdf["same_dir_adj"].sum()),
+            "spearman_r_unadj": float(r_fu), "spearman_p_unadj": float(p_fu),
+            "n_same_dir_unadj": int(mdf["same_dir_full_unadj"].sum()),
+            "spearman_r_hemo_adj": float(r_fa), "spearman_p_hemo_adj": float(p_fa),
+            "n_same_dir_hemo_adj": int(mdf["same_dir_full_adj"].sum()),
+            "sensitivity_2x2": sens_2x2,
             "rows": mdf.to_dict(orient="records"),
         },
     }

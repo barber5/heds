@@ -1,95 +1,232 @@
 #!/usr/bin/env python3
 """
-Independent Experimental Hemolysis Validation of Cinquina et al. (2026) Olink Serum DEPs
-against Candia et al. (2025, J Proteome Res, PMID: 40249843, OSF: 10.17605/OSF.IO/9RWSQ).
+V3 Portable Experimental Hemolysis Validation & 397-Protein Label-Free Weighted Score Audit
+for Cinquina et al. (Clin Proteomics 2026;23:20, PMID: 41794655, n = 352)
+against Candia et al. (J Proteome Res 2025;24(5):2517-2528, PMID: 40249843, OSF: 10.17605/OSF.IO/9RWSQ).
 
-Matches Cinquina et al. (2026) 424 QC-passed Olink Target 96 serum assays (MOESM5/MOESM8/MOESM4)
-to Candia et al. (2025) experimentally induced in-vitro hemolysis linear mixed-effects results
-(Olink_lme4_H.txt, 1,472 Olink Explore assays) by unique UniProt accession, excluding the three
-erythrocyte hemolysis index markers (CA1, CA2, BLVRB) to prevent circularity.
+Reproduces:
+  1. Protein-level match (41/45 = 91.1% Bonferroni; 42/45 = 93.3% FDR; 17/41 RBC_flag; ratio of
+     proportions 4.61x; Fisher OR 41.62) excluding CA1, CA2, BLVRB.
+  2. Exact 176-control intra-control correlations (fixing trailing whitespace on C5) across 400
+     matched unique UniProts and 397 strict 1:1 UniProt matches.
+  3. Independent label-free 397-protein Candia experimental weighted score (Hedges' g, HC3 95% CI,
+     control Spearman rho vs. 3-marker index, direct US vs. Italy case comparison, adjustment for
+     3-marker index, and QC-passing proband/control plate-adjusted sensitivity).
+  4. Exact 424-assay OLS (HC3 SEs, BH-FDR) for Pooled (65 -> 2) and Italy-only (14 -> 2) models,
+     exporting same-model coefficients and 95% CIs for dynamic figure rendering.
+
+Usage:
+  python3 scripts/audit_candia_hemolysis_validation.py --data-dir data --out-dir results
 """
 
 from pathlib import Path
+import argparse
 import json
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parent
-OLINK_DIR = ROOT / "data" / "heds_proteomics" / "italy_olink"
-CANDIA_FILE = ROOT / "data" / "heds_proteomics" / "candia_2025" / "Olink_lme4_H.txt"
-OUT_JSON = Path(
-    "/Users/rickbarber/.gemini/antigravity/brain/23bb1ff1-4824-480d-ad65-f002bbc27f75/scratch/heds/phase2_candia_validation.json"
-)
-OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-
 HEMOLYSIS_INDEX_GENES = {"CA1", "CA2", "BLVRB"}
 HEMOLYSIS_INDEX_UNIPROTS = {"P00915", "P00918", "P30043"}
 
 
-def load_cinquina_intra_control_hemolysis_r() -> pd.DataFrame:
-    """Compute intra-control Spearman correlation with (CA1, CA2, BLVRB) z-score index from MOESM4."""
-    raw = pd.read_excel(OLINK_DIR / "12014_2026_9588_MOESM4_ESM.xlsx", header=None)
-    # Row 3 has Assay names, Row 4 has Uniprot ID, Row 5 has OlinkID; rows 9+ include P/H/C samples
+def bh_fdr(pvals: np.ndarray) -> np.ndarray:
+    """Benjamini-Hochberg FDR adjustment preserving NaNs."""
+    p = np.asarray(pvals, dtype=float)
+    q = np.full_like(p, np.nan)
+    ok = np.isfinite(p)
+    pv = p[ok]
+    m = len(pv)
+    if m == 0:
+        return q
+    order = np.argsort(pv)
+    ranked = pv[order]
+    adj = ranked * m / np.arange(1, m + 1)
+    adj = np.minimum.accumulate(adj[::-1])[::-1]
+    adj = np.clip(adj, 0.0, 1.0)
+    out = np.empty_like(pv)
+    out[order] = adj
+    q[ok] = out
+    return q
+
+
+def hedges_g(a: np.ndarray, b: np.ndarray) -> float:
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    a = a[np.isfinite(a)]
+    b = b[np.isfinite(b)]
+    na, nb = len(a), len(b)
+    sp = np.sqrt(((na - 1) * np.var(a, ddof=1) + (nb - 1) * np.var(b, ddof=1)) / (na + nb - 2))
+    j = 1.0 - 3.0 / (4.0 * (na + nb) - 9.0)
+    return float(((np.mean(a) - np.mean(b)) / sp) * j)
+
+
+def ols_hc3(y: np.ndarray, X: np.ndarray):
+    """OLS with MacKinnon-White HC3 heteroskedasticity-consistent covariance."""
+    y = np.asarray(y, dtype=float)
+    X = np.asarray(X, dtype=float)
+    ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
+    y = y[ok]
+    X = X[ok]
+    n, k = X.shape
+    XtX_inv = np.linalg.pinv(X.T @ X)
+    beta = XtX_inv @ (X.T @ y)
+    resid = y - X @ beta
+    # Hat matrix diagonal h_ii
+    H_diag = np.einsum("ij,jk,ik->i", X, XtX_inv, X)
+    denom = np.maximum(1.0 - H_diag, 1e-8)
+    w = (resid / denom) ** 2
+    meat = X.T @ (X * w[:, None])
+    cov = XtX_inv @ meat @ XtX_inv
+    se = np.sqrt(np.maximum(np.diag(cov), 0.0))
+    tstat = beta / np.where(se > 0, se, np.nan)
+    df = max(n - k, 1)
+    # Normal-approximation z-test matching statsmodels OLS.fit(cov_type='HC3') default
+    pval = 2.0 * stats.norm.sf(np.abs(tstat))
+    ci_lo = beta - stats.norm.ppf(0.975) * se
+    ci_hi = beta + stats.norm.ppf(0.975) * se
+    return {
+        "n": int(n),
+        "df": int(df),
+        "beta": beta,
+        "se": se,
+        "t": tstat,
+        "p": pval,
+        "ci_lo": ci_lo,
+        "ci_hi": ci_hi,
+    }
+
+
+def load_olink_matrix_and_meta(olink_dir: Path):
+    """Load MOESM4 NPX matrix (all 352 participants with stripped IDs), panel QC flags, and MOESM6 demographics."""
+    raw = pd.read_excel(olink_dir / "12014_2026_9588_MOESM4_ESM.xlsx", header=None)
+    raw_panels = raw.iloc[2, 1:].astype(str).str.strip().values
     raw_assays = raw.iloc[3, 1:].astype(str).str.strip().values
     raw_uniprots = raw.iloc[4, 1:].astype(str).str.strip().values
-    raw_olink_ids = raw.iloc[5, 1:].astype(str).str.strip().values
+    raw_oids = raw.iloc[5, 1:].astype(str).str.strip().values
 
-    # Keep only valid Olink assay columns (OID...)
-    col_mask = np.array([str(oid).startswith("OID") for oid in raw_olink_ids])
+    col_mask = np.array([str(x).startswith("OID") for x in raw_oids])
     assays = raw_assays[col_mask]
     uniprots = raw_uniprots[col_mask]
-    olink_ids = raw_olink_ids[col_mask]
+    oids = raw_oids[col_mask]
+    panels = raw_panels[col_mask]
 
-    # Find sample rows (P1..P88, H1..H88, C1..C176)
-    sample_mask = raw.iloc[:, 0].astype(str).str.match(r"^[PHC]\d+$")
+    # CRITICAL FIX: strip whitespace BEFORE regex match so 'C5 ' is retained (n = 352, 176 CTRLs)
+    first_col = raw.iloc[:, 0].astype(str).str.strip()
+    sample_mask = first_col.str.match(r"^[PHC]\d+$")
     samples = raw.loc[sample_mask].copy()
-    sample_ids = samples.iloc[:, 0].astype(str).str.strip().values
+    sids = first_col.loc[sample_mask].values
+    assert len(sids) == 352, f"Expected 352 participants, got {len(sids)}"
+    n_ctrl = sum(s.startswith("C") for s in sids)
+    assert n_ctrl == 176, f"Expected 176 controls, got {n_ctrl}"
+
+    # Extract assay NPX matrix
     mat = samples.iloc[:, 1:].loc[:, col_mask].apply(pd.to_numeric, errors="coerce").values
 
-    # Build DataFrame keyed by positional column index to stay safe against any duplicate OID
-    meta = pd.DataFrame({"col_idx": np.arange(len(olink_ids)), "Assay": assays, "UniProt": uniprots, "OlinkID": olink_ids})
-    ctrl_mask = np.array([s.startswith("C") for s in sample_ids])
+    # Extract Plate ID and QC Warning columns from non-OID metadata columns at right of MOESM4
+    non_oid_cols = np.where(~col_mask)[0] + 1
+    header_r3 = raw.iloc[3, non_oid_cols].astype(str).str.strip().values
+    plate_cols = [c for c, h in zip(non_oid_cols, header_r3) if "plate" in h.lower()]
+    qc_cols = [c for c, h in zip(non_oid_cols, header_r3) if "qc" in h.lower()]
 
-    hemo_cols = meta.loc[meta["UniProt"].isin(HEMOLYSIS_INDEX_UNIPROTS), "col_idx"].tolist()
-    assert len(hemo_cols) == 3, f"Expected 3 hemolysis markers, got {hemo_cols}"
+    plate_vals = samples.iloc[:, plate_cols[0]].astype(str).str.strip().values if plate_cols else np.array(["Unknown"] * len(sids))
+    if qc_cols:
+        qc_mat = samples.iloc[:, qc_cols].astype(str).apply(lambda col: col.str.strip().str.lower())
+        qc_all_pass = (qc_mat == "pass").all(axis=1).values
+    else:
+        qc_all_pass = np.ones(len(sids), dtype=bool)
 
-    # Standardize across all 352 participants (matching run_heds_proteomics_audit.py)
-    hemo_mat = mat[:, hemo_cols]
-    z_all = (hemo_mat - np.nanmean(hemo_mat, axis=0)) / np.nanstd(hemo_mat, axis=0, ddof=0)
-    hemo_idx_ctrl = np.nanmean(z_all[ctrl_mask, :], axis=1)
+    # Load MOESM6 clinical metadata (col 0 = PROBAND '+', col 2 = ID, col 4 = SEX, col 5 = REL, col 6 = AGE)
+    proband_map = {}
+    sex_map = {}
+    age_map = {}
+    m6_path = olink_dir / "12014_2026_9588_MOESM6_ESM.xls"
+    if m6_path.exists():
+        try:
+            m6_sheets = pd.read_excel(m6_path, sheet_name=None, header=None)
+            for sname, sdf in m6_sheets.items():
+                for _, row in sdf.iterrows():
+                    sid = str(row.iloc[2]).strip() if len(row) > 2 else ""
+                    if not pd.Series([sid]).str.match(r"^[PH]\d+$").iloc[0]:
+                        continue
+                    is_p = (str(row.iloc[0]).strip() == "+") or (str(row.iloc[5]).strip().upper() == "P")
+                    proband_map[sid] = is_p
+                    if len(row) > 4 and pd.notna(row.iloc[4]):
+                        sex_map[sid] = str(row.iloc[4]).strip().upper()
+                    if len(row) > 6 and pd.notna(row.iloc[6]):
+                        try:
+                            age_map[sid] = float(row.iloc[6])
+                        except Exception:
+                            pass
+        except Exception as exc:
+            print(f"Warning: could not parse MOESM6 ({exc}); proband subset unavailable.")
 
+    # Build participant metadata DataFrame (verified site mapping: P1-44/H1-44 = ITA, P45-88/H45-88 = USA, C1-176 = CTRL_ITA)
     rows = []
-    for _, r in meta.iterrows():
-        cidx = int(r["col_idx"])
-        vals = mat[ctrl_mask, cidx]
-        valid = (~np.isnan(vals)) & (~np.isnan(hemo_idx_ctrl))
-        rho, pval = stats.spearmanr(vals[valid], hemo_idx_ctrl[valid])
-        rows.append(
-            {
-                "OlinkID": r["OlinkID"],
-                "Assay_MOESM4": r["Assay"],
-                "UniProt": r["UniProt"],
-                "ctrl_hemo_spearman_r": float(rho),
-                "ctrl_hemo_spearman_p": float(pval),
-            }
-        )
-    return pd.DataFrame(rows).drop_duplicates("OlinkID", keep="first")
+    for i, sid in enumerate(sids):
+        num = int(sid[1:])
+        prefix = sid[0]
+        is_case = 0 if prefix == "C" else 1
+        dx = "CTRL" if prefix == "C" else ("hEDS" if prefix == "P" else "HSD")
+        site = "ITA" if (prefix == "C" or num <= 44) else "USA"
+        group = "CTRL_ITA" if prefix == "C" else f"CASE_{site}"
+        rows.append({
+            "sample_id": sid,
+            "is_case": is_case,
+            "dx": dx,
+            "site": site,
+            "group": group,
+            "plate": plate_vals[i],
+            "qc_all_pass": bool(qc_all_pass[i]),
+            "is_proband": bool(proband_map.get(sid, False)) if is_case == 1 else False,
+            "sex": sex_map.get(sid, ""),
+            "age": age_map.get(sid, np.nan),
+        })
+    pmeta = pd.DataFrame(rows)
+    ameta = pd.DataFrame({
+        "col_idx": np.arange(len(oids)),
+        "OlinkID": oids,
+        "Assay_MOESM4": assays,
+        "UniProt_MOESM4": uniprots,
+        "Panel_MOESM4": panels,
+    })
+    return mat, pmeta, ameta
+
+
+def resolve_default_paths():
+    """Resolve data and output directories cleanly whether run from repo root or workspace."""
+    script_dir = Path(__file__).resolve().parent
+    # Check repo-style layout first (scripts/../data, scripts/../results)
+    if (script_dir.parent / "data" / "italy_olink").exists():
+        return script_dir.parent / "data", script_dir.parent / "results"
+    # Workspace layout (forge3d_bio/data/heds_proteomics)
+    if (script_dir / "data" / "heds_proteomics").exists():
+        return script_dir / "data" / "heds_proteomics", script_dir.parent / "heds_repo" / "results"
+    return Path("data"), Path("results")
 
 
 def main():
-    # 1. Load Cinquina MOESM5 (424 QC-passed assays with UniProt IDs)
-    m5 = pd.read_excel(OLINK_DIR / "12014_2026_9588_MOESM5_ESM.xlsx", header=1)
-    m5.columns = [c.strip() for c in m5.columns]
-    m5["Assay"] = m5["Assay"].astype(str).str.strip()
-    m5["Official Protein symbol"] = m5["Official Protein symbol"].astype(str).str.strip()
-    m5["UniProt ID"] = m5["UniProt ID"].astype(str).str.strip()
-    m5["Olink ID"] = m5["Olink ID"].astype(str).str.strip()
-    assert len(m5) == 424, f"Expected 424 assays in MOESM5, got {len(m5)}"
+    def_data, def_out = resolve_default_paths()
+    ap = argparse.ArgumentParser(description="V3 Candia 2025 Experimental Hemolysis Validation & 397-Protein Score Audit")
+    ap.add_argument("--data-dir", type=Path, default=def_data, help="Directory containing italy_olink/ and candia_2025/")
+    ap.add_argument("--out-dir", type=Path, default=def_out, help="Directory to write phase2_candia_validation.json")
+    args = ap.parse_args()
 
-    # 2. Load Cinquina MOESM8 (176 Affected vs 176 Controls)
+    olink_dir = args.data_dir / "italy_olink"
+    candia_dir = args.data_dir / "candia_2025"
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    out_json = args.out_dir / "phase2_candia_validation.json"
+
+    # 1. Load MOESM4 (all 352 participants), MOESM5 (424 QC-passed assays), MOESM8 (176 vs 176 stats)
+    mat, pmeta, ameta = load_olink_matrix_and_meta(olink_dir)
+    m5 = pd.read_excel(olink_dir / "12014_2026_9588_MOESM5_ESM.xlsx", header=1)
+    m5.columns = [c.strip() for c in m5.columns]
+    for col in ["Assay", "Official Protein symbol", "UniProt ID", "Olink ID", "Olink Panel"]:
+        m5[col] = m5[col].astype(str).str.strip()
+    assert len(m5) == 424
+
     m8 = pd.read_excel(
-        OLINK_DIR / "12014_2026_9588_MOESM8_ESM.xlsx",
+        olink_dir / "12014_2026_9588_MOESM8_ESM.xlsx",
         sheet_name="176 Affected vs 176 Controls",
         header=1,
     )
@@ -97,79 +234,94 @@ def main():
     m8["Names.prot"] = m8["Names.prot"].astype(str).str.strip()
     m8["Official Gene symbol"] = m8["Official Gene symbol"].astype(str).str.strip()
     m8["Results"] = m8["Results"].astype(str).str.strip()
-    assert len(m8) == 424, f"Expected 424 rows in MOESM8, got {len(m8)}"
+    assert len(m8) == 424
 
-    # Merge MOESM5 and MOESM8 on Assay == Names.prot
     cinq = pd.merge(m5, m8, left_on="Assay", right_on="Names.prot", how="inner")
-    assert len(cinq) == 424, f"Merged MOESM5/MOESM8 count mismatch: {len(cinq)}"
-
-    # Add intra-control hemolysis Spearman r from MOESM4
-    ctrl_r = load_cinquina_intra_control_hemolysis_r()
-    cinq = pd.merge(cinq, ctrl_r[["OlinkID", "ctrl_hemo_spearman_r", "ctrl_hemo_spearman_p"]],
-                    left_on="Olink ID", right_on="OlinkID", how="left")
-
-    # Compute case-control median difference (median.1.Aff - median.2.CTRL)
     cinq["median_diff_aff_minus_ctrl"] = cinq["median.1.Aff"] - cinq["median.2.CTRL"]
+    # Link each of the 424 QC-passed assays to its exact column in MOESM4
+    ameta_u = ameta.drop_duplicates("OlinkID", keep="first")
+    cinq = pd.merge(cinq, ameta_u[["OlinkID", "col_idx"]], left_on="Olink ID", right_on="OlinkID", how="left")
+    assert cinq["col_idx"].notna().all(), "Some MOESM5 Olink IDs missing in MOESM4"
+    cinq["col_idx"] = cinq["col_idx"].astype(int)
 
-    # Verify published DEP counts in MOESM8
-    pub_counts = cinq["Results"].value_counts().to_dict()
-    print("Cinquina MOESM8 published Results counts:", pub_counts)
+    # 2. Compute 3-marker Erythrocyte Hemolysis Index (CA1, CA2, BLVRB) across all 352 participants
+    hemo_cols = ameta_u.loc[ameta_u["UniProt_MOESM4"].isin(HEMOLYSIS_INDEX_UNIPROTS), "col_idx"].tolist()
+    assert len(hemo_cols) == 3
+    hmat = mat[:, hemo_cols]
+    z_hemo = (hmat - np.nanmean(hmat, axis=0)) / np.nanstd(hmat, axis=0, ddof=0)
+    hemo_idx = np.nanmean(z_hemo, axis=1)
+    pmeta["hemo_idx"] = hemo_idx
 
-    # 3. Load Candia et al. (2025) Olink_lme4_H.txt (1,472 Olink Explore assays)
-    candia = pd.read_csv(CANDIA_FILE, sep="\t")
-    print(f"Loaded Candia Olink_lme4_H.txt: {len(candia)} assays, {candia['UniProt'].nunique()} unique UniProts")
+    # Compute intra-control Spearman and Pearson correlations with 3-marker index across all 176 controls
+    ctrl_mask = (pmeta["is_case"] == 0).values
+    ctrl_s_r, ctrl_s_p, ctrl_p_r, ctrl_p_p = [], [], [], []
+    for cidx in cinq["col_idx"].values:
+        vals = mat[ctrl_mask, cidx]
+        ok = np.isfinite(vals) & np.isfinite(hemo_idx[ctrl_mask])
+        sr, sp = stats.spearmanr(vals[ok], hemo_idx[ctrl_mask][ok])
+        pr, pp = stats.pearsonr(vals[ok], hemo_idx[ctrl_mask][ok])
+        ctrl_s_r.append(float(sr))
+        ctrl_s_p.append(float(sp))
+        ctrl_p_r.append(float(pr))
+        ctrl_p_p.append(float(pp))
+    cinq["ctrl_hemo_spearman_r"] = ctrl_s_r
+    cinq["ctrl_hemo_spearman_p"] = ctrl_s_p
+    cinq["ctrl_hemo_pearson_r"] = ctrl_p_r
+    cinq["ctrl_hemo_pearson_p"] = ctrl_p_p
 
-    # Candia Bonferroni threshold: p < 0.05 / 1472 (exact threshold reported in Candia et al. 2025)
+    # Verify exact intra-control correlation counts among the 69 published DEPs
+    pub69 = cinq[cinq["Results"].str.lower() == "significant"]
+    assert len(pub69) == 69
+    pub69_corr_counts = {
+        "pearson_abs_ge_030_total": int((pub69["ctrl_hemo_pearson_r"].abs() >= 0.30).sum()),
+        "pearson_pos_ge_030": int((pub69["ctrl_hemo_pearson_r"] >= 0.30).sum()),
+        "pearson_neg_le_m030": int((pub69["ctrl_hemo_pearson_r"] <= -0.30).sum()),
+        "pearson_abs_ge_050_total": int((pub69["ctrl_hemo_pearson_r"].abs() >= 0.50).sum()),
+        "pearson_pos_ge_050": int((pub69["ctrl_hemo_pearson_r"] >= 0.50).sum()),
+        "pearson_neg_le_m050": int((pub69["ctrl_hemo_pearson_r"] <= -0.50).sum()),
+    }
+
+    # 3. Load Candia et al. (2025) Olink_lme4_H.txt and Olink_lme4_H_RBC.txt
+    candia = pd.read_csv(candia_dir / "Olink_lme4_H.txt", sep="\t")
+    rbc_file = candia_dir / "Olink_lme4_H_RBC.txt"
+    if rbc_file.exists():
+        rbc_df = pd.read_csv(rbc_file, sep="\t")
+        rbc_df["RBC_flag_bool"] = rbc_df["RBC_flag"].astype(str).str.strip().str.upper() == "Y"
+        candia = pd.merge(candia, rbc_df[["OlinkID", "RBC_flag_bool"]], on="OlinkID", how="left")
+        candia["RBC_flag_bool"] = candia["RBC_flag_bool"].fillna(False)
+    else:
+        candia["RBC_flag_bool"] = False
+
     bonf_thresh = 0.05 / len(candia)
     candia["candia_sig_bonf_up"] = (candia["H"] > 0) & (candia["pval"] < bonf_thresh)
     candia["candia_sig_fdr_up"] = (candia["H"] > 0) & (candia["padj"] < 0.05)
 
-    # Check duplicates in Candia UniProt (multi-panel probes)
-    dup_uniprots = candia[candia.duplicated("UniProt", keep=False)]["UniProt"].unique()
-    print(f"Duplicate UniProt probes in Candia: {len(dup_uniprots)}")
-
-    # Aggregate Candia by unique UniProt (strictly deterministic: median H, min pval, any/all sig check)
-    # Also check strict 1:1 unique UniProt matching (excluding multi-panel UniProts) to see if counts differ
     candia_by_up = (
         candia.sort_values("pval")
         .groupby("UniProt", as_index=False)
         .agg(
             candia_n_probes=("OlinkID", "count"),
             candia_Assay=("Assay", "first"),
-            candia_H_best=("H", "first"),
             candia_H_mean=("H", "mean"),
+            candia_FT_mean=("FT", "mean"),
             candia_pval_min=("pval", "min"),
             candia_padj_min=("padj", "min"),
             candia_sig_bonf_up=("candia_sig_bonf_up", "any"),
             candia_sig_fdr_up=("candia_sig_fdr_up", "any"),
+            candia_rbc_flag=("RBC_flag_bool", "any"),
         )
     )
 
-    # Match Cinquina to Candia by UniProt ID
-    # Note: Check if any Cinquina assays have duplicate UniProts (e.g. CCL4 or multi-subunit assays with underscores)
     matched_all = pd.merge(cinq, candia_by_up, left_on="UniProt ID", right_on="UniProt", how="inner")
-    # Deduplicate by UniProt ID in Cinquina if any repeat exists
-    print(f"Matched Cinquina rows: {len(matched_all)}, unique UniProts: {matched_all['UniProt ID'].nunique()}")
-    dup_cinq = matched_all[matched_all.duplicated("UniProt ID", keep=False)][["Assay", "Official Protein symbol", "UniProt ID", "Results"]]
-    if len(dup_cinq) > 0:
-        print("Duplicate UniProts in Cinquina matched set:\n", dup_cinq)
-
-    # Exclude CA1, CA2, BLVRB to avoid circularity
-    matched_noci = matched_all[~matched_all["UniProt ID"].isin(HEMOLYSIS_INDEX_UNIPROTS)].copy()
-    print(f"Matched excluding CA1/CA2/BLVRB: {len(matched_noci)} assays ({matched_noci['UniProt ID'].nunique()} unique UniProts)")
-
-    # Categorize published DEPs using MOESM8 'Results' == 'Significant' + sign of median difference
-    is_sig = matched_noci["Results"].str.strip().str.lower() == "significant"
-    is_pub_up = is_sig & (matched_noci["median_diff_aff_minus_ctrl"] > 0)
-    is_pub_down = is_sig & (matched_noci["median_diff_aff_minus_ctrl"] < 0)
-    is_other_pos = (~is_sig) & (matched_noci["median_diff_aff_minus_ctrl"] > 0)
-    is_other_neg = (~is_sig) & (matched_noci["median_diff_aff_minus_ctrl"] <= 0)
+    u_all = matched_all.sort_values("p.value").drop_duplicates("UniProt ID", keep="first")
+    u_noci = u_all[~u_all["UniProt ID"].isin(HEMOLYSIS_INDEX_UNIPROTS)].copy()  # n = 400
+    u_strict = u_noci[u_noci["candia_n_probes"] == 1].copy()                   # n = 397 (strict 1:1)
 
     def summarize_group(df_sub, label):
         n = len(df_sub)
         n_bonf = int(df_sub["candia_sig_bonf_up"].sum())
         n_fdr = int(df_sub["candia_sig_fdr_up"].sum())
-        med_H = float(df_sub["candia_H_mean"].median()) if n else None
+        n_rbc_among_bonf = int((df_sub["candia_sig_bonf_up"] & df_sub["candia_rbc_flag"]).sum())
         return {
             "label": label,
             "n_matched": n,
@@ -177,54 +329,35 @@ def main():
             "candia_bonf_up_pct": round(100.0 * n_bonf / n, 2) if n else None,
             "candia_fdr_up_n": n_fdr,
             "candia_fdr_up_pct": round(100.0 * n_fdr / n, 2) if n else None,
-            "median_candia_H": round(med_H, 4) if med_H is not None else None,
+            "candia_bonf_up_with_rbc_flag": n_rbc_among_bonf,
+            "median_candia_H": round(float(df_sub["candia_H_mean"].median()), 4) if n else None,
         }
 
-    # Unique UniProt deduplication (all 400 matched unique UniProts excl. CA1/CA2/BLVRB)
-    u_noci = matched_noci.sort_values("p.value").drop_duplicates("UniProt ID", keep="first")
-    u_sig = u_noci["Results"].str.strip().str.lower() == "significant"
+    u_sig = u_noci["Results"].str.lower() == "significant"
     u_pub_up = u_noci[u_sig & (u_noci["median_diff_aff_minus_ctrl"] > 0)]
     u_pub_down = u_noci[u_sig & (u_noci["median_diff_aff_minus_ctrl"] < 0)]
     u_other_pos = u_noci[(~u_sig) & (u_noci["median_diff_aff_minus_ctrl"] > 0)]
     u_other_neg = u_noci[(~u_sig) & (u_noci["median_diff_aff_minus_ctrl"] <= 0)]
 
-    # Strict 1:1 unique UniProt matching (excluding the 3 multi-panel Candia probes, n = 397)
-    u_strict = u_noci[u_noci["candia_n_probes"] == 1].copy()
-    us_sig = u_strict["Results"].str.strip().str.lower() == "significant"
-    us_pub_up = u_strict[us_sig & (u_strict["median_diff_aff_minus_ctrl"] > 0)]
-    us_pub_down = u_strict[us_sig & (u_strict["median_diff_aff_minus_ctrl"] < 0)]
-    us_other_pos = u_strict[(~us_sig) & (u_strict["median_diff_aff_minus_ctrl"] > 0)]
-    us_other_neg = u_strict[(~us_sig) & (u_strict["median_diff_aff_minus_ctrl"] <= 0)]
-
     summary_unique = {
-        "published_up": summarize_group(u_pub_up, "Published hEDS/HSD increases (excl. CA1/CA2/BLVRB)"),
-        "other_positive": summarize_group(u_other_pos, "Other proteins with positive case-control median difference"),
+        "published_up": summarize_group(u_pub_up, "Published hEDS/HSD increases (excl. CA1, CA2, BLVRB)"),
+        "other_positive": summarize_group(u_other_pos, "Other positive case-control median differences"),
         "published_down": summarize_group(u_pub_down, "Published hEDS/HSD decreases"),
-        "other_negative": summarize_group(u_other_neg, "Other proteins with negative/zero case-control median difference"),
-    }
-    summary_strict_1to1 = {
-        "n_total": int(len(u_strict)),
-        "published_up": summarize_group(us_pub_up, "Published hEDS/HSD increases (strict 1:1 UniProt, excl. CA1/CA2/BLVRB)"),
-        "other_positive": summarize_group(us_other_pos, "Other proteins with positive median difference (strict 1:1)"),
-        "published_down": summarize_group(us_pub_down, "Published hEDS/HSD decreases (strict 1:1)"),
-        "other_negative": summarize_group(us_other_neg, "Other proteins with negative/zero median difference (strict 1:1)"),
+        "other_negative": summarize_group(u_other_neg, "Other negative/zero case-control median differences"),
     }
 
-    # Fisher's exact tests (Bonferroni & FDR): Published Up vs Other Positive; Published Up vs All Non-Pub-Up
-    # Unique UniProt level
+    p_up = summary_unique["published_up"]["candia_bonf_up_n"] / summary_unique["published_up"]["n_matched"]
+    p_pos = summary_unique["other_positive"]["candia_bonf_up_n"] / summary_unique["other_positive"]["n_matched"]
+    p_dn = summary_unique["published_down"]["candia_bonf_up_n"] / summary_unique["published_down"]["n_matched"]
+    prop_ratio_vs_pos = p_up / p_pos
+    prop_ratio_vs_down = p_up / p_dn
+
     or_bonf_vs_pos, p_bonf_vs_pos = stats.fisher_exact([
         [summary_unique["published_up"]["candia_bonf_up_n"],
          summary_unique["published_up"]["n_matched"] - summary_unique["published_up"]["candia_bonf_up_n"]],
         [summary_unique["other_positive"]["candia_bonf_up_n"],
          summary_unique["other_positive"]["n_matched"] - summary_unique["other_positive"]["candia_bonf_up_n"]],
     ])
-    or_fdr_vs_pos, p_fdr_vs_pos = stats.fisher_exact([
-        [summary_unique["published_up"]["candia_fdr_up_n"],
-         summary_unique["published_up"]["n_matched"] - summary_unique["published_up"]["candia_fdr_up_n"]],
-        [summary_unique["other_positive"]["candia_fdr_up_n"],
-         summary_unique["other_positive"]["n_matched"] - summary_unique["other_positive"]["candia_fdr_up_n"]],
-    ])
-
     or_bonf_vs_down, p_bonf_vs_down = stats.fisher_exact([
         [summary_unique["published_up"]["candia_bonf_up_n"],
          summary_unique["published_up"]["n_matched"] - summary_unique["published_up"]["candia_bonf_up_n"]],
@@ -232,89 +365,270 @@ def main():
          summary_unique["published_down"]["n_matched"] - summary_unique["published_down"]["candia_bonf_up_n"]],
     ])
 
-    # Cross-study Spearman rank correlation: Cinquina intra-control hemolysis r vs Candia experimental H slope
-    rho_r_H, p_r_H = stats.spearmanr(u_noci["ctrl_hemo_spearman_r"], u_noci["candia_H_mean"])
-    # Also Spearman correlation between Cinquina case-control median diff and Candia experimental H slope
-    rho_diff_H, p_diff_H = stats.spearmanr(u_noci["median_diff_aff_minus_ctrl"], u_noci["candia_H_mean"])
+    # Cross-study correlations (both n = 400 and strict 1:1 n = 397; both Spearman & Pearson intra-CTRL)
+    rho_400_s, p_400_s = stats.spearmanr(u_noci["ctrl_hemo_spearman_r"], u_noci["candia_H_mean"])
+    rho_397_s, p_397_s = stats.spearmanr(u_strict["ctrl_hemo_spearman_r"], u_strict["candia_H_mean"])
+    rho_397_p, p_397_p = stats.spearmanr(u_strict["ctrl_hemo_pearson_r"], u_strict["candia_H_mean"])
+    rho_diff_400, p_diff_400 = stats.spearmanr(u_noci["median_diff_aff_minus_ctrl"], u_noci["candia_H_mean"])
 
-    # Inspect key candidate biomarkers in Candia experimental hemolysis dataset
-    key_genes = ["MYOC", "CLEC10A", "CA14", "COMP", "THBS4", "CILP", "CHAD", "CRTAC1", "TNXB", "CA1", "CA2", "BLVRB"]
-    key_rows = []
-    for g in key_genes:
-        sub = matched_all[matched_all["Official Protein symbol"] == g]
-        if len(sub) == 0:
-            sub = matched_all[matched_all["Assay"] == g]
-        if len(sub) > 0:
-            r0 = sub.iloc[0]
-            key_rows.append({
-                "gene": g,
-                "UniProt": r0["UniProt ID"],
-                "cinquina_result": r0["Results"],
-                "cinquina_ctrl_hemo_r": round(float(r0["ctrl_hemo_spearman_r"]), 4),
-                "candia_H_slope": round(float(r0["candia_H_mean"]), 4),
-                "candia_pval": float(r0["candia_pval_min"]),
-                "candia_padj": float(r0["candia_padj_min"]),
-                "candia_sig_bonf_up": bool(r0["candia_sig_bonf_up"]),
-                "candia_sig_fdr_up": bool(r0["candia_sig_fdr_up"]),
+    # 4. INDEPENDENT 397-PROTEIN LABEL-FREE CANDIA WEIGHTED SCORE (no case labels used for selection/weights)
+    strict_cols = u_strict["col_idx"].values
+    w_H = u_strict["candia_H_mean"].values.astype(float)
+    w_FT = u_strict["candia_FT_mean"].values.astype(float)
+
+    sub_mat = mat[:, strict_cols].copy()
+    # Standardize each assay across all 352 participants (ddof=0 or ddof=1 identical up to const factor)
+    col_mean = np.nanmean(sub_mat, axis=0)
+    col_std = np.nanstd(sub_mat, axis=0, ddof=1)
+    z_sub = (sub_mat - col_mean) / np.where(col_std > 0, col_std, 1.0)
+    n_missing_z = int(np.isnan(z_sub).sum())
+    z_sub = np.where(np.isfinite(z_sub), z_sub, 0.0)
+
+    candia_w_score = (z_sub @ w_H) / np.sum(np.abs(w_H))
+    candia_ft_score = (z_sub @ w_FT) / np.sum(np.abs(w_FT))
+    pmeta["candia_w397"] = candia_w_score
+    pmeta["candia_ft397"] = candia_ft_score
+
+    rho_scores_ctrl, p_scores_ctrl = stats.spearmanr(
+        pmeta.loc[ctrl_mask, "hemo_idx"], pmeta.loc[ctrl_mask, "candia_w397"]
+    )
+
+    def compare_groups(df_sub, g1_mask, g0_mask, col):
+        v1 = df_sub.loc[g1_mask, col].values
+        v0 = df_sub.loc[g0_mask, col].values
+        y = np.concatenate([v1, v0])
+        x = np.concatenate([np.ones(len(v1)), np.zeros(len(v0))])
+        fit = ols_hc3(y, np.column_stack([np.ones(len(y)), x]))
+        mw_p = float(stats.mannwhitneyu(v1, v0, alternative="two-sided").pvalue)
+        return {
+            "n1": int(len(v1)),
+            "n0": int(len(v0)),
+            "hedges_g": round(hedges_g(v1, v0), 4),
+            "mean_diff": round(float(fit["beta"][1]), 4),
+            "hc3_se": round(float(fit["se"][1]), 4),
+            "hc3_ci_lo": round(float(fit["ci_lo"][1]), 4),
+            "hc3_ci_hi": round(float(fit["ci_hi"][1]), 4),
+            "hc3_p": float(fit["p"][1]),
+            "mw_p": mw_p,
+        }
+
+    m_ctrl = pmeta["group"] == "CTRL_ITA"
+    m_all_case = pmeta["is_case"] == 1
+    m_ita_case = pmeta["group"] == "CASE_ITA"
+    m_usa_case = pmeta["group"] == "CASE_USA"
+
+    score_comparisons = {}
+    for label, g1, g0 in [
+        ("all_cases_vs_controls", m_all_case, m_ctrl),
+        ("italy_cases_vs_controls", m_ita_case, m_ctrl),
+        ("us_cases_vs_controls", m_usa_case, m_ctrl),
+        ("us_vs_italy_cases", m_usa_case, m_ita_case),
+    ]:
+        score_comparisons[label] = {
+            "three_marker_index": compare_groups(pmeta, g1, g0, "hemo_idx"),
+            "candia_397_weighted": compare_groups(pmeta, g1, g0, "candia_w397"),
+            "candia_397_ft": compare_groups(pmeta, g1, g0, "candia_ft397"),
+        }
+
+    # Pooled 397-protein score adjusted for 3-marker index (HC3)
+    fit_w_adj3 = ols_hc3(
+        pmeta["candia_w397"].values,
+        np.column_stack([np.ones(len(pmeta)), pmeta["is_case"].values, pmeta["hemo_idx"].values]),
+    )
+
+    # Plate-adjusted sensitivity in QC-passing unrelated probands vs. QC-passing controls (143 vs 169)
+    qc_prob = pmeta[pmeta["qc_all_pass"] & ((pmeta["is_case"] == 0) | pmeta["is_proband"])].copy()
+    plate_dummies_p = pd.get_dummies(qc_prob["plate"], drop_first=True, dtype=float).values
+    X_qc_prob = np.column_stack([np.ones(len(qc_prob)), qc_prob["is_case"].values, plate_dummies_p])
+    fit_qc_prob_plate = ols_hc3(qc_prob["candia_w397"].values, X_qc_prob)
+
+    # Direct US vs. Italy cases adjusted for age, sex, and diagnosis (hEDS vs HSD)
+    cases_only = pmeta[pmeta["is_case"] == 1].copy()
+    cases_only["is_usa"] = (cases_only["site"] == "USA").astype(float)
+    cases_only["is_female"] = (cases_only["sex"] == "F").astype(float)
+    cases_only["is_heds"] = (cases_only["dx"] == "hEDS").astype(float)
+    c_ok = cases_only[cases_only["age"].notna() & cases_only["sex"].isin(["F", "M"])].copy()
+    X_us_adj = np.column_stack([np.ones(len(c_ok)), c_ok["is_usa"].values, c_ok["age"].values, c_ok["is_female"].values, c_ok["is_heds"].values])
+    fit_us_ita_3m_adj = ols_hc3(c_ok["hemo_idx"].values, X_us_adj)
+    fit_us_ita_397_adj = ols_hc3(c_ok["candia_w397"].values, X_us_adj)
+
+    n_probands = int(pmeta["is_proband"].sum())
+    n_probands_qc = int((pmeta["is_proband"] & pmeta["qc_all_pass"]).sum())
+    n_ctrls_qc = int(((pmeta["is_case"] == 0) & pmeta["qc_all_pass"]).sum())
+    n_usa_female = int(((pmeta["site"] == "USA") & (pmeta["sex"] == "F")).sum())
+
+    # 5. EXACT 424-ASSAY HC3 OLS MODELS (Pooled & Italy-Only; Unadjusted & 3-Marker Adjusted)
+    def run_424_ols(mask_sub: np.ndarray, adjust_hemo: bool):
+        sub_p = pmeta.loc[mask_sub]
+        x_case = sub_p["is_case"].values.astype(float)
+        x_hemo = sub_p["hemo_idx"].values.astype(float)
+        rows_out = []
+        for _, r in cinq.iterrows():
+            y = mat[mask_sub, int(r["col_idx"])]
+            X = np.column_stack([np.ones(len(y)), x_case, x_hemo]) if adjust_hemo else np.column_stack([np.ones(len(y)), x_case])
+            fit = ols_hc3(y, X)
+            rows_out.append({
+                "gene": r["Official Protein symbol"],
+                "assay": r["Assay"],
+                "uniprot": r["UniProt ID"],
+                "olink_id": r["Olink ID"],
+                "beta": float(fit["beta"][1]),
+                "se": float(fit["se"][1]),
+                "ci_lo": float(fit["ci_lo"][1]),
+                "ci_hi": float(fit["ci_hi"][1]),
+                "p": float(fit["p"][1]),
+                "n": int(fit["n"]),
             })
-        else:
-            key_rows.append({"gene": g, "in_candia": False})
+        df_o = pd.DataFrame(rows_out)
+        df_o["q_424"] = bh_fdr(df_o["p"].values)
+        df_o = df_o.sort_values("p").reset_index(drop=True)
+        return df_o
 
-    # Print which published UP proteins were NOT matched in Candia or NOT sig in Candia
-    pub_up_all = cinq[(cinq["Results"].str.strip().str.lower() == "significant") & (cinq["median_diff_aff_minus_ctrl"] > 0)]
-    unmatched_pub_up = pub_up_all[~pub_up_all["UniProt ID"].isin(candia_by_up["UniProt"])][["Assay", "Official Protein symbol", "UniProt ID"]]
-    non_sig_bonf_pub_up = u_pub_up[~u_pub_up["candia_sig_bonf_up"]][["Assay", "Official Protein symbol", "UniProt ID", "candia_H_mean", "candia_pval_min", "candia_padj_min"]]
-    sig_bonf_pub_down = u_pub_down[u_pub_down["candia_sig_bonf_up"]][["Assay", "Official Protein symbol", "UniProt ID", "candia_H_mean", "candia_pval_min"]]
+    mask_all = np.ones(len(pmeta), dtype=bool)
+    mask_ita = (pmeta["site"] == "ITA").values  # 88 ITA cases + 176 ITA controls = 264
+
+    ols_pool_unadj = run_424_ols(mask_all, adjust_hemo=False)
+    ols_pool_adj = run_424_ols(mask_all, adjust_hemo=True)
+    ols_ita_unadj = run_424_ols(mask_ita, adjust_hemo=False)
+    ols_ita_adj = run_424_ols(mask_ita, adjust_hemo=True)
+
+    # Extract key candidates from Candia & OLS models
+    key_genes = ["MYOC", "CA14", "CLEC10A", "EGFL7", "COMP", "CA1", "CA2", "BLVRB"]
+    key_summary = []
+    for g in key_genes:
+        c_row = u_all[u_all["Official Protein symbol"] == g]
+        p_adj = ols_pool_adj[ols_pool_adj["gene"] == g].iloc[0]
+        i_adj = ols_ita_adj[ols_ita_adj["gene"] == g].iloc[0]
+        entry = {
+            "gene": g,
+            "pooled_hc3": {
+                "beta": round(float(p_adj["beta"]), 4),
+                "se": round(float(p_adj["se"]), 4),
+                "ci_lo": round(float(p_adj["ci_lo"]), 4),
+                "ci_hi": round(float(p_adj["ci_hi"]), 4),
+                "p": float(p_adj["p"]),
+                "q_424": float(p_adj["q_424"]),
+            },
+            "italy_only_hc3": {
+                "beta": round(float(i_adj["beta"]), 4),
+                "se": round(float(i_adj["se"]), 4),
+                "ci_lo": round(float(i_adj["ci_lo"]), 4),
+                "ci_hi": round(float(i_adj["ci_hi"]), 4),
+                "p": float(i_adj["p"]),
+                "q_424": float(i_adj["q_424"]),
+            },
+        }
+        if len(c_row) > 0:
+            r0 = c_row.iloc[0]
+            entry["candia"] = {
+                "uniprot": r0["UniProt ID"],
+                "ctrl_pearson_r": round(float(r0["ctrl_hemo_pearson_r"]), 4),
+                "ctrl_spearman_r": round(float(r0["ctrl_hemo_spearman_r"]), 4),
+                "H_slope": round(float(r0["candia_H_mean"]), 4),
+                "pval": float(r0["candia_pval_min"]),
+                "padj": float(r0["candia_padj_min"]),
+                "sig_bonf_up": bool(r0["candia_sig_bonf_up"]),
+                "rbc_flag": bool(r0["candia_rbc_flag"]),
+            }
+        key_summary.append(entry)
 
     result = {
-        "source_candia": {
-            "citation": "Candia J, Fantoni G, Moaddel R, et al. J Proteome Res 2025; PMID: 40249843; PMC12053949",
-            "osf_doi": "10.17605/OSF.IO/9RWSQ",
-            "file": "RESULTS/Olink_lme4_H.txt",
-            "n_candia_assays": int(len(candia)),
-            "bonferroni_threshold": bonf_thresh,
+        "sources": {
+            "cinquina_2026": "Cinquina V, Carini G, Chiarelli N, et al. Clin Proteomics 2026;23(1):20; PMID: 41794655; PMC13081554",
+            "candia_2025": "Candia J, Fantoni G, Moaddel R, et al. J Proteome Res 2025;24(5):2517-2528; PMID: 40249843; PMC12053949; OSF: 10.17605/OSF.IO/9RWSQ",
         },
+        "cohort_counts_verified": {
+            "total_participants": int(len(pmeta)),
+            "controls_ita": int((pmeta["group"] == "CTRL_ITA").sum()),
+            "cases_ita": int((pmeta["group"] == "CASE_ITA").sum()),
+            "cases_usa": int((pmeta["group"] == "CASE_USA").sum()),
+            "us_cases_female": n_usa_female,
+            "unrelated_probands_total": n_probands,
+            "unrelated_probands_qc_pass": n_probands_qc,
+            "controls_qc_pass": n_ctrls_qc,
+        },
+        "pub69_intra_control_correlations": pub69_corr_counts,
         "matching": {
             "cinquina_qc_assays": 424,
-            "matched_total_rows": int(len(matched_all)),
+            "candia_assays": int(len(candia)),
+            "bonferroni_threshold": bonf_thresh,
             "matched_unique_uniprots_excl_index": int(len(u_noci)),
             "matched_strict_1to1_excl_index": int(len(u_strict)),
-            "excluded_index_markers": sorted(list(HEMOLYSIS_INDEX_GENES)),
+            "missing_standardized_values_in_397_score": n_missing_z,
         },
         "group_enrichment_unique_uniprot": summary_unique,
-        "group_enrichment_strict_1to1_uniprot": summary_strict_1to1,
-        "fisher_tests_unique_uniprot": {
-            "pub_up_vs_other_pos_bonf": {"odds_ratio": round(float(or_bonf_vs_pos), 2), "p_value": float(p_bonf_vs_pos)},
-            "pub_up_vs_other_pos_fdr": {"odds_ratio": round(float(or_fdr_vs_pos), 2), "p_value": float(p_fdr_vs_pos)},
-            "pub_up_vs_pub_down_bonf": {"odds_ratio": round(float(or_bonf_vs_down), 2), "p_value": float(p_bonf_vs_down)},
+        "enrichment_tests": {
+            "pub_up_vs_other_pos_ratio_of_proportions": round(float(prop_ratio_vs_pos), 3),
+            "pub_up_vs_other_pos_odds_ratio": round(float(or_bonf_vs_pos), 2),
+            "pub_up_vs_other_pos_fisher_p_nominal": float(p_bonf_vs_pos),
+            "pub_up_vs_pub_down_ratio_of_proportions": round(float(prop_ratio_vs_down), 2),
+            "pub_up_vs_pub_down_odds_ratio": round(float(or_bonf_vs_down), 2),
+            "pub_up_vs_pub_down_fisher_p_nominal": float(p_bonf_vs_down),
+            "note": "Fisher p assumes exchangeable proteins; co-varying assays make nominal p anti-conservative.",
         },
         "cross_study_correlations": {
-            "ctrl_hemo_r_vs_candia_H": {"spearman_r": round(float(rho_r_H), 4), "p_value": float(p_r_H), "n": int(len(u_noci))},
-            "case_ctrl_diff_vs_candia_H": {"spearman_r": round(float(rho_diff_H), 4), "p_value": float(p_diff_H), "n": int(len(u_noci))},
+            "spearman_ctrl_r_vs_candia_H_n400": {"rho": round(float(rho_400_s), 4), "p": float(p_400_s), "n": int(len(u_noci))},
+            "spearman_ctrl_r_vs_candia_H_n397_1to1": {"rho": round(float(rho_397_s), 4), "p": float(p_397_s), "n": int(len(u_strict))},
+            "spearman_ctrl_pearson_r_vs_candia_H_n397_1to1": {"rho": round(float(rho_397_p), 4), "p": float(p_397_p), "n": int(len(u_strict))},
+            "spearman_case_ctrl_diff_vs_candia_H_n400": {"rho": round(float(rho_diff_400), 4), "p": float(p_diff_400), "n": int(len(u_noci))},
         },
-        "key_biomarkers_in_candia": key_rows,
-        "unmatched_published_up_proteins": unmatched_pub_up.to_dict(orient="records"),
-        "published_up_not_bonf_sig_in_candia": non_sig_bonf_pub_up.to_dict(orient="records"),
-        "published_down_bonf_sig_in_candia": sig_bonf_pub_down.to_dict(orient="records"),
+        "label_free_397_weighted_score": {
+            "ctrl_spearman_rho_vs_3marker": round(float(rho_scores_ctrl), 4),
+            "ctrl_spearman_p_vs_3marker": float(p_scores_ctrl),
+            "group_comparisons": score_comparisons,
+            "pooled_adjusted_for_3marker": {
+                "beta": round(float(fit_w_adj3["beta"][1]), 4),
+                "se": round(float(fit_w_adj3["se"][1]), 4),
+                "ci_lo": round(float(fit_w_adj3["ci_lo"][1]), 4),
+                "ci_hi": round(float(fit_w_adj3["ci_hi"][1]), 4),
+                "p": float(fit_w_adj3["p"][1]),
+            },
+            "qc_pass_probands_plate_adjusted": {
+                "n_probands": n_probands_qc,
+                "n_controls": n_ctrls_qc,
+                "beta": round(float(fit_qc_prob_plate["beta"][1]), 4),
+                "se": round(float(fit_qc_prob_plate["se"][1]), 4),
+                "ci_lo": round(float(fit_qc_prob_plate["ci_lo"][1]), 4),
+                "ci_hi": round(float(fit_qc_prob_plate["ci_hi"][1]), 4),
+                "p": float(fit_qc_prob_plate["p"][1]),
+            },
+            "us_vs_italy_cases_age_sex_dx_adjusted": {
+                "n": int(fit_us_ita_3m_adj["n"]),
+                "three_marker_beta": round(float(fit_us_ita_3m_adj["beta"][1]), 4),
+                "three_marker_ci": [round(float(fit_us_ita_3m_adj["ci_lo"][1]), 4), round(float(fit_us_ita_3m_adj["ci_hi"][1]), 4)],
+                "three_marker_p": float(fit_us_ita_3m_adj["p"][1]),
+                "weighted397_beta": round(float(fit_us_ita_397_adj["beta"][1]), 4),
+                "weighted397_ci": [round(float(fit_us_ita_397_adj["ci_lo"][1]), 4), round(float(fit_us_ita_397_adj["ci_hi"][1]), 4)],
+                "weighted397_p": float(fit_us_ita_397_adj["p"][1]),
+            },
+        },
+        "hc3_ols_424_fdr_collapse": {
+            "pooled_unadj_fdr_n": int((ols_pool_unadj["q_424"] < 0.05).sum()),
+            "pooled_hemo_adj_fdr_n": int((ols_pool_adj["q_424"] < 0.05).sum()),
+            "pooled_hemo_adj_survivors": ols_pool_adj[ols_pool_adj["q_424"] < 0.05][["gene", "beta", "se", "ci_lo", "ci_hi", "p", "q_424"]].to_dict(orient="records"),
+            "italy_only_unadj_fdr_n": int((ols_ita_unadj["q_424"] < 0.05).sum()),
+            "italy_only_hemo_adj_fdr_n": int((ols_ita_adj["q_424"] < 0.05).sum()),
+            "italy_only_hemo_adj_top5": ols_ita_adj.head(5)[["gene", "beta", "se", "ci_lo", "ci_hi", "p", "q_424"]].to_dict(orient="records"),
+        },
+        "key_biomarkers": key_summary,
     }
 
-    OUT_JSON.write_text(json.dumps(result, indent=2))
-    print("\n=== CANDIA ET AL. (2025) INDEPENDENT EXPERIMENTAL HEMOLYSIS VALIDATION ===")
-    print(f"Matched unique UniProt proteins (excluding CA1, CA2, BLVRB): n = {len(u_noci)}")
-    for k, v in summary_unique.items():
-        print(f"  {v['label']}:")
-        print(f"    Bonferroni (p < {bonf_thresh:.2e}): {v['candia_bonf_up_n']}/{v['n_matched']} ({v['candia_bonf_up_pct']}%) | FDR < 0.05: {v['candia_fdr_up_n']}/{v['n_matched']} ({v['candia_fdr_up_pct']}%) | median H = {v['median_candia_H']}")
-    print(f"Fisher exact (Pub Up vs Other Pos, Bonferroni): OR = {or_bonf_vs_pos:.2f}, p = {p_bonf_vs_pos:.3e}")
-    print(f"Fisher exact (Pub Up vs Other Pos, FDR < 0.05): OR = {or_fdr_vs_pos:.2f}, p = {p_fdr_vs_pos:.3e}")
-    print(f"Fisher exact (Pub Up vs Pub Down, Bonferroni):  OR = {or_bonf_vs_down:.2f}, p = {p_bonf_vs_down:.3e}")
-    print(f"Spearman (Cinquina intra-control hemo r vs Candia exp H): r = {rho_r_H:.4f}, p = {p_r_H:.3e} (n = {len(u_noci)})")
-    print(f"Spearman (Cinquina Aff-CTRL median diff vs Candia exp H): r = {rho_diff_H:.4f}, p = {p_diff_H:.3e} (n = {len(u_noci)})")
-    print("\nKey candidate biomarkers in Candia experimental hemolysis:")
-    for kr in key_rows:
-        print(" ", kr)
-    print("\nPublished Up NOT Bonferroni-sig in Candia:")
-    print(non_sig_bonf_pub_up.to_string(index=False))
-    print(f"\nSaved JSON -> {OUT_JSON}")
+    out_json.write_text(json.dumps(result, indent=2))
+    print("=== V3 VERIFIED CANDIA EXPERIMENTAL VALIDATION & 397-PROTEIN SCORE ===")
+    print(f"Participants: {len(pmeta)} (CTRL_ITA={int(m_ctrl.sum())}, CASE_ITA={int(m_ita_case.sum())}, CASE_USA={int(m_usa_case.sum())})")
+    print(f"Pub69 intra-CTRL |Pearson r| >= 0.30: {pub69_corr_counts['pearson_abs_ge_030_total']} ({pub69_corr_counts['pearson_pos_ge_030']} pos, {pub69_corr_counts['pearson_neg_le_m030']} neg)")
+    print(f"Pub69 intra-CTRL |Pearson r| >= 0.50: {pub69_corr_counts['pearson_abs_ge_050_total']} ({pub69_corr_counts['pearson_pos_ge_050']} pos, {pub69_corr_counts['pearson_neg_le_m050']} neg)")
+    print(f"Candia Bonf match: PubUp {summary_unique['published_up']['candia_bonf_up_n']}/{summary_unique['published_up']['n_matched']} ({summary_unique['published_up']['candia_bonf_up_pct']}%, RBC_flag={summary_unique['published_up']['candia_bonf_up_with_rbc_flag']}/{summary_unique['published_up']['candia_bonf_up_n']}) vs OtherPos {summary_unique['other_positive']['candia_bonf_up_n']}/{summary_unique['other_positive']['n_matched']} ({summary_unique['other_positive']['candia_bonf_up_pct']}%) | Prop ratio = {prop_ratio_vs_pos:.2f}x | OR = {or_bonf_vs_pos:.2f}")
+    print(f"Cross-study Spearman: n=400 rho={rho_400_s:.4f} | n=397 (1:1) rho={rho_397_s:.4f} | n=397 (Pearson-in-CTRL) rho={rho_397_p:.4f}")
+    print(f"397-protein weighted score (missing Z={n_missing_z}): CTRL Spearman rho vs 3-marker = {rho_scores_ctrl:.4f}")
+    for k, v in score_comparisons.items():
+        m3 = v["three_marker_index"]
+        w3 = v["candia_397_weighted"]
+        print(f"  {k:25s}: 3-marker g={m3['hedges_g']:+.3f} (diff={m3['mean_diff']:+.3f}, 95%CI [{m3['hc3_ci_lo']:+.3f},{m3['hc3_ci_hi']:+.3f}], MW p={m3['mw_p']:.3g}) | 397-wt g={w3['hedges_g']:+.3f} (diff={w3['mean_diff']:+.3f}, 95%CI [{w3['hc3_ci_lo']:+.3f},{w3['hc3_ci_hi']:+.3f}])")
+    print(f"  Pooled 397-wt adj for 3-marker: beta={fit_w_adj3['beta'][1]:+.3f} [{fit_w_adj3['ci_lo'][1]:+.3f}, {fit_w_adj3['ci_hi'][1]:+.3f}], p={fit_w_adj3['p'][1]:.3g}")
+    print(f"  HC3 OLS 424-assay FDR (<0.05): Pooled {result['hc3_ols_424_fdr_collapse']['pooled_unadj_fdr_n']} -> {result['hc3_ols_424_fdr_collapse']['pooled_hemo_adj_fdr_n']} | Italy-only {result['hc3_ols_424_fdr_collapse']['italy_only_unadj_fdr_n']} -> {result['hc3_ols_424_fdr_collapse']['italy_only_hemo_adj_fdr_n']}")
+    print("  Italy-only top 5 (HC3):", [(x["gene"], round(x["beta"], 3), f"{x['q_424']:.4g}") for x in result["hc3_ols_424_fdr_collapse"]["italy_only_hemo_adj_top5"]])
+    print(f"Saved -> {out_json}")
 
 
 if __name__ == "__main__":

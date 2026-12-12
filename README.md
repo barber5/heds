@@ -1,11 +1,9 @@
-# Pre-Analytical Erythrocyte Hemolysis & Robust Serum Biomarkers in hEDS / HSD Proteomics
+# Experimental Hemolysis Signatures Are Strongly Enriched Among Elevated Serum Proteins in hEDS / HSD
 
-[![Scope](https://img.shields.io/badge/Scope-Proteomics_%26_Hemolysis_QC_Audit-0284C7)](#)
-[![Version](https://img.shields.io/badge/Release-V2_Experimentally_Validated-16A34A)](#)
+[![Scope](https://img.shields.io/badge/Scope-Serum_Proteomics_%26_Hemolysis_Audit-0F766E)](#)
+[![Version](https://img.shields.io/badge/Release-V3_Portable_%26_Audited-16A34A)](#)
 
-Independent computational re-analysis of the largest public affinity-proteomics study of hypermobile Ehlers-Danlos syndrome (hEDS) and hypermobility spectrum disorders (HSD) — **Cinquina et al. (*Clinical Proteomics*, 2026; `PMID: 41794655`, $n = 352$)** — benchmarked against an independent experimental *in-vitro* hemolysis dataset (**Candia et al., *J Proteome Res*, 2025; `PMID: 40249843`, OSF `10.17605/OSF.IO/9RWSQ`**) and an orthogonal US plasma DIA-MS cohort (**Griggs et al. / Norris Lab, *ImmunoHorizons*, 2025; `PXD066022`**).
-
-> **Note on V2 Scope:** This repository focuses strictly on our independently reproduced serum/plasma proteomics and pre-analytical hemolysis audit. Earlier exploratory analyses (biobank GWAS, healthy-tissue spatial atlases, and organoid perturbation assays) have been removed from this repository so every claim here is directly backed by primary patient proteomics data and experimental hemolysis benchmarks.
+Independent computational re-analysis of **Cinquina et al. (*Clinical Proteomics*, 2026;23(1):20; `PMID: 41794655`, $n = 352$)** benchmarked against an independent experimental *in-vitro* hemolysis dataset (**Candia et al., *J Proteome Res*, 2025;24(5):2517–2528; `PMID: 40249843`, OSF `10.17605/OSF.IO/9RWSQ`**), with secondary exploratory subgroup and cross-platform serum DIA-MS checks (**Griggs et al., *ImmunoHorizons*, 2025;9(10):vlaf044; `PXD062941`**) documented separately in the Technical Report Appendix.
 
 ---
 
@@ -13,78 +11,53 @@ Independent computational re-analysis of the largest public affinity-proteomics 
 
 | Document | Format | Description |
 | :--- | :---: | :--- |
-| **[1-Page Executive Brief](docs/hEDS_1Page_Executive_Brief.pdf)** ([MD](docs/hEDS_1Page_Executive_Brief.md)) | PDF / MD | Single-page summary of all four independently verified findings & actionable collaborator checks |
-| **[Technical Audit Report (V2)](docs/hEDS_Hemolysis_Proteomics_Audit_Report.pdf)** ([MD](docs/hEDS_Hemolysis_Proteomics_Audit_Report.md)) | PDF / MD | Full 7-page methods, site-stratified statistics, Candia 2025 benchmark, DIA-MS comparison, and citations |
-| **[Correspondence / Letter Draft](docs/Correspondence_Letter_Draft.md)** | MD | Collegial pre-submission draft regarding Cinquina et al. (*Clinical Proteomics* 2026; 23:12) |
+| **[1-Page Research Brief (V3)](docs/hEDS_1Page_Executive_Brief.pdf)** ([MD](docs/hEDS_1Page_Executive_Brief.md)) | PDF / MD | Single-page summary strictly focused on the 5 verified hemolysis findings & sample-QC inquiry |
+| **[Technical Audit Report (V3)](docs/hEDS_Hemolysis_Proteomics_Audit_Report.pdf)** ([MD](docs/hEDS_Hemolysis_Proteomics_Audit_Report.md)) | PDF / MD | Full methods, 397-protein label-free score, HC3 OLS tables, Appendices A & B, and verified references |
+| **[Correspondence Draft (V3)](docs/Correspondence_Letter_Draft.md)** | MD | Collegial pre-submission correspondence draft regarding Cinquina et al. (*Clin Proteomics* 2026;23:20) |
+| **[Input Data Manifest](data/MANIFEST.md)** | MD | Public URLs, accessions, and SHA-256 checksums for all raw third-party inputs |
 
 ---
 
 ## Headline Figure
 
-![Pre-Analytical Erythrocyte Hemolysis & Robust Serum Biomarkers in hEDS / HSD Proteomics](figures/heds_proteomics_hemolysis_audit_v2.png)
+![Experimental Hemolysis Signatures Are Strongly Enriched Among Elevated Serum Proteins in hEDS / HSD](figures/heds_hemolysis_audit_v3.png)
 
 ---
 
-## Summary of Independently Verified Findings
+## Five Core Findings
 
-| Finding | Dataset / Scope | Primary Verified Result | Interpretation |
-| :--- | :--- | :--- | :--- |
-| **1. Experimental hemolysis validation** | Cinquina 2026 × Candia 2025 (`n = 400` matched UniProt proteins, **excl. `CA1`, `CA2`, `BLVRB`**) | **41/45 (91.1%)** of published hEDS/HSD increases elevated by experimental hemolysis (Bonf. $p < 3.40 \times 10^{-5}$; **42/45 = 93.3%** at FDR $< 0.05$) vs. **33/167 (19.8%)** other positive proteins (**OR = 41.6, $p = 6.41 \times 10^{-19}$**) and **1/19 (5.3%)** published decreases (**OR = 184.5, $p = 3.54 \times 10^{-11}$**) | Independent experimental confirmation that >90% of elevated published serum proteins are classic *in-vitro* RBC lysis analytes |
-| **2. Quantitative cross-study concordance** | Cinquina intra-control hemolysis $r$ vs. Candia experimental slope $H$ (`n = 400`) | **Spearman $r = +0.486, p = 4.75 \times 10^{-25}$** (raw case-control diff vs. $H$: $r = +0.377, p = 6.00 \times 10^{-15}$) | Observational hemolysis covariance quantitatively tracks experimental red-cell lysis |
-| **3. Site-of-draw confounding** | Verified site mapping: `C1–176` Italian CTRLs; `P1–44/H1–44` Italian clinic; `P45–88/H45–88` US home draws | Pooled cases $g = +0.498$ ($p = 5.21 \times 10^{-7}$); **USA home draws $g = +0.604$ ($p = 1.69 \times 10^{-6}$)**; Italian hospital cases $g = +0.401$ ($p = 5.88 \times 10^{-4}$) | US home blood draws carry the largest hemolysis excess, with zero US controls in the study; free-Hb testing is needed to partition handling vs. biological RBC fragility |
-| **4. Hemolysis-immune survivors** | 424-assay BH-FDR ($q_{424} < 0.05$) after hemolysis adjustment | **65 unadjusted → 2 pooled**: **`MYOC`** ($q = 1.09 \times 10^{-8}$), **`CLEC10A`** ($q = 0.036$). **Italy-only (`88 vs. 176`) → 2**: **`MYOC`** ($q = 5.1 \times 10^{-5}$), **`CA14`** ($q = 0.0040$) | All three are downregulated and unaffected by experimental hemolysis in Candia 2025 (`CA14` $H = -0.011, p = 0.74$ vs. erythrocytic `CA1`/`CA2` $p < 10^{-30}$) |
-| **5. Exploratory `hEDS vs. HSD` subgroup** | Parametric comparison (`88 hEDS vs. 88 HSD`) | **`COMP`**: unadj $p = 0.00101$, full-adj $p = 0.00159$ (targeted $q_6 = 0.0095$, full 424-assay $q_{424} = 0.219$, AUC `0.644`; Italy $p = 0.032$, USA $p = 0.078$, probands $p = 0.0015$). **6-gene ECM score**: unadj $p = 0.00191$, adj $p = 0.00210$ | Already present unadjusted (not "masked by hemolysis"); credible **exploratory subgroup candidate**, not a proven severity gradient or diagnostic test |
-| **6. Orthogonal US DIA-MS (`PXD066022`)** | Griggs et al. (*ImmunoHorizons* 2025; `35 X vs. 32 C` raw runs; `26 X vs. 27 C` removing batch-confounded `Plate 2`) | **`C8B`** ($g = -1.104$, adj $q = 0.031$) and **`PON1`** ($g = +1.150$, adj $q = 0.031$) survive Plate-2 exclusion; DIA-MS `COMP` weakens ($p = 0.271$); 9 shared ECM proteins agree **9/9 unadjusted** and **7/9 hemolysis-adjusted** | Plate-independent plasma complement/PON1 signals; direct cleavage-fragment assays (`C3a`/`C5a`/`sC5b-9`) needed to test MAC activation |
+1. **Three-marker erythrocyte index elevation:** Averaging standardized `CA1`, `CA2`, and `BLVRB` across all 352 participants (retaining all 176 controls after stripping whitespace on `C5`) shows elevated scores in cases versus controls (**Hedges' $g = +0.498$**, HC3 mean diff `+0.468`, 95% CI `+0.271 to +0.664`, Mann-Whitney $p = 5.21 \times 10^{-7}$). Within the 176 healthy controls alone, **50 of 69** published hits correlate with this index at $|\text{Pearson } r| \ge 0.30$ (**47 positive**, 3 negative; at $|r| \ge 0.50$: **31 positive**, 1 negative).
+2. **Protein-level match with experimental hemolysis (`41/45 = 91.1%`):** Of 50 published increases, 3 built the index and 2 lacked UniProt matches in Candia et al. (`PTPRJ`, `TOP2B`). Of the remaining **45 matched increases**, **41 (91.1%)** rose significantly under experimental hemolysis ($p < 0.05/1,472$; **42/45 [93.3%]** at BH-FDR $< 0.05$), vs. **33/167 (19.8%)** other positive case-control differences (**4.61-fold ratio of proportions**, **odds ratio 41.62**) and **1/19 (5.3%)** published decreases. Cross-study Spearman $\rho = +0.4846$ (`n = 400`) and $\rho = +0.4965$ (`n = 397` strict 1:1). Only **17/41** positive matches carry Candia's `RBC_flag`, reflecting that assay susceptibility can involve indirect or interference mechanisms beyond direct RBC leakage.
+3. **Independent label-free 397-protein reconstruction:** Weighting standardized serum NPX values across **397** strict 1:1 non-index matches by signed Candia experimental hemolysis coefficients—using **no case labels** and excluding `CA1`, `CA2`, and `BLVRB`—closely reconstructs the three-marker index across every subgroup (**All cases $g = +0.499$ vs. $+0.498$**; **Italy $+0.401$ vs. $+0.400$**; **US $+0.594$ vs. $+0.603$**), correlates with it inside controls at **Spearman $\rho = 0.7535$**, and persists in QC-passing unrelated probands versus controls after Olink plate adjustment (**`143 vs. 169`**, $\beta = +0.302$, HC3 95% CI `+0.177 to +0.426`, $p = 2.19 \times 10^{-6}$).
+4. **Inconclusive direct US vs. Italy comparison:** Although Italian samples were centrifuged within 1 hour and US home-draw samples (`86` women of `88`) were transported refrigerated within 24 hours, the direct US vs. Italian case comparison is **inconclusive** (three-marker $g = +0.224$, diff `+0.218`, 95% CI `−0.070 to +0.506`, MW $p = 0.211$; age/sex/dx-adjusted $p = 0.171$; 397-protein $g = +0.208$). Both scores are already elevated within Italy alone. Direct free-hemoglobin measurements, hemolysis flags, and processing timestamps are required to establish the physical cause.
+5. **Hemolysis-adjusted HC3 OLS collapse (`65 → 2` pooled; `14 → 2` Italy-only):** Adjusting 424-assay OLS models (HC3 SEs, 5% BH-FDR) for the three-marker index reduces pooled discoveries from **65 to 2** (**`MYOC`** $q_{424} = 1.09 \times 10^{-8}$, **`CLEC10A`** $q_{424} = 0.0359$) and Italy-only discoveries from **14 to 2** (**`MYOC`** $q_{424} = 5.12 \times 10^{-5}$, **`CA14`** $q_{424} = 0.00403$). All three surviving associations are downregulated and were not significantly elevated under experimental hemolysis in Candia et al.
 
 ---
 
-## Public Data Sources
+## Portable Reproducibility
 
-| Dataset | Accession / Identifier | Platform & Matrix | Cohort Size |
-| :--- | :--- | :--- | :--- |
-| **Cinquina et al. (2026)** | *Clin Proteomics* 23:12; `PMID: 41794655` (`MOESM4/5/6/8`) | Olink Target 96 (424 QC-passed assays); Serum | $n = 352$ (88 hEDS, 88 HSD, 176 Italian CTRLs) |
-| **Candia et al. (2025)** | *J Proteome Res* 24(5); `PMID: 40249843`; OSF `10.17605/OSF.IO/9RWSQ` | Olink Explore 1536 (`Olink_lme4_H.txt`, 1,472 assays); Plasma | Healthy human blood *in-vitro* hemolysis titration |
-| **Griggs et al. (2025)** | *ImmunoHorizons* 2025; `PMC12448790`; PRIDE `PXD066022` | Orbitrap DIA-MS (Spectronaut); Plasma | `35 X vs. 32 C` raw runs (`26 X vs. 27 C` NoPlate2; published `29 vs. 29` matched women) |
+All scripts use relative paths and CLI arguments (`--data-dir`, `--out-dir`) with zero machine-specific paths. Place the raw public files listed in [data/MANIFEST.md](data/MANIFEST.md) under `data/` and run:
 
----
+```bash
+# 1. Candia 2025 experimental validation, 397-protein weighted score, and 424-assay HC3 OLS models
+python3 scripts/audit_candia_hemolysis_validation.py --data-dir data --out-dir results
 
-## Repository Structure & Reproducibility
+# 2. Render V3 4-panel figure dynamically from results JSON (zero hard-coded estimates)
+python3 scripts/render_heds_hemolysis_v3_figure.py --data-dir data --results-dir results --out-file figures/heds_hemolysis_audit_v3.png
 
-```text
-├── README.md
-├── docs/
-│   ├── hEDS_1Page_Executive_Brief.pdf        # 1-page summary PDF
-│   ├── hEDS_1Page_Executive_Brief.md
-│   ├── hEDS_Hemolysis_Proteomics_Audit_Report.pdf  # Full 7-page V2 technical report PDF
-│   ├── hEDS_Hemolysis_Proteomics_Audit_Report.md
-│   └── Correspondence_Letter_Draft.md        # Pre-submission correspondence draft
-├── figures/
-│   └── heds_proteomics_hemolysis_audit_v2.png  # 300-DPI 4-panel summary figure
-├── results/
-│   ├── phase2_candia_validation.json         # Exact Candia 2025 experimental validation outputs
-│   ├── phase2_proteomics_audit.json          # Full Olink & DIA-MS (NoPlate2) audit outputs
-│   └── olink_proband_clin_audit.json         # Unrelated-proband & clinical sensitivity outputs
-└── scripts/
-    ├── audit_candia_hemolysis_validation.py  # Reproduces Candia 2025 41/45 (91.1%) validation
-    ├── run_heds_proteomics_audit.py          # Reproduces Cinquina Olink + Norris DIA-MS audits
-    ├── audit_olink_heds_vs_hsd.py            # Reproduces Italy/USA site split & hEDS vs. HSD audit
-    ├── render_heds_hemolysis_v2_figure.py    # Renders the 4-panel V2 figure
-    ├── build_heds_brief_pdf.py               # Builds the 1-Page Executive Brief PDF
-    └── build_heds_hemolysis_report_pdf.py    # Builds the 7-page Technical Audit Report PDF
+# 3. Appendix A & B audits (coded MYOC/COMP/BMP4/PDGFRA/CLEC10A/SMOC2 subgroup + Griggs PXD062941 2x2 table)
+python3 scripts/audit_olink_heds_vs_hsd.py --data-dir data
+python3 scripts/run_heds_proteomics_audit.py --data-dir data --out-dir results
 ```
 
-Raw third-party supplementary workbooks (`MOESM4/5/6/8`, `Olink_lme4_H.txt`, `PXD066022` Spectronaut matrix) are not redistributed in this repository and can be downloaded directly from their original open-access publications / OSF / PRIDE archives.
+---
+
+## V3 Changelog (Following Second Independent Computational Audit)
+
+1. **Added independent label-free 397-protein Candia experimental weighted score** (`+0.499` pooled, `+0.401` Italy, `+0.594` US, control Spearman $\rho = 0.7535$, QC-passing plate-adjusted probands `143 vs 169` $p = 2.19 \times 10^{-6}$, freeze-thaw sensitivity $g = +0.265$).
+2. **Tempered causal framing:** Revised title and prose to avoid assigning a physical cause before direct free-hemoglobin/timestamp verification; reported direct US vs. Italy comparison (`g = +0.224, p = 0.211`, adj $p = 0.171$) explicitly as inconclusive; reported `17/41` `RBC_flag` count and `4.61×` ratio of proportions alongside `41.62` odds ratio.
+3. **Fixed all technical discrepancies:** Corrected the coded 6-protein composite list (`MYOC, COMP, BMP4, PDGFRA, CLEC10A, SMOC2`, moved with Griggs to Appendices A & B); fixed Griggs et al. accession (`PXD062941`) and matrix (`serum`) plus complete `2 × 2` sensitivity table; fixed trailing-whitespace bug on `C5` (restoring all `176` controls, Spearman $\rho = 0.4846$ [`n=400`] / $0.4965$ [`n=397`]); corrected intra-control correlation counts (`50/69` $|\text{Pearson } r| \ge 0.30$: `47` pos, `3` neg) and `14 → 2` Italy-only HC3 OLS collapse; replaced hard-coded figure Panel D with 100% dynamic same-model HC3 OLS CIs; verified verbatim publisher bibliography (`Clinical Proteomics 2026;23(1):20`); and removed all local machine paths from every script.
 
 ---
 
-## V2 Changelog (Following Independent Computational Audit)
-
-1. **Added independent experimental hemolysis validation** against Candia et al. (2025, `PMID: 40249843`, OSF `10.17605/OSF.IO/9RWSQ`), confirming **41/45 (91.1%)** Bonferroni enrichment ($p = 6.41 \times 10^{-19}$) and Spearman $r = +0.486$ ($p = 4.75 \times 10^{-25}$) across 400 matched proteins excluding `CA1`, `CA2`, and `BLVRB`.
-2. **Corrected Italy/USA site-label inversion** in both serum scripts (`P1–P44` & `H1–H44` = Italy; `P45–P88` & `H45–H88` = USA home draws; `C1–C176` = all Italian controls) and added the full Italy-only 424-assay hemolysis-adjusted scan (`MYOC` $q = 5.1 \times 10^{-5}$, `CA14` $q = 0.0040$).
-3. **Corrected `hEDS vs. HSD` framing:** Clarified that `COMP` ($p = 0.00101 \to 0.00159$) and the 6-protein score ($p = 0.00191 \to 0.00210$) were already present unadjusted (not "masked by hemolysis"), reported full 424-assay FDR ($q_{424} = 0.219$) alongside targeted 6-protein FDR ($q_6 = 0.0095$), and framed strictly as an exploratory subgroup candidate.
-4. **Clarified Norris DIA-MS (`PXD066022`) accounting:** Distinguished `35 X vs. 32 C` raw PRIDE runs from `29 vs. 29` published matched women, reported both `9/9` unadjusted and `7/9` hemolysis-adjusted ECM sign agreement, and noted `COMP` weakening after Plate-2 exclusion ($p = 0.271$).
-5. **Refocused repository scope:** Removed exploratory Phase 1/3/4 files (GWAS, healthy-tissue spatial atlases, organoid perturbations) from this public repo so all published artifacts center cleanly on the verified proteomics & hemolysis findings.
-
----
-
-*Disclaimer: Exploratory computational re-analysis for research and methodological quality-control discussion only; not medical advice.*
+*Disclaimer: Exploratory computational re-analysis for methodological quality-control discussion only; not medical advice.*

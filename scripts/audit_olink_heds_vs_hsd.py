@@ -5,14 +5,24 @@ Tests whether hemolysis-independent ECM/stromal proteins (COMP, BMP4, PDGFRA, CL
 separate hEDS (n=88) from HSD (n=88) after full adjustment for Age, Sex, Country (ITA vs USA),
 Hemolysis Index (CA1+CA2+BLVRB), and unrelated proband status (n=151).
 """
+import argparse
 import os
 import re
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
 import statsmodels.api as sm
 
-OLINK_DIR = "forge3d_bio/data/heds_proteomics/italy_olink"
+def _default_olink_dir():
+    sd = Path(__file__).resolve().parent
+    if (sd.parent / "data" / "italy_olink").exists():
+        return str(sd.parent / "data" / "italy_olink")
+    if (sd / "data" / "heds_proteomics" / "italy_olink").exists():
+        return str(sd / "data" / "heds_proteomics" / "italy_olink")
+    return "data/italy_olink"
+
+OLINK_DIR = _default_olink_dir()
 
 def hedges_g(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
@@ -25,6 +35,12 @@ def hedges_g(x, y):
     return float(d * (1.0 - 3.0 / (4.0*(nx + ny - 2) - 1.0)))
 
 def main():
+    global OLINK_DIR
+    ap = argparse.ArgumentParser(description="Portable V3 hEDS vs HSD & Italy-only Olink Audit")
+    ap.add_argument("--data-dir", type=Path, default=None, help="Directory containing italy_olink/ (or direct italy_olink path)")
+    args = ap.parse_args()
+    if args.data_dir is not None:
+        OLINK_DIR = str(args.data_dir / "italy_olink" if (args.data_dir / "italy_olink").exists() else args.data_dir)
     raw = pd.read_excel(os.path.join(OLINK_DIR, "12014_2026_9588_MOESM4_ESM.xlsx"), engine="openpyxl", header=None)
     olink_ids = raw.iloc[5, 1:].astype(str).values
     valid_col_idx = [j + 1 for j, oid in enumerate(olink_ids) if str(oid).startswith("OID")]
