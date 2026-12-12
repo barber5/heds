@@ -1,0 +1,4450 @@
+{
+  "enrichr_tf_networks": {
+    "M4_Fibroblast_DN_All": {
+      "n_genes": 826,
+      "enrichr": {
+        "ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X": [
+          {
+            "term": "NFE2L2 CHEA",
+            "pval": 2.3312641915024912e-07,
+            "adj_pval": 2.4245147591625908e-05,
+            "combined_score": 30.28,
+            "n_overlap": 77,
+            "overlap_sample": [
+              "PHTF2",
+              "COL14A1",
+              "ARHGAP5",
+              "SYNE1",
+              "EEA1",
+              "UBL3",
+              "CEP170",
+              "SERAC1",
+              "METTL15",
+              "DUSP1"
+            ]
+          },
+          {
+            "term": "UBTF ENCODE",
+            "pval": 1.0155448422837873e-06,
+            "adj_pval": 5.280833179875694e-05,
+            "combined_score": 23.78,
+            "n_overlap": 107,
+            "overlap_sample": [
+              "RB1",
+              "CHPF",
+              "CBLB",
+              "ARID4B",
+              "GLS",
+              "PPP1CC",
+              "DOCK11",
+              "MPRIP",
+              "GNPTAB",
+              "MSANTD2"
+            ]
+          },
+          {
+            "term": "SALL4 CHEA",
+            "pval": 1.899943622836287e-06,
+            "adj_pval": 5.676742541738882e-05,
+            "combined_score": 34.34,
+            "n_overlap": 35,
+            "overlap_sample": [
+              "SLC46A3",
+              "PHTF2",
+              "DYRK3",
+              "FOXE1",
+              "ZMYND8",
+              "ARHGAP12",
+              "UBL3",
+              "STK38",
+              "STK38L",
+              "HES1"
+            ]
+          },
+          {
+            "term": "SMAD4 CHEA",
+            "pval": 2.183362516053416e-06,
+            "adj_pval": 5.676742541738882e-05,
+            "combined_score": 28.64,
+            "n_overlap": 49,
+            "overlap_sample": [
+              "SEMA5A",
+              "ZNF131",
+              "BTG2",
+              "FHL2",
+              "KIAA1671",
+              "FMN2",
+              "FRY",
+              "SH3RF1",
+              "LRRC1",
+              "SYNE1"
+            ]
+          },
+          {
+            "term": "SOX2 CHEA",
+            "pval": 0.0001263277726617104,
+            "adj_pval": 0.0023684580055274916,
+            "combined_score": 16.07,
+            "n_overlap": 54,
+            "overlap_sample": [
+              "PHTF2",
+              "DYRK3",
+              "DOCK7",
+              "LRRC2",
+              "ADAMTSL1",
+              "CDH6",
+              "BAIAP2L1",
+              "UBL3",
+              "PLS3",
+              "RIOK2"
+            ]
+          },
+          {
+            "term": "TCF3 CHEA",
+            "pval": 0.00013664180801120144,
+            "adj_pval": 0.0023684580055274916,
+            "combined_score": 14.99,
+            "n_overlap": 66,
+            "overlap_sample": [
+              "SLC23A2",
+              "CSRNP1",
+              "PHTF2",
+              "DYRK3",
+              "WDR47",
+              "ITGB5",
+              "FOXE1",
+              "ZMYND8",
+              "SMC6",
+              "PKD2"
+            ]
+          },
+          {
+            "term": "TCF3 ENCODE",
+            "pval": 0.00016547777287932944,
+            "adj_pval": 0.0024585269113500375,
+            "combined_score": 15.16,
+            "n_overlap": 57,
+            "overlap_sample": [
+              "RB1",
+              "CSRNP1",
+              "WDR47",
+              "CLIC4",
+              "RGS2",
+              "ZNF800",
+              "CCNL2",
+              "FAM3C",
+              "SLC12A6",
+              "CCNL1"
+            ]
+          },
+          {
+            "term": "NFIC ENCODE",
+            "pval": 0.000589827172727365,
+            "adj_pval": 0.0076677532454557445,
+            "combined_score": 16.51,
+            "n_overlap": 24,
+            "overlap_sample": [
+              "RB1",
+              "SLC30A7",
+              "KLF10",
+              "BTBD19",
+              "UBE2B",
+              "DUSP1",
+              "PLEKHA3",
+              "STAM",
+              "FOS",
+              "FAM126B"
+            ]
+          },
+          {
+            "term": "FOXA2 ENCODE",
+            "pval": 0.0006962413044383203,
+            "adj_pval": 0.008045455073509478,
+            "combined_score": 15.39,
+            "n_overlap": 26,
+            "overlap_sample": [
+              "PKDCC",
+              "SLC35D1",
+              "ITGB5",
+              "DCUN1D1",
+              "VTN",
+              "ANKRD1",
+              "LEO1",
+              "HES1",
+              "EPS8L2",
+              "AGA"
+            ]
+          },
+          {
+            "term": "EGR1 ENCODE",
+            "pval": 0.0017155105898088662,
+            "adj_pval": 0.01630312925450554,
+            "combined_score": 11.15,
+            "n_overlap": 37,
+            "overlap_sample": [
+              "TMEM87B",
+              "DDX5",
+              "DYRK3",
+              "RBM25",
+              "TFRC",
+              "CCNT1",
+              "LENG8",
+              "ARID4B",
+              "CDC73",
+              "EEA1"
+            ]
+          },
+          {
+            "term": "TP53 CHEA",
+            "pval": 0.0017243694403803935,
+            "adj_pval": 0.01630312925450554,
+            "combined_score": 12.75,
+            "n_overlap": 25,
+            "overlap_sample": [
+              "BTG2",
+              "DYRK3",
+              "NPR3",
+              "FHL2",
+              "SYNE1",
+              "MTHFD1L",
+              "ZMAT3",
+              "CALD1",
+              "SGCB",
+              "TP53INP1"
+            ]
+          },
+          {
+            "term": "GATA2 CHEA",
+            "pval": 0.0019450635408069321,
+            "adj_pval": 0.016857217353660078,
+            "combined_score": 10.05,
+            "n_overlap": 49,
+            "overlap_sample": [
+              "BTG2",
+              "OXTR",
+              "CLIC4",
+              "DOCK9",
+              "ZMYND8",
+              "FHL2",
+              "PCSK6",
+              "FNBP1L",
+              "LIPA",
+              "PTPRF"
+            ]
+          },
+          {
+            "term": "FOXA1 ENCODE",
+            "pval": 0.0021759868466828913,
+            "adj_pval": 0.01740789477346313,
+            "combined_score": 13.87,
+            "n_overlap": 18,
+            "overlap_sample": [
+              "OSR2",
+              "PNPLA7",
+              "ITGB5",
+              "NEK7",
+              "FOS",
+              "SH3RF1",
+              "NEDD1",
+              "CNOT6",
+              "CALD1",
+              "CRY2"
+            ]
+          },
+          {
+            "term": "STAT3 CHEA",
+            "pval": 0.002797491549893508,
+            "adj_pval": 0.020781365799208917,
+            "combined_score": 13.71,
+            "n_overlap": 16,
+            "overlap_sample": [
+              "ZFHX3",
+              "MAP3K1",
+              "ZMYND8",
+              "GFPT2",
+              "ZFR",
+              "EBF1",
+              "ATP10A",
+              "AKAP6",
+              "FOS",
+              "KLF4"
+            ]
+          },
+          {
+            "term": "ZMIZ1 ENCODE",
+            "pval": 0.005275372589724208,
+            "adj_pval": 0.036575916622087846,
+            "combined_score": 7.81,
+            "n_overlap": 54,
+            "overlap_sample": [
+              "BTG2",
+              "BMPR2",
+              "GLS",
+              "ZFP36",
+              "MSANTD2",
+              "IDS",
+              "SPTAN1",
+              "JAK1",
+              "PBRM1",
+              "DUSP1"
+            ]
+          }
+        ],
+        "TRRUST_Transcription_Factors_2019": [
+          {
+            "term": "ARNTL human",
+            "pval": 4.053369042044773e-05,
+            "adj_pval": 0.011187298556043572,
+            "combined_score": 471.76,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "PER1",
+              "PER3",
+              "BHLHE40",
+              "CRY2"
+            ]
+          },
+          {
+            "term": "ZBTB7A human",
+            "pval": 0.0012781838852724805,
+            "adj_pval": 0.17391051517413778,
+            "combined_score": 155.19,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CDKN2A",
+              "SLC2A3",
+              "FOS"
+            ]
+          },
+          {
+            "term": "CLOCK human",
+            "pval": 0.0020744522645716893,
+            "adj_pval": 0.17391051517413778,
+            "combined_score": 57.61,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "PER1",
+              "PER3",
+              "BHLHE40",
+              "CRY2"
+            ]
+          },
+          {
+            "term": "DNMT3A mouse",
+            "pval": 0.0033629776935683014,
+            "adj_pval": 0.17391051517413778,
+            "combined_score": 79.59,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "RB1",
+              "VTN",
+              "MDM2"
+            ]
+          },
+          {
+            "term": "SOX4 human",
+            "pval": 0.0033629776935683014,
+            "adj_pval": 0.17391051517413778,
+            "combined_score": 79.59,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "KMT2A",
+              "AXIN2",
+              "DICER1"
+            ]
+          },
+          {
+            "term": "MYC mouse",
+            "pval": 0.0037806633733508213,
+            "adj_pval": 0.17391051517413778,
+            "combined_score": 21.72,
+            "n_overlap": 7,
+            "overlap_sample": [
+              "ZFP36",
+              "NFIA",
+              "CDKN2A",
+              "HNRNPA2B1",
+              "SNAI1",
+              "BCAT1",
+              "WNT4"
+            ]
+          },
+          {
+            "term": "FOXM1 mouse",
+            "pval": 0.01366630592023842,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 21.06,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "NR4A2",
+              "CDKN2A",
+              "SNAI1",
+              "AXIN2"
+            ]
+          },
+          {
+            "term": "SRF human",
+            "pval": 0.01829605775379025,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 17.76,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "FHL2",
+              "DMD",
+              "LMO7",
+              "FOS"
+            ]
+          },
+          {
+            "term": "GATA3 human",
+            "pval": 0.019270488220171588,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 13.95,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "FOXC2",
+              "MUC1",
+              "ZEB1",
+              "LOX",
+              "TEK"
+            ]
+          },
+          {
+            "term": "TRP53 mouse",
+            "pval": 0.02133473176438635,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 7.6,
+            "n_overlap": 13,
+            "overlap_sample": [
+              "PLK3",
+              "BTG2",
+              "DUSP1",
+              "FOS",
+              "KLF4",
+              "KLF2",
+              "SLC6A6",
+              "KRT19",
+              "SESN1",
+              "MDM2"
+            ]
+          },
+          {
+            "term": "CLOCK mouse",
+            "pval": 0.022023778620698868,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 22.21,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "PER1",
+              "BHLHE40",
+              "CRY2"
+            ]
+          },
+          {
+            "term": "ZBTB7A mouse",
+            "pval": 0.022874663733867023,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 43.94,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "COMP",
+              "CDKN2A"
+            ]
+          },
+          {
+            "term": "CREBBP mouse",
+            "pval": 0.026020361514128947,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 11.81,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "PER1",
+              "NFYB",
+              "EP300",
+              "FOSB",
+              "FOS"
+            ]
+          },
+          {
+            "term": "ATF2 mouse",
+            "pval": 0.026291274082130934,
+            "adj_pval": 0.5183136890477241,
+            "combined_score": 19.55,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "PER1",
+              "FOS",
+              "RHOB"
+            ]
+          },
+          {
+            "term": "BRCA1 human",
+            "pval": 0.029617856647152656,
+            "adj_pval": 0.5210169235176083,
+            "combined_score": 9.66,
+            "n_overlap": 6,
+            "overlap_sample": [
+              "FOXC2",
+              "HNRNPA2B1",
+              "MDM2",
+              "EP300",
+              "FOS",
+              "JAK1"
+            ]
+          }
+        ],
+        "ChEA_2022": [
+          {
+            "term": "AF4 26711339 ChIP-Seq SEM Human Blood Leukemia",
+            "pval": 2.6661379619635623e-22,
+            "adj_pval": 1.996937333510708e-19,
+            "combined_score": 113.7,
+            "n_overlap": 228,
+            "overlap_sample": [
+              "RB1",
+              "TFRC",
+              "CCNH",
+              "WIPF1",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "SMC6",
+              "FNBP1L",
+              "GLS"
+            ]
+          },
+          {
+            "term": "ENL 26711339 ChIP-Seq SEM Human Blood Leukemia",
+            "pval": 2.3357591252943328e-17,
+            "adj_pval": 8.747417924227277e-15,
+            "combined_score": 94.95,
+            "n_overlap": 134,
+            "overlap_sample": [
+              "RB1",
+              "CCNT1",
+              "CCNH",
+              "WIPF1",
+              "ZMYND8",
+              "JMJD1C",
+              "DDX60L",
+              "CBLB",
+              "ARID4B",
+              "ADARB1"
+            ]
+          },
+          {
+            "term": "AR 27270436 ChIP-Seq VCaP Human Prostate Carcinoma",
+            "pval": 5.174268217013927e-17,
+            "adj_pval": 1.1124847971481901e-14,
+            "combined_score": 74.59,
+            "n_overlap": 243,
+            "overlap_sample": [
+              "RB1",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "SMC6",
+              "FNBP1L",
+              "GLS",
+              "IFIT2",
+              "RABGEF1",
+              "MSANTD2"
+            ]
+          },
+          {
+            "term": "FOXA1 27270436 ChIP-Seq VCaP Human Prostate Carcinoma",
+            "pval": 5.941173816545742e-17,
+            "adj_pval": 1.1124847971481901e-14,
+            "combined_score": 75.21,
+            "n_overlap": 231,
+            "overlap_sample": [
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "ADARB1",
+              "FNBP1L",
+              "GLS",
+              "MPRIP",
+              "SLC12A6",
+              "CCNL1",
+              "NCKAP5"
+            ]
+          },
+          {
+            "term": "NFKB1 27076634 ChIP-Seq BEAS2B Human Lung Inflammation",
+            "pval": 3.521096085866492e-16,
+            "adj_pval": 5.274601936628005e-14,
+            "combined_score": 68.67,
+            "n_overlap": 253,
+            "overlap_sample": [
+              "OXTR",
+              "TFRC",
+              "CCNH",
+              "ZMYND8",
+              "DDX60L",
+              "CBLB",
+              "GLS",
+              "RASSF2",
+              "DPF3",
+              "CCNL1"
+            ]
+          },
+          {
+            "term": "LEF1 29337183 ChIP-Seq mESC Mouse Stem",
+            "pval": 2.4287759917987606e-15,
+            "adj_pval": 3.0319220297621195e-13,
+            "combined_score": 70.7,
+            "n_overlap": 174,
+            "overlap_sample": [
+              "RB1",
+              "SEMA5A",
+              "SLC23A2",
+              "ZMYND8",
+              "JADE1",
+              "CBLB",
+              "ADARB1",
+              "FRY",
+              "CDH6",
+              "ZFP36"
+            ]
+          },
+          {
+            "term": "KDM5B 21448134 ChIP-Seq MESCs Mouse",
+            "pval": 3.111361054641091e-15,
+            "adj_pval": 3.3291563284659673e-13,
+            "combined_score": 66.04,
+            "n_overlap": 210,
+            "overlap_sample": [
+              "SLC23A2",
+              "TFRC",
+              "WIPF1",
+              "RAPH1",
+              "JMJD1C",
+              "ADARB1",
+              "SMC6",
+              "FNBP1L",
+              "FBXO3",
+              "CCNL2"
+            ]
+          },
+          {
+            "term": "MBD3 35695185 ChIP-Seq nicBasalRootGanglia Mouse Embryo",
+            "pval": 1.5126806520497416e-14,
+            "adj_pval": 1.4162472604815706e-12,
+            "combined_score": 59.75,
+            "n_overlap": 239,
+            "overlap_sample": [
+              "RB1",
+              "WIPF1",
+              "RAPH1",
+              "JMJD1C",
+              "CBLB",
+              "ADARB1",
+              "SMC6",
+              "FNBP1L",
+              "GLS",
+              "IFIT2"
+            ]
+          },
+          {
+            "term": "PHOX2B 30127528 ChIP-Seq KELLY Human BrainNeuroblastoma",
+            "pval": 2.5413131608176152e-14,
+            "adj_pval": 2.1149372860582156e-12,
+            "combined_score": 67.73,
+            "n_overlap": 146,
+            "overlap_sample": [
+              "SEMA5A",
+              "ANKRD36",
+              "JMJD1C",
+              "DDX60L",
+              "CBLB",
+              "GLS",
+              "CDH6",
+              "RGS2",
+              "MPRIP",
+              "PPIP5K2"
+            ]
+          },
+          {
+            "term": "BRD4 25478319 ChIP-Seq HGPS Human",
+            "pval": 1.2765990986383098e-13,
+            "adj_pval": 9.561727248800941e-12,
+            "combined_score": 64.01,
+            "n_overlap": 138,
+            "overlap_sample": [
+              "SEMA5A",
+              "SLC46A3",
+              "OXTR",
+              "CCNH",
+              "RAPH1",
+              "GLS",
+              "EFEMP1",
+              "SESN1",
+              "KIF5B",
+              "DPF3"
+            ]
+          },
+          {
+            "term": "SMARCA4 23332759 ChIP-Seq OLIGODENDROCYTES Mouse",
+            "pval": 1.7702121734196061e-13,
+            "adj_pval": 1.20535356171935e-11,
+            "combined_score": 60.46,
+            "n_overlap": 155,
+            "overlap_sample": [
+              "SEMA5A",
+              "CCNH",
+              "WIPF1",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "LIPA",
+              "CDH6",
+              "EFEMP1",
+              "RASSF2"
+            ]
+          },
+          {
+            "term": "PHOX2B 30127528 ChIP-Seq BE2C Human Brain Neuroblastoma",
+            "pval": 9.663026203074683e-13,
+            "adj_pval": 6.031338855085781e-11,
+            "combined_score": 74.37,
+            "n_overlap": 78,
+            "overlap_sample": [
+              "TENM3",
+              "COL14A1",
+              "DENND1A",
+              "JMJD1C",
+              "CBLB",
+              "DDX60L",
+              "SH3RF1",
+              "GLS",
+              "UFL1",
+              "C1QTNF3"
+            ]
+          },
+          {
+            "term": "STAT3 23295773 ChIP-Seq U87 Human",
+            "pval": 1.2160398454995692e-12,
+            "adj_pval": 7.006260340609057e-11,
+            "combined_score": 52.41,
+            "n_overlap": 181,
+            "overlap_sample": [
+              "SEMA5A",
+              "TFRC",
+              "WIPF1",
+              "ZMYND8",
+              "RAPH1",
+              "JMJD1C",
+              "DDX60L",
+              "CBLB",
+              "GLS",
+              "CDH6"
+            ]
+          },
+          {
+            "term": "FOXA1 33576154 ChIP-Seq Human Lung ProstateCancer",
+            "pval": 4.0544486811517786e-12,
+            "adj_pval": 2.1691300444162015e-10,
+            "combined_score": 46.14,
+            "n_overlap": 238,
+            "overlap_sample": [
+              "TFRC",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "LIPA",
+              "GLS",
+              "RABGEF1",
+              "BAIAP2L1",
+              "MSANTD2",
+              "CCNL1"
+            ]
+          },
+          {
+            "term": "NR3C1 27076634 ChIP-Seq BEAS2B Human Lung Inflammation",
+            "pval": 1.1398900815787496e-11,
+            "adj_pval": 5.691851140683222e-10,
+            "combined_score": 45.47,
+            "n_overlap": 200,
+            "overlap_sample": [
+              "SLC46A3",
+              "SLC23A2",
+              "WIPF1",
+              "ZMYND8",
+              "CBLB",
+              "FNBP1L",
+              "DPF3",
+              "SLC12A6",
+              "CCNL1",
+              "STARD4"
+            ]
+          }
+        ]
+      }
+    },
+    "M4b_Fibroblast_UP_All": {
+      "n_genes": 126,
+      "enrichr": {
+        "ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X": [
+          {
+            "term": "TP63 CHEA",
+            "pval": 0.006780430365070018,
+            "adj_pval": 0.6102387328563016,
+            "combined_score": 10.42,
+            "n_overlap": 17,
+            "overlap_sample": [
+              "KCNG1",
+              "IL1RN",
+              "CD40",
+              "CD82",
+              "LAMB3",
+              "VDR",
+              "TNC",
+              "KCNJ15",
+              "SLC1A3",
+              "ARAP3"
+            ]
+          },
+          {
+            "term": "ESR1 CHEA",
+            "pval": 0.016401032929840364,
+            "adj_pval": 0.7380464818428164,
+            "combined_score": 17.72,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "MLPH",
+              "IGSF3",
+              "PHACTR1",
+              "GPRC5C"
+            ]
+          },
+          {
+            "term": "SUZ12 CHEA",
+            "pval": 0.03538817677611823,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 5.69,
+            "n_overlap": 17,
+            "overlap_sample": [
+              "SLC22A4",
+              "HS3ST3B1",
+              "SPON1",
+              "ARG2",
+              "RAMP2",
+              "DGAT2",
+              "KCNE3",
+              "STAC",
+              "NPAS2",
+              "GNAO1"
+            ]
+          },
+          {
+            "term": "MYOD1 ENCODE",
+            "pval": 0.08756427818551792,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 7.18,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CD82",
+              "TNC",
+              "TRIM16"
+            ]
+          },
+          {
+            "term": "PPARD CHEA",
+            "pval": 0.10597871943995356,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 5.13,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "MMD",
+              "EPB41L3",
+              "POU2F2",
+              "TNFRSF21"
+            ]
+          },
+          {
+            "term": "SOX2 CHEA",
+            "pval": 0.11652869268631222,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 3.63,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "HS3ST3B1",
+              "SALL1",
+              "CD82",
+              "BASP1",
+              "PMAIP1",
+              "PHACTR1",
+              "UBALD2",
+              "TRIB3"
+            ]
+          },
+          {
+            "term": "TP53 CHEA",
+            "pval": 0.14259917724442078,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 3.97,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "HS3ST3B1",
+              "S100A2",
+              "PMAIP1",
+              "PRDM1"
+            ]
+          },
+          {
+            "term": "ZEB1 ENCODE",
+            "pval": 0.14402060793903446,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 5.94,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "WWC1",
+              "MAP7"
+            ]
+          },
+          {
+            "term": "EZH2 ENCODE",
+            "pval": 0.1649778660827126,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 3.46,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "SPON1",
+              "IGSF3",
+              "DMC1",
+              "UBALD2"
+            ]
+          },
+          {
+            "term": "NANOG CHEA",
+            "pval": 0.17353269782499986,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 2.87,
+            "n_overlap": 6,
+            "overlap_sample": [
+              "HS3ST3B1",
+              "NQO1",
+              "SALL1",
+              "BASP1",
+              "MAP7",
+              "PHACTR1"
+            ]
+          },
+          {
+            "term": "RELA ENCODE",
+            "pval": 0.19053071613560363,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 2.77,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "IL32",
+              "CD40",
+              "WWC1",
+              "PMAIP1",
+              "GTPBP2"
+            ]
+          },
+          {
+            "term": "FOSL2 ENCODE",
+            "pval": 0.3505817929496448,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 1.71,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "SLC22A4",
+              "S100A2"
+            ]
+          },
+          {
+            "term": "FOXA1 ENCODE",
+            "pval": 0.3710103759329366,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 1.55,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "CXCL8",
+              "UBALD2"
+            ]
+          },
+          {
+            "term": "VDR CHEA",
+            "pval": 0.38197067523865846,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 2.03,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "VDR"
+            ]
+          },
+          {
+            "term": "AR CHEA",
+            "pval": 0.3856171408509308,
+            "adj_pval": 0.9999961820774861,
+            "combined_score": 1.12,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "KCNG1",
+              "BARD1",
+              "CXCL8",
+              "WWC1",
+              "CXCL1",
+              "PHACTR1",
+              "PRDM1",
+              "CYP7B1"
+            ]
+          }
+        ],
+        "TRRUST_Transcription_Factors_2019": [
+          {
+            "term": "JUN human",
+            "pval": 3.58034443114581e-08,
+            "adj_pval": 4.335150489846924e-06,
+            "combined_score": 209.85,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "NQO1",
+              "CXCL8",
+              "CD82",
+              "VDR",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "TNC",
+              "CCL2",
+              "TNFRSF1B"
+            ]
+          },
+          {
+            "term": "RELA human",
+            "pval": 5.858311472766114e-08,
+            "adj_pval": 4.335150489846924e-06,
+            "combined_score": 130.29,
+            "n_overlap": 13,
+            "overlap_sample": [
+              "IL1RN",
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "MMP3",
+              "TNC",
+              "CXCL1",
+              "POU2F2",
+              "CXCL5",
+              "CCL5"
+            ]
+          },
+          {
+            "term": "NFKBIA human",
+            "pval": 9.925819324341734e-08,
+            "adj_pval": 4.896737533341922e-06,
+            "combined_score": 945.26,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "NFKB1 human",
+            "pval": 4.915605743864917e-07,
+            "adj_pval": 1.8187741252300192e-05,
+            "combined_score": 102.9,
+            "n_overlap": 12,
+            "overlap_sample": [
+              "IL1RN",
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "TNC",
+              "ADORA1",
+              "CCL2",
+              "CXCL1"
+            ]
+          },
+          {
+            "term": "ETS2 human",
+            "pval": 1.6099102095586529e-06,
+            "adj_pval": 4.7653342202936126e-05,
+            "combined_score": 405.18,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD163",
+              "CXCL8",
+              "MMP1",
+              "MMP3",
+              "TNC"
+            ]
+          },
+          {
+            "term": "NR1H3 mouse",
+            "pval": 3.3540057233297543e-06,
+            "adj_pval": 8.273214117546728e-05,
+            "combined_score": 631.41,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "ARG2",
+              "APOE",
+              "CYP7B1",
+              "PLTP"
+            ]
+          },
+          {
+            "term": "NFKB1 mouse",
+            "pval": 5.016921862527185e-06,
+            "adj_pval": 0.00010607206223628905,
+            "combined_score": 96.73,
+            "n_overlap": 9,
+            "overlap_sample": [
+              "NQO1",
+              "CD40",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "PMAIP1",
+              "CCL2",
+              "CXCL1",
+              "APOE"
+            ]
+          },
+          {
+            "term": "STAT3 human",
+            "pval": 3.275289062660547e-05,
+            "adj_pval": 0.0006059284765922013,
+            "combined_score": 88.82,
+            "n_overlap": 7,
+            "overlap_sample": [
+              "IL1RN",
+              "CXCL8",
+              "VDR",
+              "MMP1",
+              "MMP3",
+              "CCL2",
+              "PRDM1"
+            ]
+          },
+          {
+            "term": "SPI1 human",
+            "pval": 4.448374860635153e-05,
+            "adj_pval": 0.0007315105326377807,
+            "combined_score": 143.96,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD40",
+              "CD163",
+              "CCL5",
+              "CCL2",
+              "CTSS"
+            ]
+          },
+          {
+            "term": "ATF4 human",
+            "pval": 6.759070973245653e-05,
+            "adj_pval": 0.0010003425040403567,
+            "combined_score": 201.52,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CXCL8",
+              "CCL2",
+              "TRIB3",
+              "APOE"
+            ]
+          },
+          {
+            "term": "FOS human",
+            "pval": 0.00045822594916425315,
+            "adj_pval": 0.006165221861482679,
+            "combined_score": 94.27,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "NQO1",
+              "CXCL8",
+              "MMP1",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "CEBPB human",
+            "pval": 0.0005575074436980662,
+            "adj_pval": 0.006875925138942817,
+            "combined_score": 86.93,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CXCL8",
+              "TNFAIP6",
+              "MMP1",
+              "PRDM1"
+            ]
+          },
+          {
+            "term": "SP1 human",
+            "pval": 0.0008188695782044151,
+            "adj_pval": 0.009322515198019495,
+            "combined_score": 25.74,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "CD163",
+              "VDR",
+              "CCL5",
+              "TNC",
+              "CCL2",
+              "CXCL1",
+              "APOE",
+              "CYP7B1",
+              "CXCL5",
+              "CES1"
+            ]
+          },
+          {
+            "term": "RELA mouse",
+            "pval": 0.0010170108024434017,
+            "adj_pval": 0.010751257054401674,
+            "combined_score": 48.5,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD40",
+              "CCL5",
+              "MMP3",
+              "CCL2",
+              "APOE"
+            ]
+          },
+          {
+            "term": "ZNF148 human",
+            "pval": 0.0013770854820660235,
+            "adj_pval": 0.013398242573962023,
+            "combined_score": 301.57,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "MMP3",
+              "CXCL5"
+            ]
+          }
+        ],
+        "ChEA_2022": [
+          {
+            "term": "RELA 24523406 ChIP-Seq FIBROSARCOMA Human",
+            "pval": 1.1670655878303586e-12,
+            "adj_pval": 8.181129770690814e-10,
+            "combined_score": 157.1,
+            "n_overlap": 31,
+            "overlap_sample": [
+              "CXCL6",
+              "CSF3",
+              "IL1RN",
+              "CD40",
+              "IGSF3",
+              "WWC1",
+              "TNC",
+              "AKR1B1",
+              "CXCL1",
+              "PRDM1"
+            ]
+          },
+          {
+            "term": "SOX2 20726797 ChIP-Seq SW620 Human",
+            "pval": 2.1222421972569918e-05,
+            "adj_pval": 0.0066721066794828265,
+            "combined_score": 29.03,
+            "n_overlap": 28,
+            "overlap_sample": [
+              "CXCL6",
+              "IL1RN",
+              "CD82",
+              "KCNE3",
+              "IGSF3",
+              "WWC1",
+              "QPRT",
+              "LOXL3",
+              "AKR1B1",
+              "ZNF22"
+            ]
+          },
+          {
+            "term": "RELB 30642670 ChIP-Seq CTB1 Human Placenta Inflammation",
+            "pval": 2.8553951552708247e-05,
+            "adj_pval": 0.0066721066794828265,
+            "combined_score": 92.06,
+            "n_overlap": 7,
+            "overlap_sample": [
+              "GBP5",
+              "CXCL8",
+              "CXCL1",
+              "PRDM1",
+              "TNFRSF1B",
+              "CXCL3",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "SUZ12 16625203 ChIP-ChIP MESCs Mouse",
+            "pval": 0.0002923798061754642,
+            "adj_pval": 0.041477113507504666,
+            "combined_score": 24.16,
+            "n_overlap": 16,
+            "overlap_sample": [
+              "SLC22A4",
+              "HS3ST3B1",
+              "SPON1",
+              "ARG2",
+              "RAMP2",
+              "DGAT2",
+              "STAC",
+              "LOXL3",
+              "PRDM1",
+              "TNFRSF1B"
+            ]
+          },
+          {
+            "term": "SOX2 30713093 ChIP-Seq Epithelial Human Tongue SCC",
+            "pval": 0.00029584246439019025,
+            "adj_pval": 0.041477113507504666,
+            "combined_score": 24.1,
+            "n_overlap": 16,
+            "overlap_sample": [
+              "RIPOR3",
+              "S100A2",
+              "CD82",
+              "LAMB3",
+              "TNC",
+              "KCNJ15",
+              "SLC1A3",
+              "PRDM1",
+              "H2AC11",
+              "ADGRG1"
+            ]
+          },
+          {
+            "term": "TCF21 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 0.000510868700350241,
+            "adj_pval": 0.05968649315758648,
+            "combined_score": 18.23,
+            "n_overlap": 22,
+            "overlap_sample": [
+              "IL32",
+              "SRPX",
+              "S100A2",
+              "CD82",
+              "LAMB3",
+              "VDR",
+              "ARAP3",
+              "ZNF22",
+              "POU2F2",
+              "TNFRSF1B"
+            ]
+          },
+          {
+            "term": "SUZ12 20075857 ChIP-Seq MESCs Mouse",
+            "pval": 0.0012630072073242947,
+            "adj_pval": 0.1109917365416887,
+            "combined_score": 12.65,
+            "n_overlap": 37,
+            "overlap_sample": [
+              "KCNG1",
+              "SLC22A4",
+              "SPON1",
+              "RAMP2",
+              "KCNE3",
+              "LAMC3",
+              "LOXL3",
+              "CIB2",
+              "CXCL1",
+              "NPAS2"
+            ]
+          },
+          {
+            "term": "TP63 17297297 ChIP-ChIP HaCaT Human",
+            "pval": 0.0012666674640991577,
+            "adj_pval": 0.1109917365416887,
+            "combined_score": 104.15,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "S100A2",
+              "VDR",
+              "PMAIP1"
+            ]
+          },
+          {
+            "term": "NFKB1 27076634 ChIP-Seq BEAS2B Human Lung Inflammation",
+            "pval": 0.0018759915195202795,
+            "adj_pval": 0.13626570858821382,
+            "combined_score": 11.52,
+            "n_overlap": 38,
+            "overlap_sample": [
+              "KCNG1",
+              "CXCL6",
+              "SPON1",
+              "CXCL8",
+              "CD82",
+              "TNFAIP6",
+              "WWC1",
+              "TNC",
+              "AKR1B1",
+              "CXCL1"
+            ]
+          },
+          {
+            "term": "SMRT 22465074 ChIP-Seq MACROPHAGES Mouse",
+            "pval": 0.00206033567172537,
+            "adj_pval": 0.13626570858821382,
+            "combined_score": 13.7,
+            "n_overlap": 20,
+            "overlap_sample": [
+              "SLC22A4",
+              "IL1RN",
+              "CD40",
+              "ARG2",
+              "MMD",
+              "GMFG",
+              "CXCL1",
+              "GTPBP2",
+              "POU2F2",
+              "TUBA4A"
+            ]
+          },
+          {
+            "term": "NR1H3 23393188 ChIP-Seq ATHEROSCLEROTIC-FOAM Human",
+            "pval": 0.0021382636155069215,
+            "adj_pval": 0.13626570858821382,
+            "combined_score": 19.46,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "BARD1",
+              "IL1RN",
+              "MLPH",
+              "CD82",
+              "BASP1",
+              "CCL5",
+              "TRIB3",
+              "GTPBP2",
+              "PLTP",
+              "TNFRSF21"
+            ]
+          },
+          {
+            "term": "IRF8 27001747 Chip-Seq BMDM Mouse",
+            "pval": 0.0026659042107895947,
+            "adj_pval": 0.15573323764695882,
+            "combined_score": 13.07,
+            "n_overlap": 19,
+            "overlap_sample": [
+              "BARD1",
+              "HS3ST3B1",
+              "IL1RN",
+              "CD40",
+              "MMD",
+              "TMEM176B",
+              "CIB2",
+              "TNFRSF1B",
+              "TUBA4A",
+              "CTSS"
+            ]
+          },
+          {
+            "term": "DNAJC2 21179169 ChIP-ChIP NT2 Human",
+            "pval": 0.003030765570858073,
+            "adj_pval": 0.163428205013193,
+            "combined_score": 15.65,
+            "n_overlap": 12,
+            "overlap_sample": [
+              "IL32",
+              "NQO1",
+              "CSF3",
+              "CD82",
+              "CCL7",
+              "CCL5",
+              "DMC1",
+              "CIB2",
+              "TRIB3",
+              "CYP7B1"
+            ]
+          },
+          {
+            "term": "NR3C1 21868756 ChIP-Seq MCF10A Human",
+            "pval": 0.0039495286068647805,
+            "adj_pval": 0.19462599672743885,
+            "combined_score": 13.84,
+            "n_overlap": 13,
+            "overlap_sample": [
+              "KCNG1",
+              "SRPX",
+              "CD163",
+              "ARG2",
+              "DGAT2",
+              "CD82",
+              "WWC1",
+              "TNC",
+              "AKR1B1",
+              "CYP7B1"
+            ]
+          },
+          {
+            "term": "ELF3 26769127 Chip-Seq PDAC-Cell Line Human",
+            "pval": 0.004164607633254754,
+            "adj_pval": 0.19462599672743885,
+            "combined_score": 11.35,
+            "n_overlap": 20,
+            "overlap_sample": [
+              "GBP5",
+              "S100A2",
+              "CD82",
+              "LAMB3",
+              "VDR",
+              "TMEM132A",
+              "CIB2",
+              "CXCL1",
+              "NETO2",
+              "LCTL"
+            ]
+          }
+        ]
+      }
+    },
+    "Mechano_Soft4kPa_Concordant_DN": {
+      "n_genes": 510,
+      "enrichr": {
+        "ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X": [
+          {
+            "term": "UBTF ENCODE",
+            "pval": 4.039005710172524e-07,
+            "adj_pval": 4.1601758814776995e-05,
+            "combined_score": 29.26,
+            "n_overlap": 75,
+            "overlap_sample": [
+              "RB1",
+              "PHTF2",
+              "ANKRD33B",
+              "BMPR2",
+              "SETD7",
+              "CBLB",
+              "ARID4B",
+              "GLS",
+              "EEA1",
+              "DOCK11"
+            ]
+          },
+          {
+            "term": "SALL4 CHEA",
+            "pval": 1.623975898243411e-06,
+            "adj_pval": 5.878260363050651e-05,
+            "combined_score": 41.71,
+            "n_overlap": 26,
+            "overlap_sample": [
+              "PHTF2",
+              "ZMYND8",
+              "ARHGAP12",
+              "UBL3",
+              "STK38",
+              "STK38L",
+              "SLC12A6",
+              "PITX2",
+              "UBE2H",
+              "ZFHX3"
+            ]
+          },
+          {
+            "term": "NFE2L2 CHEA",
+            "pval": 1.712114668849704e-06,
+            "adj_pval": 5.878260363050651e-05,
+            "combined_score": 28.78,
+            "n_overlap": 52,
+            "overlap_sample": [
+              "PHTF2",
+              "COL14A1",
+              "ARHGAP5",
+              "SYNE1",
+              "EEA1",
+              "UBL3",
+              "CEP170",
+              "METTL15",
+              "CACNA2D1",
+              "ANKRD44"
+            ]
+          },
+          {
+            "term": "SMAD4 CHEA",
+            "pval": 4.551824398545697e-05,
+            "adj_pval": 0.001172094782625517,
+            "combined_score": 22.96,
+            "n_overlap": 32,
+            "overlap_sample": [
+              "SEMA5A",
+              "ZNF131",
+              "TMEM87B",
+              "INSIG2",
+              "KIAA1671",
+              "FMN2",
+              "FRY",
+              "UACA",
+              "SYNE1",
+              "ADAMTSL1"
+            ]
+          },
+          {
+            "term": "ZMIZ1 ENCODE",
+            "pval": 0.0012225797919229995,
+            "adj_pval": 0.025185143713613793,
+            "combined_score": 11.81,
+            "n_overlap": 39,
+            "overlap_sample": [
+              "DDX5",
+              "BMPR2",
+              "KMT2A",
+              "UBR1",
+              "GLS",
+              "ATXN2",
+              "MSANTD2",
+              "MAN2A1",
+              "LEO1",
+              "IDS"
+            ]
+          },
+          {
+            "term": "TCF7L2 ENCODE",
+            "pval": 0.002223291457566004,
+            "adj_pval": 0.038166503354883065,
+            "combined_score": 11.63,
+            "n_overlap": 27,
+            "overlap_sample": [
+              "PHTF2",
+              "RBM25",
+              "SEMA3C",
+              "LRP1",
+              "SRP54",
+              "UBR4",
+              "ARHGAP5",
+              "KIF5B",
+              "PSD3",
+              "DPF3"
+            ]
+          },
+          {
+            "term": "SOX2 CHEA",
+            "pval": 0.005312855538508352,
+            "adj_pval": 0.06493385650376693,
+            "combined_score": 8.85,
+            "n_overlap": 32,
+            "overlap_sample": [
+              "PHTF2",
+              "DOCK7",
+              "STK39",
+              "ARHGAP12",
+              "ADAMTSL1",
+              "CDH6",
+              "UBL3",
+              "HLTF",
+              "STK38",
+              "PLXNA2"
+            ]
+          },
+          {
+            "term": "STAT3 CHEA",
+            "pval": 0.005849566141997469,
+            "adj_pval": 0.06493385650376693,
+            "combined_score": 13.19,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "EEA1",
+              "KIAA1109",
+              "ZFHX3",
+              "MAP3K1",
+              "ZMYND8",
+              "EBF1",
+              "ATP10A",
+              "AKAP6",
+              "KLF4",
+              "GLS"
+            ]
+          },
+          {
+            "term": "EGR1 ENCODE",
+            "pval": 0.00589248864484855,
+            "adj_pval": 0.06493385650376693,
+            "combined_score": 9.38,
+            "n_overlap": 24,
+            "overlap_sample": [
+              "RBM39",
+              "TMEM87B",
+              "DDX5",
+              "RBM25",
+              "MAP3K1",
+              "LENG8",
+              "ARID4B",
+              "DICER1",
+              "ZDHHC17",
+              "SETX"
+            ]
+          },
+          {
+            "term": "TCF3 CHEA",
+            "pval": 0.006304257912987081,
+            "adj_pval": 0.06493385650376693,
+            "combined_score": 8.04,
+            "n_overlap": 39,
+            "overlap_sample": [
+              "SLC23A2",
+              "PHTF2",
+              "ZMYND8",
+              "SMC6",
+              "PKD2",
+              "UACA",
+              "GIGYF2",
+              "COMP",
+              "ATXN2",
+              "NUAK1"
+            ]
+          },
+          {
+            "term": "GATA2 CHEA",
+            "pval": 0.008833879835679197,
+            "adj_pval": 0.08271723846135975,
+            "combined_score": 7.74,
+            "n_overlap": 31,
+            "overlap_sample": [
+              "ZNF670",
+              "OXTR",
+              "INTU",
+              "DOCK9",
+              "ZMYND8",
+              "STK39",
+              "HTT",
+              "ATP10A",
+              "CSF2RB",
+              "FNBP1L"
+            ]
+          },
+          {
+            "term": "NFIC ENCODE",
+            "pval": 0.01275362010056275,
+            "adj_pval": 0.10280816275643168,
+            "combined_score": 8.93,
+            "n_overlap": 14,
+            "overlap_sample": [
+              "RB1",
+              "SLC30A7",
+              "BTBD19",
+              "PLEKHA3",
+              "FAM126B",
+              "NEAT1",
+              "N4BP2L2",
+              "CAND1",
+              "DNAJB4",
+              "HNRNPA2B1"
+            ]
+          },
+          {
+            "term": "VDR CHEA",
+            "pval": 0.012975787532365163,
+            "adj_pval": 0.10280816275643168,
+            "combined_score": 14.35,
+            "n_overlap": 6,
+            "overlap_sample": [
+              "GOLGB1",
+              "VPS13A",
+              "HTT",
+              "DDX60L",
+              "SNX30",
+              "PIK3C2B"
+            ]
+          },
+          {
+            "term": "TAF1 ENCODE",
+            "pval": 0.01611791089204094,
+            "adj_pval": 0.11858177299144405,
+            "combined_score": 5.3,
+            "n_overlap": 104,
+            "overlap_sample": [
+              "ARID4B",
+              "GLS",
+              "PTAR1",
+              "MSANTD2",
+              "KIF5B",
+              "EP300",
+              "CCNL2",
+              "FAM3C",
+              "CCNL1",
+              "SLC38A1"
+            ]
+          },
+          {
+            "term": "TCF3 ENCODE",
+            "pval": 0.040435728889829534,
+            "adj_pval": 0.2776586717101628,
+            "combined_score": 4.62,
+            "n_overlap": 30,
+            "overlap_sample": [
+              "RB1",
+              "TMEM87B",
+              "DDX5",
+              "KMT2C",
+              "GIGYF2",
+              "ZNF800",
+              "CCNL2",
+              "FAM3C",
+              "SLC12A6",
+              "CCNL1"
+            ]
+          }
+        ],
+        "TRRUST_Transcription_Factors_2019": [
+          {
+            "term": "SOX4 human",
+            "pval": 0.0008389207389571963,
+            "adj_pval": 0.14681112931750934,
+            "combined_score": 163.34,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "KMT2A",
+              "AXIN2",
+              "DICER1"
+            ]
+          },
+          {
+            "term": "MYF6 mouse",
+            "pval": 0.016411024333575143,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 52.54,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "RB1",
+              "RECK"
+            ]
+          },
+          {
+            "term": "DNMT3A mouse",
+            "pval": 0.016411024333575143,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 52.54,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "RB1",
+              "MDM2"
+            ]
+          },
+          {
+            "term": "HDAC1 mouse",
+            "pval": 0.03367417500279434,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 15.62,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "COMP",
+              "AKAP12",
+              "RECK"
+            ]
+          },
+          {
+            "term": "TWIST1 mouse",
+            "pval": 0.03686905670021314,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 14.62,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "POSTN",
+              "ZEB1",
+              "TEK"
+            ]
+          },
+          {
+            "term": "KAT2B human",
+            "pval": 0.04203645012071508,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 22.09,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "RB1",
+              "ZEB1"
+            ]
+          },
+          {
+            "term": "CDX2 human",
+            "pval": 0.047344227483145186,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 12.11,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "APC",
+              "AXIN2",
+              "KLF4"
+            ]
+          },
+          {
+            "term": "MYOG mouse",
+            "pval": 0.048231681883729255,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 19.37,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "RB1",
+              "MYEF2"
+            ]
+          },
+          {
+            "term": "E2F1 human",
+            "pval": 0.05604115861842203,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 6.11,
+            "n_overlap": 7,
+            "overlap_sample": [
+              "RB1",
+              "NPAT",
+              "LRBA",
+              "MDM2",
+              "FMN2",
+              "PCSK6",
+              "MYH10"
+            ]
+          },
+          {
+            "term": "BRCA1 human",
+            "pval": 0.057281444187961356,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 8.29,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "HNRNPA2B1",
+              "MDM2",
+              "EP300",
+              "JAK1"
+            ]
+          },
+          {
+            "term": "GATA3 human",
+            "pval": 0.07211537846363561,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 8.65,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "ZEB1",
+              "LOX",
+              "TEK"
+            ]
+          },
+          {
+            "term": "GATA4 mouse",
+            "pval": 0.10729390572935074,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 8.56,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "BMP4",
+              "LHX9"
+            ]
+          },
+          {
+            "term": "HDAC4 human",
+            "pval": 0.12408162123379068,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 7.27,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "KLF4",
+              "RECK"
+            ]
+          },
+          {
+            "term": "MYC mouse",
+            "pval": 0.12900745946342787,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 5.12,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "NFIA",
+              "HNRNPA2B1",
+              "BCAT1"
+            ]
+          },
+          {
+            "term": "E2F1 mouse",
+            "pval": 0.12900745946342787,
+            "adj_pval": 0.5763092228701469,
+            "combined_score": 5.12,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "RB1",
+              "NPAT",
+              "MYH10"
+            ]
+          }
+        ],
+        "ChEA_2022": [
+          {
+            "term": "AF4 26711339 ChIP-Seq SEM Human Blood Leukemia",
+            "pval": 3.8424020730641615e-23,
+            "adj_pval": 2.8625895444328e-20,
+            "combined_score": 144.34,
+            "n_overlap": 163,
+            "overlap_sample": [
+              "RB1",
+              "ANKRD36",
+              "WIPF1",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "ARID4B",
+              "SMC6",
+              "FNBP1L",
+              "FRY"
+            ]
+          },
+          {
+            "term": "ENL 26711339 ChIP-Seq SEM Human Blood Leukemia",
+            "pval": 2.5865571707446985e-19,
+            "adj_pval": 9.634925461024002e-17,
+            "combined_score": 134.29,
+            "n_overlap": 101,
+            "overlap_sample": [
+              "RB1",
+              "WIPF1",
+              "ZMYND8",
+              "JMJD1C",
+              "DDX60L",
+              "CBLB",
+              "ARID4B",
+              "SMC6",
+              "FNBP1L",
+              "GLS"
+            ]
+          },
+          {
+            "term": "NFKB1 27076634 ChIP-Seq BEAS2B Human Lung Inflammation",
+            "pval": 1.8533420370892515e-15,
+            "adj_pval": 4.602466058771641e-13,
+            "combined_score": 74.89,
+            "n_overlap": 172,
+            "overlap_sample": [
+              "SEMA5A",
+              "OXTR",
+              "ZMYND8",
+              "JADE1",
+              "DDX60L",
+              "CBLB",
+              "GLS",
+              "CDH6",
+              "COMP",
+              "EFEMP1"
+            ]
+          },
+          {
+            "term": "AR 27270436 ChIP-Seq VCaP Human Prostate Carcinoma",
+            "pval": 3.6062228690645655e-15,
+            "adj_pval": 6.716590093632753e-13,
+            "combined_score": 73.87,
+            "n_overlap": 163,
+            "overlap_sample": [
+              "RB1",
+              "CEP126",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "ARID4B",
+              "SMC6",
+              "TMEM131L",
+              "FNBP1L",
+              "FRY"
+            ]
+          },
+          {
+            "term": "KDM5B 21448134 ChIP-Seq MESCs Mouse",
+            "pval": 1.4168501061759377e-14,
+            "adj_pval": 2.1111066582021472e-12,
+            "combined_score": 72.18,
+            "n_overlap": 144,
+            "overlap_sample": [
+              "SLC23A2",
+              "WIPF1",
+              "RAPH1",
+              "JMJD1C",
+              "SMC6",
+              "FNBP1L",
+              "FRY",
+              "SYDE2",
+              "PPIP5K2",
+              "KIF5B"
+            ]
+          },
+          {
+            "term": "FOXA1 27270436 ChIP-Seq VCaP Human Prostate Carcinoma",
+            "pval": 5.947584202823378e-14,
+            "adj_pval": 7.384917051839027e-12,
+            "combined_score": 66.34,
+            "n_overlap": 152,
+            "overlap_sample": [
+              "CEP126",
+              "ZMYND8",
+              "JADE1",
+              "JMJD1C",
+              "CBLB",
+              "ARID4B",
+              "TMEM131L",
+              "FNBP1L",
+              "FRY",
+              "GLS"
+            ]
+          },
+          {
+            "term": "PHOX2B 30127528 ChIP-Seq KELLY Human BrainNeuroblastoma",
+            "pval": 1.6888555290194049e-12,
+            "adj_pval": 1.7974248130277953e-10,
+            "combined_score": 65.04,
+            "n_overlap": 99,
+            "overlap_sample": [
+              "SEMA5A",
+              "ANKRD36",
+              "JMJD1C",
+              "DDX60L",
+              "CBLB",
+              "GLS",
+              "CDH6",
+              "MPRIP",
+              "PPIP5K2",
+              "FAM3C"
+            ]
+          },
+          {
+            "term": "BRD4 25478319 ChIP-Seq HGPS Human",
+            "pval": 1.9534614082000232e-12,
+            "adj_pval": 1.8191609363862716e-10,
+            "combined_score": 65.64,
+            "n_overlap": 95,
+            "overlap_sample": [
+              "SEMA5A",
+              "PHTF2",
+              "ZNF131",
+              "OXTR",
+              "SYNM",
+              "WNT2B",
+              "PTPRQ",
+              "RAPH1",
+              "FMN2",
+              "GLS"
+            ]
+          },
+          {
+            "term": "SMARCA4 23332759 ChIP-Seq OLIGODENDROCYTES Mouse",
+            "pval": 1.3590269753554215e-11,
+            "adj_pval": 1.1249723295997655e-09,
+            "combined_score": 56.52,
+            "n_overlap": 104,
+            "overlap_sample": [
+              "SEMA5A",
+              "WIPF1",
+              "ZMYND8",
+              "JMJD1C",
+              "CBLB",
+              "CDH6",
+              "EFEMP1",
+              "KIF5B",
+              "FBXO3",
+              "DPF3"
+            ]
+          },
+          {
+            "term": "SMARCD1 25818293 ChIP-Seq ESCs Mouse",
+            "pval": 2.5128373744713477e-11,
+            "adj_pval": 1.872063843981154e-09,
+            "combined_score": 57.93,
+            "n_overlap": 89,
+            "overlap_sample": [
+              "PHTF2",
+              "TENM3",
+              "COL14A1",
+              "LRRK2",
+              "RAPH1",
+              "JMJD1C",
+              "FNBP1L",
+              "PCSK6",
+              "PKD2",
+              "UFL1"
+            ]
+          },
+          {
+            "term": "MBD3 35695185 ChIP-Seq nicBasalRootGanglia Mouse Embryo",
+            "pval": 1.0196884844590822e-10,
+            "adj_pval": 6.9060720083819665e-09,
+            "combined_score": 44.56,
+            "n_overlap": 152,
+            "overlap_sample": [
+              "RB1",
+              "CEP126",
+              "WIPF1",
+              "RAPH1",
+              "JADE1",
+              "JMJD1C",
+              "CBLB",
+              "ARID4B",
+              "SMC6",
+              "TMEM131L"
+            ]
+          },
+          {
+            "term": "PHOX2B 30127528 ChIP-Seq BE2C Human Brain Neuroblastoma",
+            "pval": 1.665173834427235e-10,
+            "adj_pval": 1.0337954222069084e-08,
+            "combined_score": 66.07,
+            "n_overlap": 53,
+            "overlap_sample": [
+              "TENM3",
+              "COL14A1",
+              "JMJD1C",
+              "DDX60L",
+              "CBLB",
+              "GLS",
+              "C1QTNF3",
+              "UFL1",
+              "SIPA1L1",
+              "CEP170"
+            ]
+          },
+          {
+            "term": "TEAD4 22529382 ChIP-Seq TROPHECTODERM Mouse",
+            "pval": 1.8190162627789237e-10,
+            "adj_pval": 1.0424362429002293e-08,
+            "combined_score": 50.96,
+            "n_overlap": 89,
+            "overlap_sample": [
+              "SEMA5A",
+              "MYOM1",
+              "SLC23A2",
+              "RBM25",
+              "ANKRD33B",
+              "DOCK9",
+              "ZMYND8",
+              "FMN1",
+              "FRY",
+              "PCSK6"
+            ]
+          },
+          {
+            "term": "NR3C1 27076634 ChIP-Seq BEAS2B Human Lung Inflammation",
+            "pval": 4.5703934351276233e-10,
+            "adj_pval": 2.432102220835771e-08,
+            "combined_score": 42.07,
+            "n_overlap": 132,
+            "overlap_sample": [
+              "SLC23A2",
+              "ANKRD36",
+              "WIPF1",
+              "ZMYND8",
+              "JADE1",
+              "CBLB",
+              "FNBP1L",
+              "CDH6",
+              "COMP",
+              "EFEMP1"
+            ]
+          },
+          {
+            "term": "SMAD4 21799915 ChIP-Seq A2780 Human",
+            "pval": 5.472233089701249e-10,
+            "adj_pval": 2.553027641388877e-08,
+            "combined_score": 44.99,
+            "n_overlap": 102,
+            "overlap_sample": [
+              "SEMA5A",
+              "WIPF1",
+              "FRY",
+              "GLS",
+              "DOCK11",
+              "EFEMP1",
+              "PPIP5K2",
+              "KIF5B",
+              "MACROD2",
+              "SLC12A6"
+            ]
+          }
+        ]
+      }
+    },
+    "Mechano_Soft4kPa_Concordant_UP": {
+      "n_genes": 53,
+      "enrichr": {
+        "ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X": [
+          {
+            "term": "TP63 CHEA",
+            "pval": 0.00332754975717892,
+            "adj_pval": 0.22627338348816659,
+            "combined_score": 17.73,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "KCNG1",
+              "CD40",
+              "IL1RN",
+              "LAMB3",
+              "CD82",
+              "RBP1",
+              "KCNJ15",
+              "AKR1B1",
+              "ARSI",
+              "MDFI"
+            ]
+          },
+          {
+            "term": "FOXA1 ENCODE",
+            "pval": 0.10264635997843866,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 8.68,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "CXCL8",
+              "UBALD2"
+            ]
+          },
+          {
+            "term": "SUZ12 CHEA",
+            "pval": 0.1551428049762147,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 3.09,
+            "n_overlap": 7,
+            "overlap_sample": [
+              "ARG2",
+              "RAMP2",
+              "DGAT2",
+              "ADORA1",
+              "ARSI",
+              "CPNE2",
+              "MDFI"
+            ]
+          },
+          {
+            "term": "KAT2A ENCODE",
+            "pval": 0.2128604133864499,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 6.64,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "IL4I1"
+            ]
+          },
+          {
+            "term": "FOXM1 ENCODE",
+            "pval": 0.22328255524810228,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 6.09,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "UBALD2"
+            ]
+          },
+          {
+            "term": "FOS ENCODE",
+            "pval": 0.23813500399473325,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 2.62,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "PNKD",
+              "S100A2",
+              "UBALD2"
+            ]
+          },
+          {
+            "term": "GATA2 CHEA",
+            "pval": 0.33593189531757356,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 1.63,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CSF3",
+              "UBALD2",
+              "CPNE2"
+            ]
+          },
+          {
+            "term": "ESR1 CHEA",
+            "pval": 0.336491800053793,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 2.71,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "MLPH"
+            ]
+          },
+          {
+            "term": "SOX2 CHEA",
+            "pval": 0.3381289828544276,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 1.62,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CD82",
+              "UBALD2",
+              "TRIB3"
+            ]
+          },
+          {
+            "term": "MYOD1 ENCODE",
+            "pval": 0.35745122403485163,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 2.37,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "CD82"
+            ]
+          },
+          {
+            "term": "RELA ENCODE",
+            "pval": 0.36834672261042495,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 1.58,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "IL32",
+              "CD40"
+            ]
+          },
+          {
+            "term": "HDAC2 ENCODE",
+            "pval": 0.37274315035270106,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 2.16,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "NQO1"
+            ]
+          },
+          {
+            "term": "TCF3 ENCODE",
+            "pval": 0.3855884932684854,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 1.31,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CD82",
+              "TNFRSF1B",
+              "TUBA4A"
+            ]
+          },
+          {
+            "term": "FOSL2 ENCODE",
+            "pval": 0.4070492282998012,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 1.75,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "S100A2"
+            ]
+          },
+          {
+            "term": "RAD21 ENCODE",
+            "pval": 0.4337599303749875,
+            "adj_pval": 0.9999367601672188,
+            "combined_score": 1.01,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CSF3",
+              "ARG2",
+              "CIB2",
+              "APOE"
+            ]
+          }
+        ],
+        "TRRUST_Transcription_Factors_2019": [
+          {
+            "term": "RELA human",
+            "pval": 3.249673178967519e-10,
+            "adj_pval": 3.282169910757194e-08,
+            "combined_score": 387.85,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "CD40",
+              "IL1RN",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "CCL2",
+              "CXCL1",
+              "TRIB3"
+            ]
+          },
+          {
+            "term": "NFKBIA human",
+            "pval": 1.2170986533935941e-09,
+            "adj_pval": 6.14634819963765e-08,
+            "combined_score": 3044.35,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "JUN human",
+            "pval": 5.242595123168341e-09,
+            "adj_pval": 1.5204797030675442e-07,
+            "combined_score": 476.13,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "NQO1",
+              "CXCL8",
+              "CD82",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "CCL2",
+              "TNFRSF1B"
+            ]
+          },
+          {
+            "term": "NFKB1 human",
+            "pval": 6.021701794326908e-09,
+            "adj_pval": 1.5204797030675442e-07,
+            "combined_score": 295.27,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "CD40",
+              "IL1RN",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "CCL2",
+              "CXCL1",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "NFKB1 mouse",
+            "pval": 5.239062859337803e-08,
+            "adj_pval": 1.058290697586236e-06,
+            "combined_score": 306.65,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "NQO1",
+              "CD40",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "CCL2",
+              "CXCL1",
+              "APOE"
+            ]
+          },
+          {
+            "term": "ATF4 human",
+            "pval": 2.1646657080087227e-06,
+            "adj_pval": 3.643853941814683e-05,
+            "combined_score": 684.05,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CXCL8",
+              "CCL2",
+              "TRIB3",
+              "APOE"
+            ]
+          },
+          {
+            "term": "NR1H3 mouse",
+            "pval": 1.1638584417883093e-05,
+            "adj_pval": 0.00016792814660088464,
+            "combined_score": 970.55,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "ARG2",
+              "APOE",
+              "PLTP"
+            ]
+          },
+          {
+            "term": "FOS human",
+            "pval": 1.564199666139558e-05,
+            "adj_pval": 0.00019043387946030728,
+            "combined_score": 339.07,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "NQO1",
+              "CXCL8",
+              "MMP1",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "RELA mouse",
+            "pval": 1.6969355595472928e-05,
+            "adj_pval": 0.00019043387946030728,
+            "combined_score": 195.6,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD40",
+              "CCL5",
+              "MMP3",
+              "CCL2",
+              "APOE"
+            ]
+          },
+          {
+            "term": "STAT3 human",
+            "pval": 3.667679373729757e-05,
+            "adj_pval": 0.0003704356167467054,
+            "combined_score": 153.84,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "IL1RN",
+              "CXCL8",
+              "MMP1",
+              "MMP3",
+              "CCL2"
+            ]
+          },
+          {
+            "term": "ETS2 human",
+            "pval": 8.254209511497573e-05,
+            "adj_pval": 0.0007578865096920499,
+            "combined_score": 387.46,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CXCL8",
+              "MMP1",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "ZNF148 human",
+            "pval": 0.0002451086696044955,
+            "adj_pval": 0.0020629979691711704,
+            "combined_score": 928.72,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "MMP3",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "JUN mouse",
+            "pval": 0.0004014903893870336,
+            "adj_pval": 0.003119271486776184,
+            "combined_score": 99.63,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CCL5",
+              "MMP3",
+              "CCL2",
+              "CXCL1"
+            ]
+          },
+          {
+            "term": "CEBPB human",
+            "pval": 0.0005404298149413073,
+            "adj_pval": 0.0038988150935051454,
+            "combined_score": 157.51,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CXCL8",
+              "TNFAIP6",
+              "MMP1"
+            ]
+          },
+          {
+            "term": "SPI1 human",
+            "pval": 0.0005950574954698367,
+            "adj_pval": 0.004006720469496901,
+            "combined_score": 150.21,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CD40",
+              "CCL5",
+              "CCL2"
+            ]
+          }
+        ],
+        "ChEA_2022": [
+          {
+            "term": "RELA 24523406 ChIP-Seq FIBROSARCOMA Human",
+            "pval": 1.8486161352009252e-13,
+            "adj_pval": 1.164628165176583e-10,
+            "combined_score": 335.14,
+            "n_overlap": 21,
+            "overlap_sample": [
+              "IL32",
+              "NQO1",
+              "CSF3",
+              "CD40",
+              "IL1RN",
+              "S100A2",
+              "LAMB3",
+              "MMP1",
+              "MMP3",
+              "KCNJ15"
+            ]
+          },
+          {
+            "term": "JUND 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 1.7954436767801275e-06,
+            "adj_pval": 0.0005655647581857402,
+            "combined_score": 67.57,
+            "n_overlap": 16,
+            "overlap_sample": [
+              "KCNG1",
+              "ARG2",
+              "IL1RN",
+              "DGAT2",
+              "S100A2",
+              "LAMB3",
+              "CD82",
+              "MMP3",
+              "KCNJ15",
+              "AKR1B1"
+            ]
+          },
+          {
+            "term": "RELB 30642670 ChIP-Seq CTB1 Human Placenta Inflammation",
+            "pval": 3.31094414277741e-05,
+            "adj_pval": 0.006952982699832561,
+            "combined_score": 158.88,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CXCL8",
+              "CXCL1",
+              "TNFRSF1B",
+              "CXCL3",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "JUN 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 0.00019552446632399253,
+            "adj_pval": 0.030795103446028822,
+            "combined_score": 32.4,
+            "n_overlap": 13,
+            "overlap_sample": [
+              "KCNG1",
+              "ARG2",
+              "S100A2",
+              "MMP3",
+              "KCNJ15",
+              "AKR1B1",
+              "TNFRSF1B",
+              "CXCL3",
+              "IFI27",
+              "RBP1"
+            ]
+          },
+          {
+            "term": "SOX2 20726797 ChIP-Seq SW620 Human",
+            "pval": 0.0003757871445794928,
+            "adj_pval": 0.04734918021701609,
+            "combined_score": 26.63,
+            "n_overlap": 14,
+            "overlap_sample": [
+              "ARG2",
+              "IL1RN",
+              "S100A2",
+              "CD82",
+              "QPRT",
+              "AKR1B1",
+              "CXCL1",
+              "TNFRSF1B",
+              "CXCL3",
+              "MLPH"
+            ]
+          },
+          {
+            "term": "DNAJC2 21179169 ChIP-ChIP NT2 Human",
+            "pval": 0.0008029287149584664,
+            "adj_pval": 0.08370453434746189,
+            "combined_score": 32.43,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "IL32",
+              "NQO1",
+              "CSF3",
+              "CD82",
+              "CCL5",
+              "CIB2",
+              "TRIB3",
+              "CXCL3"
+            ]
+          },
+          {
+            "term": "P63 26484246 Chip-Seq KERATINOCYTES Human",
+            "pval": 0.0009300503816384655,
+            "adj_pval": 0.08370453434746189,
+            "combined_score": 23.19,
+            "n_overlap": 12,
+            "overlap_sample": [
+              "PNKD",
+              "IL1RN",
+              "S100A2",
+              "LAMB3",
+              "CD82",
+              "LAMC3",
+              "MMP3",
+              "KCNJ15",
+              "ARHGEF19",
+              "CIB2"
+            ]
+          },
+          {
+            "term": "STAT5A 24692510 ChIP-Seq Epithelium Mouse Mammary",
+            "pval": 0.001588560936639261,
+            "adj_pval": 0.1250991737603418,
+            "combined_score": 19.18,
+            "n_overlap": 13,
+            "overlap_sample": [
+              "ARG2",
+              "CD82",
+              "GMFG",
+              "TMEM132A",
+              "ARHGEF19",
+              "UBALD2",
+              "TUBA4A",
+              "CXCL5",
+              "C1QTNF1",
+              "CTSH"
+            ]
+          },
+          {
+            "term": "BACH1 22875853 ChIP-PCR HELA AND SCP4 Human",
+            "pval": 0.0026105388167309046,
+            "adj_pval": 0.16610500762667635,
+            "combined_score": 20.49,
+            "n_overlap": 9,
+            "overlap_sample": [
+              "NQO1",
+              "C1QTNF1",
+              "TNFAIP6",
+              "MMP1",
+              "GMFG",
+              "CCL5",
+              "MMP3",
+              "CXCL1",
+              "TNFRSF1B"
+            ]
+          },
+          {
+            "term": "NR1H3 23393188 ChIP-Seq ATHEROSCLEROTIC-FOAM Human",
+            "pval": 0.0028702262313577685,
+            "adj_pval": 0.16610500762667635,
+            "combined_score": 27.32,
+            "n_overlap": 6,
+            "overlap_sample": [
+              "IL1RN",
+              "MLPH",
+              "CD82",
+              "CCL5",
+              "TRIB3",
+              "PLTP"
+            ]
+          },
+          {
+            "term": "LXR 22292898 ChIP-Seq THP-1 Human",
+            "pval": 0.0029446813443621774,
+            "adj_pval": 0.16610500762667635,
+            "combined_score": 17.47,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "IL4I1",
+              "CSF3",
+              "IL1RN",
+              "CD82",
+              "TMEM132A",
+              "ADORA1",
+              "CCL2",
+              "TRIB3",
+              "TNFRSF1B",
+              "PLTP"
+            ]
+          },
+          {
+            "term": "TCF21 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 0.0031639049071747875,
+            "adj_pval": 0.16610500762667635,
+            "combined_score": 17.08,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "IL32",
+              "C1QTNF1",
+              "S100A2",
+              "LAMB3",
+              "CD82",
+              "RBP1",
+              "ARSI",
+              "CCL2",
+              "TRIB3",
+              "TNFRSF1B"
+            ]
+          },
+          {
+            "term": "ELF3 26769127 Chip-Seq PDAC-Cell Line Human",
+            "pval": 0.0040106604763279555,
+            "adj_pval": 0.18228003450356503,
+            "combined_score": 15.83,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "C1QTNF1",
+              "S100A2",
+              "LAMB3",
+              "IFI27",
+              "CD82",
+              "TMEM132A",
+              "ADORA1",
+              "CIB2",
+              "CXCL1",
+              "TRIB3"
+            ]
+          },
+          {
+            "term": "TP63 22573176 ChIP-Seq HFKS Human",
+            "pval": 0.00406702264289565,
+            "adj_pval": 0.18228003450356503,
+            "combined_score": 13.12,
+            "n_overlap": 17,
+            "overlap_sample": [
+              "KCNG1",
+              "CSF3",
+              "CD40",
+              "ARG2",
+              "IL1RN",
+              "LAMB3",
+              "CD82",
+              "MMP1",
+              "KCNJ15",
+              "CIB2"
+            ]
+          },
+          {
+            "term": "ESR1 26153859 ChIP-Seq T47D Human Breast Carcinoma",
+            "pval": 0.004340000821513453,
+            "adj_pval": 0.18228003450356503,
+            "combined_score": 16.23,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "KCNG1",
+              "NQO1",
+              "ARG2",
+              "PNKD",
+              "MLPH",
+              "S100A2",
+              "LAMB3",
+              "CD82",
+              "TMEM132A",
+              "ARHGEF19"
+            ]
+          }
+        ]
+      }
+    },
+    "Hormone_E2P4_Repressed_UP": {
+      "n_genes": 44,
+      "enrichr": {
+        "ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X": [
+          {
+            "term": "TP63 CHEA",
+            "pval": 0.00016840729567838675,
+            "adj_pval": 0.010272845036381591,
+            "combined_score": 38.75,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "CD40",
+              "NUAK2",
+              "LAMB3",
+              "CD82",
+              "KCNJ15",
+              "ARAP3",
+              "AKR1B1",
+              "ARSI",
+              "EMP2",
+              "POU2F2"
+            ]
+          },
+          {
+            "term": "RELA ENCODE",
+            "pval": 0.004057994163925494,
+            "adj_pval": 0.12376882199972758,
+            "combined_score": 28.71,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "IL32",
+              "CD40",
+              "WWC1",
+              "PMAIP1",
+              "GTPBP2"
+            ]
+          },
+          {
+            "term": "ESR1 CHEA",
+            "pval": 0.04513987291456206,
+            "adj_pval": 0.9178440825960952,
+            "combined_score": 19.22,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "IGSF3",
+              "GPRC5C"
+            ]
+          },
+          {
+            "term": "PPARD CHEA",
+            "pval": 0.12981701149170344,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 6.76,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "EPB41L3",
+              "POU2F2"
+            ]
+          },
+          {
+            "term": "REST CHEA",
+            "pval": 0.1483222567595756,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 3.58,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "STAC",
+              "KCNJ15",
+              "ARAP3",
+              "PMAIP1",
+              "POU2F2"
+            ]
+          },
+          {
+            "term": "TP53 CHEA",
+            "pval": 0.15546129392658967,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 5.49,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "S100A2",
+              "PMAIP1"
+            ]
+          },
+          {
+            "term": "SUZ12 CHEA",
+            "pval": 0.16198415869814908,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 3.13,
+            "n_overlap": 6,
+            "overlap_sample": [
+              "ARG2",
+              "KCNE3",
+              "STAC",
+              "ADORA1",
+              "ARSI",
+              "MDFI"
+            ]
+          },
+          {
+            "term": "KAT2A ENCODE",
+            "pval": 0.18017179334329875,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 8.9,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "IL4I1"
+            ]
+          },
+          {
+            "term": "ZEB1 ENCODE",
+            "pval": 0.20869517162400106,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 6.89,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "WWC1"
+            ]
+          },
+          {
+            "term": "IRF8 CHEA",
+            "pval": 0.23455372221340634,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 5.57,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "CTSS"
+            ]
+          },
+          {
+            "term": "ZC3H11A ENCODE",
+            "pval": 0.24800537192478345,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 5.02,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "POU2F2"
+            ]
+          },
+          {
+            "term": "CEBPB ENCODE",
+            "pval": 0.2726073423089052,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 4.19,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "GTPBP2"
+            ]
+          },
+          {
+            "term": "TCF3 ENCODE",
+            "pval": 0.28127268734078886,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 2.12,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CD82",
+              "GPRC5C",
+              "TUBA4A"
+            ]
+          },
+          {
+            "term": "ETS1 ENCODE",
+            "pval": 0.2917209679014977,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 3.66,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "GTPBP2"
+            ]
+          },
+          {
+            "term": "MYOD1 ENCODE",
+            "pval": 0.3072732956921061,
+            "adj_pval": 0.9871333296862409,
+            "combined_score": 3.29,
+            "n_overlap": 1,
+            "overlap_sample": [
+              "CD82"
+            ]
+          }
+        ],
+        "TRRUST_Transcription_Factors_2019": [
+          {
+            "term": "NFKBIA human",
+            "pval": 4.6302032544249274e-10,
+            "adj_pval": 4.0745788638939364e-08,
+            "combined_score": 3925.08,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "RELA human",
+            "pval": 1.5699237323189087e-08,
+            "adj_pval": 4.876336616425537e-07,
+            "combined_score": 311.17,
+            "n_overlap": 9,
+            "overlap_sample": [
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "CXCL1",
+              "POU2F2",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "NFKB1 human",
+            "pval": 1.6623874828723424e-08,
+            "adj_pval": 4.876336616425537e-07,
+            "combined_score": 308.04,
+            "n_overlap": 9,
+            "overlap_sample": [
+              "CD40",
+              "CXCL8",
+              "MMP1",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "CXCL1",
+              "POU2F2",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "NFKB1 mouse",
+            "pval": 2.5215084566210203e-07,
+            "adj_pval": 5.5473186045662444e-06,
+            "combined_score": 294.34,
+            "n_overlap": 7,
+            "overlap_sample": [
+              "CD40",
+              "CCL5",
+              "MMP3",
+              "ADORA1",
+              "PMAIP1",
+              "CXCL1",
+              "APOE"
+            ]
+          },
+          {
+            "term": "JUN human",
+            "pval": 1.8435804034479636e-05,
+            "adj_pval": 0.0003244701510068416,
+            "combined_score": 192.29,
+            "n_overlap": 5,
+            "overlap_sample": [
+              "CXCL8",
+              "CD82",
+              "MMP1",
+              "CCL5",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "ETS2 human",
+            "pval": 4.712393618801196e-05,
+            "adj_pval": 0.0006911510640908421,
+            "combined_score": 500.91,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CXCL8",
+              "MMP1",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "RELA mouse",
+            "pval": 0.00014350777920085718,
+            "adj_pval": 0.0018040977956679189,
+            "combined_score": 150.05,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CD40",
+              "CCL5",
+              "MMP3",
+              "APOE"
+            ]
+          },
+          {
+            "term": "ZNF148 human",
+            "pval": 0.0001686210753356046,
+            "adj_pval": 0.0018548318286916506,
+            "combined_score": 1179.01,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "MMP3",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "FOS human",
+            "pval": 0.00026753202404355573,
+            "adj_pval": 0.0026158686795369895,
+            "combined_score": 221.84,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CXCL8",
+              "MMP1",
+              "MMP3"
+            ]
+          },
+          {
+            "term": "SPI1 human",
+            "pval": 0.00034315797227198235,
+            "adj_pval": 0.003019790155993445,
+            "combined_score": 196.85,
+            "n_overlap": 3,
+            "overlap_sample": [
+              "CD40",
+              "CCL5",
+              "CTSS"
+            ]
+          },
+          {
+            "term": "ATF3 human",
+            "pval": 0.000556597075446985,
+            "adj_pval": 0.00445277660357588,
+            "combined_score": 508.3,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "CD82",
+              "CCL5"
+            ]
+          },
+          {
+            "term": "NR1H3 mouse",
+            "pval": 0.0006299290459948651,
+            "adj_pval": 0.004619479670629011,
+            "combined_score": 466.55,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "ARG2",
+              "APOE"
+            ]
+          },
+          {
+            "term": "ERG human",
+            "pval": 0.0016032228519557792,
+            "adj_pval": 0.010852585459392966,
+            "combined_score": 244.33,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "CXCL8",
+              "EPB41L3"
+            ]
+          },
+          {
+            "term": "ATF4 human",
+            "pval": 0.0026875484631988683,
+            "adj_pval": 0.01636861493643301,
+            "combined_score": 170.17,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "CXCL8",
+              "APOE"
+            ]
+          },
+          {
+            "term": "STAT6 human",
+            "pval": 0.0028416743909962,
+            "adj_pval": 0.01636861493643301,
+            "combined_score": 163.6,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "CD40",
+              "CXCL8"
+            ]
+          }
+        ],
+        "ChEA_2022": [
+          {
+            "term": "RELA 24523406 ChIP-Seq FIBROSARCOMA Human",
+            "pval": 5.178026634737619e-12,
+            "adj_pval": 3.1844863803636353e-09,
+            "combined_score": 312.6,
+            "n_overlap": 18,
+            "overlap_sample": [
+              "IL32",
+              "CD40",
+              "LAMB3",
+              "S100A2",
+              "IGSF3",
+              "MMP1",
+              "WWC1",
+              "MMP3",
+              "KCNJ15",
+              "AKR1B1"
+            ]
+          },
+          {
+            "term": "NFKB1 27076634 ChIP-Seq BEAS2B Human Lung Inflammation",
+            "pval": 6.097844111129156e-05,
+            "adj_pval": 0.017347213626804726,
+            "combined_score": 34.35,
+            "n_overlap": 20,
+            "overlap_sample": [
+              "IL32",
+              "CXCL8",
+              "LAMB3",
+              "CD82",
+              "STAC",
+              "WWC1",
+              "KCNJ15",
+              "ARAP3",
+              "AKR1B1",
+              "CXCL1"
+            ]
+          },
+          {
+            "term": "TP63 23658742 ChIP-Seq EP156T Human",
+            "pval": 8.462055427709623e-05,
+            "adj_pval": 0.017347213626804726,
+            "combined_score": 34.45,
+            "n_overlap": 17,
+            "overlap_sample": [
+              "CD40",
+              "LAMB3",
+              "CD82",
+              "WWC1",
+              "MMP3",
+              "KCNJ15",
+              "ARAP3",
+              "AKR1B1",
+              "EMP2",
+              "CXCL1"
+            ]
+          },
+          {
+            "term": "RELB 30642670 ChIP-Seq CTB1 Human Placenta Inflammation",
+            "pval": 0.000244431821798128,
+            "adj_pval": 0.037581392601462184,
+            "combined_score": 122.11,
+            "n_overlap": 4,
+            "overlap_sample": [
+              "CXCL8",
+              "CXCL1",
+              "CXCL3",
+              "CXCL5"
+            ]
+          },
+          {
+            "term": "JUND 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 0.0004656079565950451,
+            "adj_pval": 0.05257696396368313,
+            "combined_score": 30.12,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "ARG2",
+              "LAMB3",
+              "S100A2",
+              "CD82",
+              "TSPAN18",
+              "MMP3",
+              "KCNJ15",
+              "AKR1B1",
+              "ARSI",
+              "PMAIP1"
+            ]
+          },
+          {
+            "term": "KLF5 25053715 ChIP-Seq YYC3 Human",
+            "pval": 0.0005129459898895915,
+            "adj_pval": 0.05257696396368313,
+            "combined_score": 29.37,
+            "n_overlap": 11,
+            "overlap_sample": [
+              "LAMB3",
+              "S100A2",
+              "KCNE3",
+              "CD82",
+              "IGSF3",
+              "STAC",
+              "WWC1",
+              "AKR1B1",
+              "MDFI",
+              "CTSS"
+            ]
+          },
+          {
+            "term": "SOX2 20726797 ChIP-Seq SW620 Human",
+            "pval": 0.0007092377109431412,
+            "adj_pval": 0.05622402177874849,
+            "combined_score": 25.56,
+            "n_overlap": 12,
+            "overlap_sample": [
+              "ARG2",
+              "S100A2",
+              "IFI27",
+              "KCNE3",
+              "CD82",
+              "IGSF3",
+              "WWC1",
+              "AKR1B1",
+              "PMAIP1",
+              "CXCL1"
+            ]
+          },
+          {
+            "term": "JUN 26020271 ChIP-Seq HCASMC Human CoronaryArtery",
+            "pval": 0.0007313693889918503,
+            "adj_pval": 0.05622402177874849,
+            "combined_score": 45.1,
+            "n_overlap": 6,
+            "overlap_sample": [
+              "RIPOR3",
+              "ARG2",
+              "ADGRG1",
+              "CXCL8",
+              "S100A2",
+              "MMP1"
+            ]
+          },
+          {
+            "term": "SOX2 30713093 ChIP-Seq Epithelial Human Tongue SCC",
+            "pval": 0.0009389122916468964,
+            "adj_pval": 0.06415900659587125,
+            "combined_score": 31.44,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "RIPOR3",
+              "ADGRG1",
+              "VANGL2",
+              "LAMB3",
+              "S100A2",
+              "IFI27",
+              "CD82",
+              "KCNJ15"
+            ]
+          },
+          {
+            "term": "TP63 22573176 ChIP-Seq HFKS Human",
+            "pval": 0.0012189485943692976,
+            "adj_pval": 0.0749653385537118,
+            "combined_score": 19.36,
+            "n_overlap": 16,
+            "overlap_sample": [
+              "ARG2",
+              "CD40",
+              "LAMB3",
+              "CD82",
+              "IGSF3",
+              "MMP1",
+              "KCNJ15",
+              "ARAP3",
+              "AKR1B1",
+              "EMP2"
+            ]
+          },
+          {
+            "term": "SMRT 22465074 ChIP-Seq MACROPHAGES Mouse",
+            "pval": 0.0018983390167046637,
+            "adj_pval": 0.10055229150295178,
+            "combined_score": 21.59,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "ARG2",
+              "CD40",
+              "NUAK2",
+              "CCL5",
+              "CXCL1",
+              "POU2F2",
+              "GTPBP2",
+              "GPRC5C",
+              "TUBA4A",
+              "CTSS"
+            ]
+          },
+          {
+            "term": "JUN 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 0.001961995931764913,
+            "adj_pval": 0.10055229150295178,
+            "combined_score": 21.37,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "ARG2",
+              "S100A2",
+              "IFI27",
+              "TSPAN18",
+              "MMP3",
+              "KCNJ15",
+              "AKR1B1",
+              "ARSI",
+              "EMP2",
+              "CXCL3"
+            ]
+          },
+          {
+            "term": "TCF21 26020271 ChIP-Seq SMOOTH MUSCLE Human",
+            "pval": 0.0023815913851628645,
+            "adj_pval": 0.1104589317084688,
+            "combined_score": 20.12,
+            "n_overlap": 10,
+            "overlap_sample": [
+              "IL32",
+              "LAMB3",
+              "S100A2",
+              "CD82",
+              "TSPAN18",
+              "FIBIN",
+              "ARAP3",
+              "ARSI",
+              "POU2F2",
+              "CTSS"
+            ]
+          },
+          {
+            "term": "TP63 17297297 ChIP-ChIP HaCaT Human",
+            "pval": 0.0025375105390328316,
+            "adj_pval": 0.1104589317084688,
+            "combined_score": 177.2,
+            "n_overlap": 2,
+            "overlap_sample": [
+              "S100A2",
+              "PMAIP1"
+            ]
+          },
+          {
+            "term": "TCF21 26020271 ChIP-Seq HCASMC Human CoronaryArtery",
+            "pval": 0.002897704187324427,
+            "adj_pval": 0.1104589317084688,
+            "combined_score": 21.82,
+            "n_overlap": 8,
+            "overlap_sample": [
+              "IL32",
+              "ADGRG1",
+              "S100A2",
+              "CD82",
+              "EPB41L3",
+              "FIBIN",
+              "ARAP3",
+              "ARSI"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "encode_ccres": [
+    {
+      "gene": "FNDC1",
+      "rsid": "rs62432291",
+      "chr": "chr6",
+      "pos": 159200055,
+      "ref": "C",
+      "alt": "T",
+      "avi": 27.04,
+      "n_ccres_1kb": 1,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E2520564",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 159199798,
+          "end": 159200102,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 2.20342
+        }
+      ]
+    },
+    {
+      "gene": "EFEMP1",
+      "rsid": "rs3791679",
+      "chr": "chr2",
+      "pos": 55869757,
+      "ref": "A",
+      "alt": "G",
+      "avi": 22.01,
+      "n_ccres_1kb": 2,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E1999669",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 55869655,
+          "end": 55869984,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 3.60365
+        },
+        {
+          "accession": "EH38E1999670",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 55870009,
+          "end": 55870210,
+          "direct_overlap": false,
+          "dist_bp": 252,
+          "zscore": 3.0223
+        }
+      ]
+    },
+    {
+      "gene": "SMURF2",
+      "rsid": "rs6504249",
+      "chr": "chr17",
+      "pos": 64680031,
+      "ref": "A",
+      "alt": "G",
+      "avi": 19.47,
+      "n_ccres_1kb": 1,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E1878566",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 64679742,
+          "end": 64680091,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 5.68156
+        }
+      ]
+    },
+    {
+      "gene": "ACKR3",
+      "rsid": "rs1669778",
+      "chr": "chr2",
+      "pos": 236642636,
+      "ref": "C",
+      "alt": "T",
+      "avi": 17.8,
+      "n_ccres_1kb": 3,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E2086605",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 236642618,
+          "end": 236642966,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 5.15677
+        },
+        {
+          "accession": "EH38E2086604",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 236642201,
+          "end": 236642465,
+          "direct_overlap": false,
+          "dist_bp": 171,
+          "zscore": 4.08758
+        },
+        {
+          "accession": "EH38E2086606",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 236643081,
+          "end": 236643331,
+          "direct_overlap": false,
+          "dist_bp": 445,
+          "zscore": 3.55697
+        }
+      ]
+    },
+    {
+      "gene": "PIEZO1",
+      "rsid": "rs78579285",
+      "chr": "chr16",
+      "pos": 88746652,
+      "ref": "C",
+      "alt": "T",
+      "avi": 16.39,
+      "n_ccres_1kb": 1,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E1837374",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 88746503,
+          "end": 88746852,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 3.80678
+        }
+      ]
+    },
+    {
+      "gene": "CMYA5/THBS4",
+      "rsid": "chr5:79850587",
+      "chr": "chr5",
+      "pos": 79850587,
+      "ref": "G",
+      "alt": "A",
+      "avi": 15.25,
+      "n_ccres_1kb": 2,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E2385767",
+          "group": "enhP",
+          "encode_label": "pELS",
+          "start": 79850698,
+          "end": 79850870,
+          "direct_overlap": false,
+          "dist_bp": 111,
+          "zscore": 3.9174
+        },
+        {
+          "accession": "EH38E2385765",
+          "group": "enhP",
+          "encode_label": "pELS",
+          "start": 79849919,
+          "end": 79850198,
+          "direct_overlap": false,
+          "dist_bp": 389,
+          "zscore": 2.25895
+        }
+      ]
+    },
+    {
+      "gene": "COL12A1",
+      "rsid": "rs41269313",
+      "chr": "chr6",
+      "pos": 75195128,
+      "ref": "G",
+      "alt": "C",
+      "avi": 14.11,
+      "n_ccres_1kb": 0,
+      "nearest_ccres": []
+    },
+    {
+      "gene": "COL5A3",
+      "rsid": "rs12971542",
+      "chr": "chr19",
+      "pos": 10008024,
+      "ref": "C",
+      "alt": "T",
+      "avi": 13.78,
+      "n_ccres_1kb": 3,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E1937909",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 10007870,
+          "end": 10008219,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 3.94635
+        },
+        {
+          "accession": "EH38E1937910",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 10008266,
+          "end": 10008420,
+          "direct_overlap": false,
+          "dist_bp": 242,
+          "zscore": 2.44748
+        },
+        {
+          "accession": "EH38E1937908",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 10007573,
+          "end": 10007780,
+          "direct_overlap": false,
+          "dist_bp": 244,
+          "zscore": 3.41448
+        }
+      ]
+    },
+    {
+      "gene": "ABI3BP",
+      "rsid": "chr3:100841115",
+      "chr": "chr3",
+      "pos": 100841115,
+      "ref": "C",
+      "alt": "T",
+      "avi": 12.51,
+      "n_ccres_1kb": 1,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E2222102",
+          "group": "CTCF",
+          "encode_label": "CTCF-only",
+          "start": 100840998,
+          "end": 100841166,
+          "direct_overlap": true,
+          "dist_bp": 0,
+          "zscore": 2.43985
+        }
+      ]
+    },
+    {
+      "gene": "FHL1 (chrX)",
+      "rsid": "rs7472980",
+      "chr": "chrX",
+      "pos": 136121870,
+      "ref": "G",
+      "alt": "A",
+      "avi": null,
+      "n_ccres_1kb": 1,
+      "nearest_ccres": [
+        {
+          "accession": "EH38E2770415",
+          "group": "enhD",
+          "encode_label": "dELS",
+          "start": 136121184,
+          "end": 136121527,
+          "direct_overlap": false,
+          "dist_bp": 343,
+          "zscore": 2.16039
+        }
+      ]
+    },
+    {
+      "gene": "BGN (chrX)",
+      "rsid": "chrX:153503691",
+      "chr": "chrX",
+      "pos": 153503691,
+      "ref": "G",
+      "alt": "C",
+      "avi": null,
+      "n_ccres_1kb": 0,
+      "nearest_ccres": []
+    }
+  ],
+  "jaspar_motif_disruption": [
+    {
+      "gene": "FNDC1",
+      "rsid": "rs62432291",
+      "chr": "chr6",
+      "pos": 159200055,
+      "ref": "C",
+      "alt": "T",
+      "avi": 27.04,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "ESR1",
+          "matrix_id": "MA0112.4",
+          "ref_score": -21.07,
+          "alt_score": -29.21,
+          "delta_bits": -8.13,
+          "rel_max": -0.818
+        },
+        {
+          "tf": "FOS",
+          "matrix_id": "MA1951.2",
+          "ref_score": -13.05,
+          "alt_score": -17.32,
+          "delta_bits": -4.27,
+          "rel_max": -0.586
+        },
+        {
+          "tf": "CTCF",
+          "matrix_id": "MA1930.2",
+          "ref_score": -8.15,
+          "alt_score": -11.33,
+          "delta_bits": -3.18,
+          "rel_max": -0.213
+        },
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": -17.54,
+          "alt_score": -19.88,
+          "delta_bits": -2.34,
+          "rel_max": -0.975
+        },
+        {
+          "tf": "AR",
+          "matrix_id": "MA0007.2",
+          "ref_score": -18.02,
+          "alt_score": -15.77,
+          "delta_bits": 2.25,
+          "rel_max": -0.818
+        }
+      ]
+    },
+    {
+      "gene": "EFEMP1",
+      "rsid": "rs3791679",
+      "chr": "chr2",
+      "pos": 55869757,
+      "ref": "A",
+      "alt": "G",
+      "avi": 22.01,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -23.06,
+          "alt_score": -31.59,
+          "delta_bits": -8.53,
+          "rel_max": -0.986
+        },
+        {
+          "tf": "PGR",
+          "matrix_id": "MA2327.1",
+          "ref_score": -8.78,
+          "alt_score": -14.06,
+          "delta_bits": -5.28,
+          "rel_max": -0.705
+        },
+        {
+          "tf": "TEAD1",
+          "matrix_id": "MA0090.4",
+          "ref_score": -1.73,
+          "alt_score": -6.84,
+          "delta_bits": -5.11,
+          "rel_max": -0.106
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -10.07,
+          "alt_score": -7.75,
+          "delta_bits": 2.32,
+          "rel_max": -0.462
+        },
+        {
+          "tf": "ESR2",
+          "matrix_id": "MA0258.2",
+          "ref_score": -6.95,
+          "alt_score": -4.68,
+          "delta_bits": 2.27,
+          "rel_max": -0.227
+        }
+      ]
+    },
+    {
+      "gene": "SMURF2",
+      "rsid": "rs6504249",
+      "chr": "chr17",
+      "pos": 64680031,
+      "ref": "A",
+      "alt": "G",
+      "avi": 19.47,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "JUN",
+          "matrix_id": "MA0488.2",
+          "ref_score": -23.82,
+          "alt_score": -34.65,
+          "delta_bits": -10.83,
+          "rel_max": -1.353
+        },
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": -16.68,
+          "alt_score": -7.45,
+          "delta_bits": 9.23,
+          "rel_max": -0.414
+        },
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -50.09,
+          "alt_score": -43.58,
+          "delta_bits": 6.51,
+          "rel_max": -1.863
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -11.43,
+          "alt_score": -5.24,
+          "delta_bits": 6.19,
+          "rel_max": -0.312
+        },
+        {
+          "tf": "PGR",
+          "matrix_id": "MA2327.1",
+          "ref_score": -8.07,
+          "alt_score": -2.84,
+          "delta_bits": 5.22,
+          "rel_max": -0.228
+        }
+      ]
+    },
+    {
+      "gene": "ACKR3",
+      "rsid": "rs1669778",
+      "chr": "chr2",
+      "pos": 236642636,
+      "ref": "C",
+      "alt": "T",
+      "avi": 17.8,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "JUN",
+          "matrix_id": "MA0488.2",
+          "ref_score": -13.09,
+          "alt_score": -24.34,
+          "delta_bits": -11.25,
+          "rel_max": -0.743
+        },
+        {
+          "tf": "PGR",
+          "matrix_id": "MA2327.1",
+          "ref_score": -7.11,
+          "alt_score": -12.34,
+          "delta_bits": -5.22,
+          "rel_max": -0.571
+        },
+        {
+          "tf": "ESR1",
+          "matrix_id": "MA0112.4",
+          "ref_score": -27.16,
+          "alt_score": -23.2,
+          "delta_bits": 3.96,
+          "rel_max": -0.901
+        },
+        {
+          "tf": "FOS",
+          "matrix_id": "MA1951.2",
+          "ref_score": -21.26,
+          "alt_score": -17.35,
+          "delta_bits": 3.91,
+          "rel_max": -0.779
+        },
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": -12.12,
+          "alt_score": -16.0,
+          "delta_bits": -3.88,
+          "rel_max": -0.673
+        }
+      ]
+    },
+    {
+      "gene": "PIEZO1",
+      "rsid": "rs78579285",
+      "chr": "chr16",
+      "pos": 88746652,
+      "ref": "C",
+      "alt": "T",
+      "avi": 16.39,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "JUN",
+          "matrix_id": "MA0488.2",
+          "ref_score": -11.57,
+          "alt_score": -25.71,
+          "delta_bits": -14.14,
+          "rel_max": -0.657
+        },
+        {
+          "tf": "NR3C1",
+          "matrix_id": "MA0113.4",
+          "ref_score": -22.54,
+          "alt_score": -11.6,
+          "delta_bits": 10.94,
+          "rel_max": -0.519
+        },
+        {
+          "tf": "ESR1",
+          "matrix_id": "MA0112.4",
+          "ref_score": -19.2,
+          "alt_score": -28.87,
+          "delta_bits": -9.67,
+          "rel_max": -0.745
+        },
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -42.28,
+          "alt_score": -33.64,
+          "delta_bits": 8.64,
+          "rel_max": -1.438
+        },
+        {
+          "tf": "PGR",
+          "matrix_id": "MA2327.1",
+          "ref_score": -3.51,
+          "alt_score": 3.76,
+          "delta_bits": 7.27,
+          "rel_max": 0.302
+        }
+      ]
+    },
+    {
+      "gene": "CMYA5/THBS4",
+      "rsid": "chr5:79850587",
+      "chr": "chr5",
+      "pos": 79850587,
+      "ref": "G",
+      "alt": "A",
+      "avi": 15.25,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": 1.09,
+          "alt_score": -8.04,
+          "delta_bits": -9.13,
+          "rel_max": 0.06
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -3.42,
+          "alt_score": -9.54,
+          "delta_bits": -6.12,
+          "rel_max": -0.204
+        },
+        {
+          "tf": "FOS",
+          "matrix_id": "MA1951.2",
+          "ref_score": -9.38,
+          "alt_score": -13.75,
+          "delta_bits": -4.37,
+          "rel_max": -0.421
+        },
+        {
+          "tf": "JUN",
+          "matrix_id": "MA0488.2",
+          "ref_score": -27.0,
+          "alt_score": -31.29,
+          "delta_bits": -4.29,
+          "rel_max": -1.533
+        },
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -34.84,
+          "alt_score": -38.14,
+          "delta_bits": -3.29,
+          "rel_max": -1.489
+        }
+      ]
+    },
+    {
+      "gene": "COL12A1",
+      "rsid": "rs41269313",
+      "chr": "chr6",
+      "pos": 75195128,
+      "ref": "G",
+      "alt": "C",
+      "avi": 14.11,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -30.05,
+          "alt_score": -42.95,
+          "delta_bits": -12.9,
+          "rel_max": -1.285
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -2.98,
+          "alt_score": -9.17,
+          "delta_bits": -6.19,
+          "rel_max": -0.178
+        },
+        {
+          "tf": "FOS",
+          "matrix_id": "MA1951.2",
+          "ref_score": -6.62,
+          "alt_score": -10.08,
+          "delta_bits": -3.46,
+          "rel_max": -0.297
+        },
+        {
+          "tf": "NR3C1",
+          "matrix_id": "MA0113.4",
+          "ref_score": -12.02,
+          "alt_score": -9.42,
+          "delta_bits": 2.6,
+          "rel_max": -0.422
+        },
+        {
+          "tf": "ESR2",
+          "matrix_id": "MA0258.2",
+          "ref_score": -7.86,
+          "alt_score": -9.7,
+          "delta_bits": -1.84,
+          "rel_max": -0.382
+        }
+      ]
+    },
+    {
+      "gene": "COL5A3",
+      "rsid": "rs12971542",
+      "chr": "chr19",
+      "pos": 10008024,
+      "ref": "C",
+      "alt": "T",
+      "avi": 13.78,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "JUN",
+          "matrix_id": "MA0488.2",
+          "ref_score": -19.87,
+          "alt_score": -36.19,
+          "delta_bits": -16.31,
+          "rel_max": -1.129
+        },
+        {
+          "tf": "AR",
+          "matrix_id": "MA0007.2",
+          "ref_score": -4.2,
+          "alt_score": -17.17,
+          "delta_bits": -12.97,
+          "rel_max": -0.218
+        },
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -37.68,
+          "alt_score": -49.74,
+          "delta_bits": -12.06,
+          "rel_max": -1.611
+        },
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": -20.41,
+          "alt_score": -11.03,
+          "delta_bits": 9.38,
+          "rel_max": -0.613
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -3.34,
+          "alt_score": -9.53,
+          "delta_bits": -6.19,
+          "rel_max": -0.199
+        }
+      ]
+    },
+    {
+      "gene": "ABI3BP",
+      "rsid": "chr3:100841115",
+      "chr": "chr3",
+      "pos": 100841115,
+      "ref": "C",
+      "alt": "T",
+      "avi": 12.51,
+      "strong_disruptions": [
+        {
+          "tf": "TEAD1",
+          "matrix_id": "MA0090.4",
+          "ref_score": 1.94,
+          "alt_score": 8.11,
+          "delta_bits": 6.17,
+          "rel_max": 0.498
+        }
+      ],
+      "top5_deltas": [
+        {
+          "tf": "JUN",
+          "matrix_id": "MA0488.2",
+          "ref_score": -8.72,
+          "alt_score": -24.09,
+          "delta_bits": -15.37,
+          "rel_max": -0.495
+        },
+        {
+          "tf": "TEAD1",
+          "matrix_id": "MA0090.4",
+          "ref_score": 1.94,
+          "alt_score": 8.11,
+          "delta_bits": 6.17,
+          "rel_max": 0.498
+        },
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -50.97,
+          "alt_score": -47.1,
+          "delta_bits": 3.87,
+          "rel_max": -2.014
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -5.99,
+          "alt_score": -2.82,
+          "delta_bits": 3.17,
+          "rel_max": -0.168
+        },
+        {
+          "tf": "ESR1",
+          "matrix_id": "MA0112.4",
+          "ref_score": -33.7,
+          "alt_score": -36.34,
+          "delta_bits": -2.64,
+          "rel_max": -1.308
+        }
+      ]
+    },
+    {
+      "gene": "FHL1 (chrX)",
+      "rsid": "rs7472980",
+      "chr": "chrX",
+      "pos": 136121870,
+      "ref": "G",
+      "alt": "A",
+      "avi": null,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": -0.98,
+          "alt_score": -11.05,
+          "delta_bits": -10.07,
+          "rel_max": -0.054
+        },
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -33.47,
+          "alt_score": -43.45,
+          "delta_bits": -9.98,
+          "rel_max": -1.431
+        },
+        {
+          "tf": "ESR1",
+          "matrix_id": "MA0112.4",
+          "ref_score": -24.66,
+          "alt_score": -17.26,
+          "delta_bits": 7.4,
+          "rel_max": -0.67
+        },
+        {
+          "tf": "PGR",
+          "matrix_id": "MA2327.1",
+          "ref_score": -13.79,
+          "alt_score": -7.05,
+          "delta_bits": 6.74,
+          "rel_max": -0.566
+        },
+        {
+          "tf": "AR",
+          "matrix_id": "MA0007.2",
+          "ref_score": -12.63,
+          "alt_score": -19.3,
+          "delta_bits": -6.67,
+          "rel_max": -0.655
+        }
+      ]
+    },
+    {
+      "gene": "BGN (chrX)",
+      "rsid": "chrX:153503691",
+      "chr": "chrX",
+      "pos": 153503691,
+      "ref": "G",
+      "alt": "C",
+      "avi": null,
+      "strong_disruptions": [],
+      "top5_deltas": [
+        {
+          "tf": "NFKB1",
+          "matrix_id": "MA0105.4",
+          "ref_score": -18.68,
+          "alt_score": -3.58,
+          "delta_bits": 15.1,
+          "rel_max": -0.153
+        },
+        {
+          "tf": "SMAD3",
+          "matrix_id": "MA0795.1",
+          "ref_score": -6.36,
+          "alt_score": -14.11,
+          "delta_bits": -7.75,
+          "rel_max": -0.353
+        },
+        {
+          "tf": "RELA",
+          "matrix_id": "MA0107.1",
+          "ref_score": -6.86,
+          "alt_score": -0.67,
+          "delta_bits": 6.19,
+          "rel_max": -0.04
+        },
+        {
+          "tf": "FOS",
+          "matrix_id": "MA1951.2",
+          "ref_score": -15.19,
+          "alt_score": -20.56,
+          "delta_bits": -5.37,
+          "rel_max": -0.682
+        },
+        {
+          "tf": "TEAD1",
+          "matrix_id": "MA0090.4",
+          "ref_score": -9.66,
+          "alt_score": -5.52,
+          "delta_bits": 4.14,
+          "rel_max": -0.338
+        }
+      ]
+    }
+  ]
+}

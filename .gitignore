@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.tar
+*.tar.gz
+*.tsv.gz
+*.mtx.gz
+*.xlsx
+*.xls
+*.h5
+*.h5ad
