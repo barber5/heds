@@ -284,13 +284,15 @@ def main():
     # 3. Load Candia et al. (2025) Olink_lme4_H.txt and Olink_lme4_H_RBC.txt
     candia = pd.read_csv(candia_dir / "Olink_lme4_H.txt", sep="\t")
     rbc_file = candia_dir / "Olink_lme4_H_RBC.txt"
-    if rbc_file.exists():
+    rbc_file_present = rbc_file.exists()
+    if rbc_file_present:
         rbc_df = pd.read_csv(rbc_file, sep="\t")
         rbc_df["RBC_flag_bool"] = rbc_df["RBC_flag"].astype(str).str.strip().str.upper() == "Y"
         candia = pd.merge(candia, rbc_df[["OlinkID", "RBC_flag_bool"]], on="OlinkID", how="left")
         candia["RBC_flag_bool"] = candia["RBC_flag_bool"].fillna(False)
     else:
-        candia["RBC_flag_bool"] = False
+        print(f"WARNING: Optional Candia RBC annotation file missing ({rbc_file}); RBC_flag counts will be reported as null.")
+        candia["RBC_flag_bool"] = np.nan
 
     bonf_thresh = 0.05 / len(candia)
     candia["candia_sig_bonf_up"] = (candia["H"] > 0) & (candia["pval"] < bonf_thresh)
@@ -308,7 +310,7 @@ def main():
             candia_padj_min=("padj", "min"),
             candia_sig_bonf_up=("candia_sig_bonf_up", "any"),
             candia_sig_fdr_up=("candia_sig_fdr_up", "any"),
-            candia_rbc_flag=("RBC_flag_bool", "any"),
+            candia_rbc_flag=("RBC_flag_bool", lambda s: bool(s.any()) if rbc_file_present else np.nan),
         )
     )
 
@@ -321,7 +323,11 @@ def main():
         n = len(df_sub)
         n_bonf = int(df_sub["candia_sig_bonf_up"].sum())
         n_fdr = int(df_sub["candia_sig_fdr_up"].sum())
-        n_rbc_among_bonf = int((df_sub["candia_sig_bonf_up"] & df_sub["candia_rbc_flag"]).sum())
+        n_rbc_among_bonf = (
+            int((df_sub["candia_sig_bonf_up"] & df_sub["candia_rbc_flag"].astype(bool)).sum())
+            if rbc_file_present
+            else None
+        )
         return {
             "label": label,
             "n_matched": n,
@@ -441,6 +447,39 @@ def main():
     plate_dummies_p = pd.get_dummies(qc_prob["plate"], drop_first=True, dtype=float).values
     X_qc_prob = np.column_stack([np.ones(len(qc_prob)), qc_prob["is_case"].values, plate_dummies_p])
     fit_qc_prob_plate = ols_hc3(qc_prob["candia_w397"].values, X_qc_prob)
+    X_qc_prob_adj3 = np.column_stack([np.ones(len(qc_prob)), qc_prob["is_case"].values, qc_prob["hemo_idx"].values, plate_dummies_p])
+    fit_qc_prob_plate_adj3 = ols_hc3(qc_prob["candia_w397"].values, X_qc_prob_adj3)
+
+    # Mathematical decomposition of the 397-protein externally weighted score case-control difference
+    case_mask_bool = (pmeta["is_case"] == 1).values
+    ctrl_mask_bool = (pmeta["is_case"] == 0).values
+    per_prot_diff = (z_sub[case_mask_bool].mean(axis=0) - z_sub[ctrl_mask_bool].mean(axis=0)) * w_H / np.sum(np.abs(w_H))
+    total_w_diff = float(np.sum(per_prot_diff))
+    us_sig_s = (u_strict["Results"].str.lower() == "significant") & (u_strict["median_diff_aff_minus_ctrl"] > 0)
+    is_41 = (us_sig_s & u_strict["candia_sig_bonf_up"]).values
+    is_4 = (us_sig_s & (~u_strict["candia_sig_bonf_up"])).values
+    is_352 = (~us_sig_s).values
+    score_decomp = {
+        "total_case_ctrl_diff": round(total_w_diff, 5),
+        "matched_41_exp_increases": {
+            "n_proteins": int(is_41.sum()),
+            "pct_of_abs_weights": round(100.0 * float(np.sum(np.abs(w_H[is_41])) / np.sum(np.abs(w_H))), 2),
+            "contribution_to_diff": round(float(np.sum(per_prot_diff[is_41])), 5),
+            "pct_of_net_diff": round(100.0 * float(np.sum(per_prot_diff[is_41]) / total_w_diff), 2),
+        },
+        "other_4_published_increases": {
+            "n_proteins": int(is_4.sum()),
+            "pct_of_abs_weights": round(100.0 * float(np.sum(np.abs(w_H[is_4])) / np.sum(np.abs(w_H))), 2),
+            "contribution_to_diff": round(float(np.sum(per_prot_diff[is_4])), 5),
+            "pct_of_net_diff": round(100.0 * float(np.sum(per_prot_diff[is_4]) / total_w_diff), 2),
+        },
+        "remaining_352_proteins": {
+            "n_proteins": int(is_352.sum()),
+            "pct_of_abs_weights": round(100.0 * float(np.sum(np.abs(w_H[is_352])) / np.sum(np.abs(w_H))), 2),
+            "contribution_to_diff": round(float(np.sum(per_prot_diff[is_352])), 5),
+            "pct_of_net_diff": round(100.0 * float(np.sum(per_prot_diff[is_352]) / total_w_diff), 2),
+        },
+    }
 
     # Direct US vs. Italy cases adjusted for age, sex, and diagnosis (hEDS vs HSD)
     cases_only = pmeta[pmeta["is_case"] == 1].copy()
@@ -457,16 +496,23 @@ def main():
     n_ctrls_qc = int(((pmeta["is_case"] == 0) & pmeta["qc_all_pass"]).sum())
     n_usa_female = int(((pmeta["site"] == "USA") & (pmeta["sex"] == "F")).sum())
 
-    # 5. EXACT 424-ASSAY HC3 OLS MODELS (Pooled & Italy-Only; Unadjusted & 3-Marker Adjusted)
-    def run_424_ols(mask_sub: np.ndarray, adjust_hemo: bool):
-        sub_p = pmeta.loc[mask_sub]
+    # 5. EXACT 424-ASSAY (and 421-ASSAY excl. index) HC3 OLS MODELS (Pooled, Italy, QC-Probands+Plate, Italy QC-Probands+Plate)
+    def run_424_ols(mask_sub: np.ndarray, adjust_hemo: bool, adjust_plate: bool = False):
+        sub_p = pmeta.loc[mask_sub].reset_index(drop=True)
         x_case = sub_p["is_case"].values.astype(float)
         x_hemo = sub_p["hemo_idx"].values.astype(float)
+        cols_X = [np.ones(len(sub_p)), x_case]
+        if adjust_hemo:
+            cols_X.append(x_hemo)
+        if adjust_plate:
+            p_dum = pd.get_dummies(sub_p["plate"], drop_first=True, dtype=float).values
+            if p_dum.shape[1] > 0:
+                cols_X.append(p_dum)
+        X_full = np.column_stack(cols_X)
         rows_out = []
         for _, r in cinq.iterrows():
             y = mat[mask_sub, int(r["col_idx"])]
-            X = np.column_stack([np.ones(len(y)), x_case, x_hemo]) if adjust_hemo else np.column_stack([np.ones(len(y)), x_case])
-            fit = ols_hc3(y, X)
+            fit = ols_hc3(y, X_full)
             rows_out.append({
                 "gene": r["Official Protein symbol"],
                 "assay": r["Assay"],
@@ -481,16 +527,46 @@ def main():
             })
         df_o = pd.DataFrame(rows_out)
         df_o["q_424"] = bh_fdr(df_o["p"].values)
+        # Also compute 421-assay FDR excluding the 3 index markers (CA1, CA2, BLVRB) to remove self-adjustment concern
+        non_idx = ~df_o["uniprot"].isin(HEMOLYSIS_INDEX_UNIPROTS)
+        q421 = np.full(len(df_o), np.nan)
+        q421[non_idx] = bh_fdr(df_o.loc[non_idx, "p"].values)
+        df_o["q_421"] = q421
         df_o = df_o.sort_values("p").reset_index(drop=True)
         return df_o
 
     mask_all = np.ones(len(pmeta), dtype=bool)
     mask_ita = (pmeta["site"] == "ITA").values  # 88 ITA cases + 176 ITA controls = 264
+    mask_qc_prob = (pmeta["qc_all_pass"] & ((pmeta["is_case"] == 0) | pmeta["is_proband"])).values
+    mask_ita_qc_prob = mask_ita & mask_qc_prob
 
     ols_pool_unadj = run_424_ols(mask_all, adjust_hemo=False)
     ols_pool_adj = run_424_ols(mask_all, adjust_hemo=True)
     ols_ita_unadj = run_424_ols(mask_ita, adjust_hemo=False)
     ols_ita_adj = run_424_ols(mask_ita, adjust_hemo=True)
+    ols_qcp_unadj = run_424_ols(mask_qc_prob, adjust_hemo=False, adjust_plate=True)
+    ols_qcp_adj = run_424_ols(mask_qc_prob, adjust_hemo=True, adjust_plate=True)
+    ols_iqcp_unadj = run_424_ols(mask_ita_qc_prob, adjust_hemo=False, adjust_plate=True)
+    ols_iqcp_adj = run_424_ols(mask_ita_qc_prob, adjust_hemo=True, adjust_plate=True)
+
+    # Cinquina top-3 classifier proteins (MYOC, NUDT5, CLEC10A): unadjusted vs index-adjusted HC3
+    top3_clf = []
+    for g in ["MYOC", "NUDT5", "CLEC10A"]:
+        ru = ols_pool_unadj[ols_pool_unadj["gene"] == g].iloc[0]
+        ra = ols_pool_adj[ols_pool_adj["gene"] == g].iloc[0]
+        rc = cinq[cinq["Official Protein symbol"] == g].iloc[0]
+        atten_pct = 100.0 * (1.0 - (ra["beta"] / ru["beta"])) if ru["beta"] != 0 else np.nan
+        top3_clf.append({
+            "gene": g,
+            "unadj_beta": round(float(ru["beta"]), 4),
+            "unadj_q_424": float(ru["q_424"]),
+            "adj_beta": round(float(ra["beta"]), 4),
+            "adj_ci": [round(float(ra["ci_lo"]), 4), round(float(ra["ci_hi"]), 4)],
+            "adj_p": float(ra["p"]),
+            "adj_q_424": float(ra["q_424"]),
+            "attenuation_pct": round(float(atten_pct), 1),
+            "ctrl_pearson_r": round(float(rc["ctrl_hemo_pearson_r"]), 4),
+        })
 
     # Extract key candidates from Candia & OLS models
     key_genes = ["MYOC", "CA14", "CLEC10A", "EGFL7", "COMP", "CA1", "CA2", "BLVRB"]
@@ -528,7 +604,7 @@ def main():
                 "pval": float(r0["candia_pval_min"]),
                 "padj": float(r0["candia_padj_min"]),
                 "sig_bonf_up": bool(r0["candia_sig_bonf_up"]),
-                "rbc_flag": bool(r0["candia_rbc_flag"]),
+                "rbc_flag": bool(r0["candia_rbc_flag"]) if rbc_file_present else None,
             }
         key_summary.append(entry)
 
@@ -554,6 +630,7 @@ def main():
             "bonferroni_threshold": bonf_thresh,
             "matched_unique_uniprots_excl_index": int(len(u_noci)),
             "matched_strict_1to1_excl_index": int(len(u_strict)),
+            "rbc_annotation_file_present": rbc_file_present,
             "missing_standardized_values_in_397_score": n_missing_z,
         },
         "group_enrichment_unique_uniprot": summary_unique,
@@ -592,6 +669,16 @@ def main():
                 "ci_hi": round(float(fit_qc_prob_plate["ci_hi"][1]), 4),
                 "p": float(fit_qc_prob_plate["p"][1]),
             },
+            "qc_pass_probands_plate_and_3marker_adjusted": {
+                "n_probands": n_probands_qc,
+                "n_controls": n_ctrls_qc,
+                "beta": round(float(fit_qc_prob_plate_adj3["beta"][1]), 4),
+                "se": round(float(fit_qc_prob_plate_adj3["se"][1]), 4),
+                "ci_lo": round(float(fit_qc_prob_plate_adj3["ci_lo"][1]), 4),
+                "ci_hi": round(float(fit_qc_prob_plate_adj3["ci_hi"][1]), 4),
+                "p": float(fit_qc_prob_plate_adj3["p"][1]),
+            },
+            "score_decomposition": score_decomp,
             "us_vs_italy_cases_age_sex_dx_adjusted": {
                 "n": int(fit_us_ita_3m_adj["n"]),
                 "three_marker_beta": round(float(fit_us_ita_3m_adj["beta"][1]), 4),
@@ -605,11 +692,20 @@ def main():
         "hc3_ols_424_fdr_collapse": {
             "pooled_unadj_fdr_n": int((ols_pool_unadj["q_424"] < 0.05).sum()),
             "pooled_hemo_adj_fdr_n": int((ols_pool_adj["q_424"] < 0.05).sum()),
+            "pooled_excl_3index_421_unadj_fdr_n": int((ols_pool_unadj["q_421"] < 0.05).sum()),
+            "pooled_excl_3index_421_hemo_adj_fdr_n": int((ols_pool_adj["q_421"] < 0.05).sum()),
             "pooled_hemo_adj_survivors": ols_pool_adj[ols_pool_adj["q_424"] < 0.05][["gene", "beta", "se", "ci_lo", "ci_hi", "p", "q_424"]].to_dict(orient="records"),
             "italy_only_unadj_fdr_n": int((ols_ita_unadj["q_424"] < 0.05).sum()),
             "italy_only_hemo_adj_fdr_n": int((ols_ita_adj["q_424"] < 0.05).sum()),
             "italy_only_hemo_adj_top5": ols_ita_adj.head(5)[["gene", "beta", "se", "ci_lo", "ci_hi", "p", "q_424"]].to_dict(orient="records"),
+            "qc_probands_plate_unadj_fdr_n": int((ols_qcp_unadj["q_424"] < 0.05).sum()),
+            "qc_probands_plate_hemo_adj_fdr_n": int((ols_qcp_adj["q_424"] < 0.05).sum()),
+            "qc_probands_plate_survivors": ols_qcp_adj[ols_qcp_adj["q_424"] < 0.05][["gene", "beta", "se", "ci_lo", "ci_hi", "p", "q_424"]].to_dict(orient="records"),
+            "italy_qc_probands_plate_unadj_fdr_n": int((ols_iqcp_unadj["q_424"] < 0.05).sum()),
+            "italy_qc_probands_plate_hemo_adj_fdr_n": int((ols_iqcp_adj["q_424"] < 0.05).sum()),
+            "italy_qc_probands_plate_survivors": ols_iqcp_adj[ols_iqcp_adj["q_424"] < 0.05][["gene", "beta", "se", "ci_lo", "ci_hi", "p", "q_424"]].to_dict(orient="records"),
         },
+        "cinquina_top3_classifier_proteins": top3_clf,
         "key_biomarkers": key_summary,
     }
 

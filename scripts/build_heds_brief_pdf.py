@@ -3,11 +3,22 @@
 import argparse
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 import markdown
 
-CHROME = os.environ.get("CHROME_BIN", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+def _find_chrome() -> str:
+    env = os.environ.get("CHROME_BIN")
+    if env:
+        return env
+    for cand in ("chromium", "chromium-browser", "google-chrome", "chrome"):
+        found = shutil.which(cand)
+        if found:
+            return found
+    return "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+CHROME = _find_chrome()
 
 
 def latex_to_html(text: str) -> str:
@@ -63,7 +74,7 @@ blockquote {{ margin: 7px 0; padding: 6px 9px; background: #F0FDFA; border-left:
 blockquote p {{ margin: 0; }}
 .footer {{ margin-top: 8px; padding-top: 5px; border-top: 1px solid #CBD5E1; font-size: 7.0pt; color: #64748B; text-align: center; }}
 </style></head><body>{body}
-<div class="footer">Exploratory Computational Research Only · Full V3 Technical Report, Appendix &amp; Portable Scripts: https://github.com/barber5/heds</div>
+<div class="footer">Exploratory Computational Research Only · Full Technical Report, Appendix &amp; Portable Scripts: https://github.com/barber5/heds</div>
 </body></html>"""
     html_path = args.out_pdf.with_suffix(".tmp.html")
     html_path.write_text(html, encoding="utf-8")

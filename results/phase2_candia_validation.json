@@ -27,6 +27,7 @@
     "bonferroni_threshold": 3.3967391304347826e-05,
     "matched_unique_uniprots_excl_index": 400,
     "matched_strict_1to1_excl_index": 397,
+    "rbc_annotation_file_present": true,
     "missing_standardized_values_in_397_score": 6
   },
   "group_enrichment_unique_uniprot": {
@@ -263,6 +264,36 @@
       "ci_hi": 0.4264,
       "p": 2.1881726253210058e-06
     },
+    "qc_pass_probands_plate_and_3marker_adjusted": {
+      "n_probands": 143,
+      "n_controls": 169,
+      "beta": 0.0715,
+      "se": 0.0422,
+      "ci_lo": -0.0112,
+      "ci_hi": 0.1541,
+      "p": 0.090173033972078
+    },
+    "score_decomposition": {
+      "total_case_ctrl_diff": 0.27406,
+      "matched_41_exp_increases": {
+        "n_proteins": 41,
+        "pct_of_abs_weights": 61.43,
+        "contribution_to_diff": 0.2418,
+        "pct_of_net_diff": 88.23
+      },
+      "other_4_published_increases": {
+        "n_proteins": 4,
+        "pct_of_abs_weights": 0.33,
+        "contribution_to_diff": 0.00085,
+        "pct_of_net_diff": 0.31
+      },
+      "remaining_352_proteins": {
+        "n_proteins": 352,
+        "pct_of_abs_weights": 38.25,
+        "contribution_to_diff": 0.03141,
+        "pct_of_net_diff": 11.46
+      }
+    },
     "us_vs_italy_cases_age_sex_dx_adjusted": {
       "n": 176,
       "three_marker_beta": 0.2234,
@@ -282,6 +313,8 @@
   "hc3_ols_424_fdr_collapse": {
     "pooled_unadj_fdr_n": 65,
     "pooled_hemo_adj_fdr_n": 2,
+    "pooled_excl_3index_421_unadj_fdr_n": 61,
+    "pooled_excl_3index_421_hemo_adj_fdr_n": 2,
     "pooled_hemo_adj_survivors": [
       {
         "gene": "MYOC",
@@ -350,8 +383,78 @@
         "p": 0.0014743769363637369,
         "q_424": 0.11388819460654356
       }
+    ],
+    "qc_probands_plate_unadj_fdr_n": 60,
+    "qc_probands_plate_hemo_adj_fdr_n": 1,
+    "qc_probands_plate_survivors": [
+      {
+        "gene": "MYOC",
+        "beta": -0.4825357908771766,
+        "se": 0.07886404071754659,
+        "ci_lo": -0.6371064703588682,
+        "ci_hi": -0.3279651113954849,
+        "p": 9.441401821564758e-10,
+        "q_424": 4.0031543723434574e-07
+      }
+    ],
+    "italy_qc_probands_plate_unadj_fdr_n": 7,
+    "italy_qc_probands_plate_hemo_adj_fdr_n": 1,
+    "italy_qc_probands_plate_survivors": [
+      {
+        "gene": "MYOC",
+        "beta": -0.5127006146730544,
+        "se": 0.11173514339990163,
+        "ci_lo": -0.7316974715442799,
+        "ci_hi": -0.2937037578018289,
+        "p": 4.463675061429559e-06,
+        "q_424": 0.001892598226046133
+      }
     ]
   },
+  "cinquina_top3_classifier_proteins": [
+    {
+      "gene": "MYOC",
+      "unadj_beta": -0.4634,
+      "unadj_q_424": 1.5313232859575177e-08,
+      "adj_beta": -0.4867,
+      "adj_ci": [
+        -0.6298,
+        -0.3437
+      ],
+      "adj_p": 2.5733618388684867e-11,
+      "adj_q_424": 1.0911054196802383e-08,
+      "attenuation_pct": -5.0,
+      "ctrl_pearson_r": -0.0676
+    },
+    {
+      "gene": "NUDT5",
+      "unadj_beta": 0.4777,
+      "unadj_q_424": 7.847982903394161e-05,
+      "adj_beta": 0.0863,
+      "adj_ci": [
+        -0.0062,
+        0.1789
+      ],
+      "adj_p": 0.06760057148715924,
+      "adj_q_424": 0.5849518838888882,
+      "attenuation_pct": 81.9,
+      "ctrl_pearson_r": 0.8817
+    },
+    {
+      "gene": "CLEC10A",
+      "unadj_beta": -0.2127,
+      "unadj_q_424": 0.0008361227289970187,
+      "adj_beta": -0.2029,
+      "adj_ci": [
+        -0.3086,
+        -0.0971
+      ],
+      "adj_p": 0.00016931062266568663,
+      "adj_q_424": 0.035893852005125564,
+      "attenuation_pct": 4.6,
+      "ctrl_pearson_r": -0.0766
+    }
+  ],
   "key_biomarkers": [
     {
       "gene": "MYOC",

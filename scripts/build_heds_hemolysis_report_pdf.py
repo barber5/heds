@@ -3,11 +3,22 @@
 import argparse
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 import markdown
 
-CHROME = os.environ.get("CHROME_BIN", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+def _find_chrome() -> str:
+    env = os.environ.get("CHROME_BIN")
+    if env:
+        return env
+    for cand in ("chromium", "chromium-browser", "google-chrome", "chrome"):
+        found = shutil.which(cand)
+        if found:
+            return found
+    return "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+CHROME = _find_chrome()
 
 
 def latex_to_html(text: str) -> str:
