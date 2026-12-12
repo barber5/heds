@@ -70,14 +70,16 @@ def main():
         gene_to_oid.setdefault(r["gene"], r["olink_id"])
     npx.columns = qc_meta["olink_id"].values
 
-    # Verify site ITA vs USA via CXCL9
-    cxcl9 = npx[gene_to_oid["CXCL9"]]
-    ita_low = abs(cxcl9.loc[[f"P{k}" for k in range(1, 45)]].median() - 5.44109) < 0.01
+    # Author-verified site mapping (Cinquina et al. Methods & MOESM6 Additional Table 4):
+    # P1-P44 & H1-H44 = Italy (all 10 male HSD participants reside in H1-H44);
+    # P45-P88 & H45-H88 = USA (home blood draws); C1-C176 = Italian controls.
     samp["site"] = [
-        ("ITA" if samp.loc[s, "num"] <= 44 else "USA") if (s.startswith(("P", "H")) and ita_low)
-        else (("USA" if samp.loc[s, "num"] <= 44 else "ITA") if s.startswith(("P", "H")) else "CTRL")
+        ("ITA" if samp.loc[s, "num"] <= 44 else "USA") if s.startswith(("P", "H")) else "CTRL_ITA"
         for s in samp.index
     ]
+    n_male_h_low = int((samp.loc[[f"H{k}" for k in range(1, 45)], "is_female"] == 0).sum())
+    n_male_h_high = int((samp.loc[[f"H{k}" for k in range(45, 89)], "is_female"] == 0).sum())
+    print(f"Verified MOESM6 site check: male HSD in H1-H44 (Italy) = {n_male_h_low}, in H45-H88 (USA) = {n_male_h_high}")
 
     # Hemolysis Index = mean Z of CA1, CA2, BLVRB across all 352 samples
     hemo_cols = [npx[gene_to_oid[g]] for g in ["CA1", "CA2", "BLVRB"]]
@@ -155,6 +157,72 @@ def main():
     print(f"  Country split (hEDS vs HSD): Italy g = {g_ita_c:+.3f} | USA g = {g_usa_c:+.3f}")
     print(f"  Full Covariate-Adjusted OLS (Age + Sex + Country + Hemolysis): beta = {mod.params['is_heds']:+.3f}, p = {mod.pvalues['is_heds']:.2e}")
     print(f"  Unrelated Probands Only (n={len(dfm_p)}, Age + Sex + Country + Hemolysis): beta = {mod_p.params['is_heds']:+.3f}, p = {mod_p.pvalues['is_heds']:.2e}")
+
+    # Also compute Italy-only (n=88 Italian cases vs n=176 Italian controls) 424-assay hemolysis-adjusted scan!
+    ita_sub = samp[samp["site"].isin(["ITA", "CTRL_ITA"])].copy()
+    ita_sub["is_aff"] = (ita_sub["group"] != "CTRL").astype(float)
+    ita_rows = []
+    for _, r in qc_meta.iterrows():
+        y = npx.loc[ita_sub.index, r["olink_id"]]
+        dfm = pd.DataFrame({"y": y, "aff": ita_sub["is_aff"], "hemo": ita_sub["hemo"]}).dropna()
+        mod = sm.OLS(dfm["y"], sm.add_constant(dfm[["aff", "hemo"]])).fit(cov_type="HC3")
+        ita_rows.append({"gene": r["gene"], "b": float(mod.params["aff"]), "p": float(mod.pvalues["aff"])})
+    ita_df = pd.DataFrame(ita_rows)
+    # BH-FDR across 424 assays
+    p_arr = ita_df["p"].values
+    ord_i = np.argsort(p_arr)
+    q_arr = np.empty_like(p_arr)
+    for rk, idx in enumerate(ord_i, 1):
+        q_arr[idx] = min(1.0, p_arr[idx] * len(p_arr) / rk)
+    for i in range(len(p_arr) - 2, -1, -1):
+        q_arr[ord_i[i]] = min(q_arr[ord_i[i]], q_arr[ord_i[i + 1]])
+    ita_df["q_424"] = q_arr
+    print("\n=== ITALY-ONLY CASES (n=88) vs ITALIAN CONTROLS (n=176): HEMOLYSIS-ADJUSTED 424-ASSAY TOP HITS ===")
+    for _, r in ita_df.sort_values("p").head(8).iterrows():
+        print(f"  {r['gene']:10s} beta={r['b']:+.3f} p={r['p']:.2e} q_424={r['q_424']:.5f}")
+    # Also check hemolysis index by corrected site vs Italian controls
+    g_hemo_ita = hedges_g(samp[samp["site"]=="ITA"]["hemo"], samp[samp["site"]=="CTRL_ITA"]["hemo"])
+    g_hemo_usa = hedges_g(samp[samp["site"]=="USA"]["hemo"], samp[samp["site"]=="CTRL_ITA"]["hemo"])
+    print(f"\nCorrected Erythrocyte Hemolysis Index vs Italian Controls: Italy cases g={g_hemo_ita:+.3f}, US home-draw cases g={g_hemo_usa:+.3f}")
+
+    # Full 424-assay hEDS vs HSD (Age + Sex + Country + Hemolysis) BH-FDR check!
+    hvh_rows = []
+    for _, r in qc_meta.iterrows():
+        dfm = pts.copy()
+        dfm["y"] = npx.loc[dfm.index, r["olink_id"]]
+        dfm["is_heds"] = (dfm["group"] == "hEDS").astype(float)
+        dfm["is_usa"] = (dfm["site"] == "USA").astype(float)
+        dfm_c = dfm.dropna(subset=["y", "is_heds", "age", "is_female", "is_usa", "hemo"])
+        mod = sm.OLS(dfm_c["y"], sm.add_constant(dfm_c[["is_heds", "age", "is_female", "is_usa", "hemo"]])).fit(cov_type="HC3")
+        hvh_rows.append({"gene": r["gene"], "b": float(mod.params["is_heds"]), "p": float(mod.pvalues["is_heds"])})
+    hvh_df = pd.DataFrame(hvh_rows)
+    p2 = hvh_df["p"].values
+    o2 = np.argsort(p2)
+    q2 = np.empty_like(p2)
+    for rk, idx in enumerate(o2, 1):
+        q2[idx] = min(1.0, p2[idx] * len(p2) / rk)
+    for i in range(len(p2) - 2, -1, -1):
+        q2[o2[i]] = min(q2[o2[i]], q2[o2[i + 1]])
+    hvh_df["q_424"] = q2
+    print("\n=== FULL 424-ASSAY hEDS vs HSD (Age+Sex+Site+Hemo) TOP 5 ===")
+    for _, r in hvh_df.sort_values("p").head(5).iterrows():
+        print(f"  {r['gene']:10s} beta={r['b']:+.3f} p={r['p']:.5f} q_424={r['q_424']:.3f}")
+
+    # Within-country adjusted p-values for COMP and 6-protein composite + in-sample rank AUC!
+    from scipy.stats import rankdata
+    for label, vals in [("COMP", npx[gene_to_oid["COMP"]]), ("6-Protein Composite", comp_score)]:
+        yh, ys = vals[samp["group"]=="hEDS"].dropna(), vals[samp["group"]=="HSD"].dropna()
+        u_stat, _ = stats.mannwhitneyu(ys, yh)
+        auc = u_stat / (len(yh) * len(ys))
+        site_ps = {}
+        for st in ["ITA", "USA"]:
+            dfs = pts[pts["site"] == st].copy()
+            dfs["y"] = vals.loc[dfs.index]
+            dfs["is_heds"] = (dfs["group"] == "hEDS").astype(float)
+            dfs = dfs.dropna(subset=["y", "is_heds", "age", "is_female", "hemo"])
+            ms = sm.OLS(dfs["y"], sm.add_constant(dfs[["is_heds", "age", "is_female", "hemo"]])).fit(cov_type="HC3")
+            site_ps[st] = round(float(ms.pvalues["is_heds"]), 4)
+        print(f"  {label:20s}: in-sample rank AUC = {auc:.3f} | adjusted within-country p: Italy={site_ps['ITA']}, USA={site_ps['USA']}")
 
 if __name__ == "__main__":
     main()

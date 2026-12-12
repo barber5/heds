@@ -1,0 +1,298 @@
+{
+  "source_candia": {
+    "citation": "Candia J, Fantoni G, Moaddel R, et al. J Proteome Res 2025; PMID: 40249843; PMC12053949",
+    "osf_doi": "10.17605/OSF.IO/9RWSQ",
+    "file": "RESULTS/Olink_lme4_H.txt",
+    "n_candia_assays": 1472,
+    "bonferroni_threshold": 3.3967391304347826e-05
+  },
+  "matching": {
+    "cinquina_qc_assays": 424,
+    "matched_total_rows": 403,
+    "matched_unique_uniprots_excl_index": 400,
+    "matched_strict_1to1_excl_index": 397,
+    "excluded_index_markers": [
+      "BLVRB",
+      "CA1",
+      "CA2"
+    ]
+  },
+  "group_enrichment_unique_uniprot": {
+    "published_up": {
+      "label": "Published hEDS/HSD increases (excl. CA1/CA2/BLVRB)",
+      "n_matched": 45,
+      "candia_bonf_up_n": 41,
+      "candia_bonf_up_pct": 91.11,
+      "candia_fdr_up_n": 42,
+      "candia_fdr_up_pct": 93.33,
+      "median_candia_H": 2.2079
+    },
+    "other_positive": {
+      "label": "Other proteins with positive case-control median difference",
+      "n_matched": 167,
+      "candia_bonf_up_n": 33,
+      "candia_bonf_up_pct": 19.76,
+      "candia_fdr_up_n": 45,
+      "candia_fdr_up_pct": 26.95,
+      "median_candia_H": 0.0232
+    },
+    "published_down": {
+      "label": "Published hEDS/HSD decreases",
+      "n_matched": 19,
+      "candia_bonf_up_n": 1,
+      "candia_bonf_up_pct": 5.26,
+      "candia_fdr_up_n": 2,
+      "candia_fdr_up_pct": 10.53,
+      "median_candia_H": -0.0061
+    },
+    "other_negative": {
+      "label": "Other proteins with negative/zero case-control median difference",
+      "n_matched": 169,
+      "candia_bonf_up_n": 17,
+      "candia_bonf_up_pct": 10.06,
+      "candia_fdr_up_n": 30,
+      "candia_fdr_up_pct": 17.75,
+      "median_candia_H": 0.005
+    }
+  },
+  "group_enrichment_strict_1to1_uniprot": {
+    "n_total": 397,
+    "published_up": {
+      "label": "Published hEDS/HSD increases (strict 1:1 UniProt, excl. CA1/CA2/BLVRB)",
+      "n_matched": 45,
+      "candia_bonf_up_n": 41,
+      "candia_bonf_up_pct": 91.11,
+      "candia_fdr_up_n": 42,
+      "candia_fdr_up_pct": 93.33,
+      "median_candia_H": 2.2079
+    },
+    "other_positive": {
+      "label": "Other proteins with positive median difference (strict 1:1)",
+      "n_matched": 167,
+      "candia_bonf_up_n": 33,
+      "candia_bonf_up_pct": 19.76,
+      "candia_fdr_up_n": 45,
+      "candia_fdr_up_pct": 26.95,
+      "median_candia_H": 0.0232
+    },
+    "published_down": {
+      "label": "Published hEDS/HSD decreases (strict 1:1)",
+      "n_matched": 19,
+      "candia_bonf_up_n": 1,
+      "candia_bonf_up_pct": 5.26,
+      "candia_fdr_up_n": 2,
+      "candia_fdr_up_pct": 10.53,
+      "median_candia_H": -0.0061
+    },
+    "other_negative": {
+      "label": "Other proteins with negative/zero median difference (strict 1:1)",
+      "n_matched": 166,
+      "candia_bonf_up_n": 16,
+      "candia_bonf_up_pct": 9.64,
+      "candia_fdr_up_n": 29,
+      "candia_fdr_up_pct": 17.47,
+      "median_candia_H": 0.0051
+    }
+  },
+  "fisher_tests_unique_uniprot": {
+    "pub_up_vs_other_pos_bonf": {
+      "odds_ratio": 41.62,
+      "p_value": 6.4062438112837565e-19
+    },
+    "pub_up_vs_other_pos_fdr": {
+      "odds_ratio": 37.96,
+      "p_value": 1.5534091417738355e-16
+    },
+    "pub_up_vs_pub_down_bonf": {
+      "odds_ratio": 184.5,
+      "p_value": 3.540989857331859e-11
+    }
+  },
+  "cross_study_correlations": {
+    "ctrl_hemo_r_vs_candia_H": {
+      "spearman_r": 0.4855,
+      "p_value": 4.752804064543094e-25,
+      "n": 400
+    },
+    "case_ctrl_diff_vs_candia_H": {
+      "spearman_r": 0.3769,
+      "p_value": 5.994500682477888e-15,
+      "n": 400
+    }
+  },
+  "key_biomarkers_in_candia": [
+    {
+      "gene": "MYOC",
+      "UniProt": "Q99972",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": -0.0549,
+      "candia_H_slope": 0.0825,
+      "candia_pval": 0.0526849322649711,
+      "candia_padj": 0.106968579715914,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "CLEC10A",
+      "UniProt": "Q8IUN9",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": -0.0729,
+      "candia_H_slope": -0.0721,
+      "candia_pval": 0.0962776201567721,
+      "candia_padj": 0.180766143967817,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "CA14",
+      "UniProt": "Q9ULX7",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": -0.0964,
+      "candia_H_slope": -0.011,
+      "candia_pval": 0.742617844477921,
+      "candia_padj": 0.841620229307035,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "COMP",
+      "UniProt": "P49747",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": 0.0596,
+      "candia_H_slope": -0.0061,
+      "candia_pval": 0.830952025300007,
+      "candia_padj": 0.896745880675667,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "THBS4",
+      "UniProt": "P35443",
+      "cinquina_result": "Not Significant",
+      "cinquina_ctrl_hemo_r": 0.1304,
+      "candia_H_slope": 0.0031,
+      "candia_pval": 0.916998058178886,
+      "candia_padj": 0.948648272999458,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "CILP",
+      "in_candia": false
+    },
+    {
+      "gene": "CHAD",
+      "in_candia": false
+    },
+    {
+      "gene": "CRTAC1",
+      "UniProt": "Q9NQ79",
+      "cinquina_result": "Not Significant",
+      "cinquina_ctrl_hemo_r": -0.1015,
+      "candia_H_slope": -0.1299,
+      "candia_pval": 5.8947248866813e-07,
+      "candia_padj": 1.78539815497837e-06,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "TNXB",
+      "UniProt": "P22105",
+      "cinquina_result": "Not Significant",
+      "cinquina_ctrl_hemo_r": -0.0446,
+      "candia_H_slope": -0.0411,
+      "candia_pval": 0.0245134944743795,
+      "candia_padj": 0.0529088912995405,
+      "candia_sig_bonf_up": false,
+      "candia_sig_fdr_up": false
+    },
+    {
+      "gene": "CA1",
+      "UniProt": "P00915",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": 0.9408,
+      "candia_H_slope": 3.0309,
+      "candia_pval": 3.85565344661317e-54,
+      "candia_padj": 9.459203122357651e-52,
+      "candia_sig_bonf_up": true,
+      "candia_sig_fdr_up": true
+    },
+    {
+      "gene": "CA2",
+      "UniProt": "P00918",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": 0.9593,
+      "candia_H_slope": 1.1928,
+      "candia_pval": 1.40370459193873e-30,
+      "candia_padj": 1.93107771900356e-29,
+      "candia_sig_bonf_up": true,
+      "candia_sig_fdr_up": true
+    },
+    {
+      "gene": "BLVRB",
+      "UniProt": "P30043",
+      "cinquina_result": "Significant",
+      "cinquina_ctrl_hemo_r": 0.9304,
+      "candia_H_slope": 3.0817,
+      "candia_pval": 7.323884011369571e-52,
+      "candia_padj": 9.80068842248727e-50,
+      "candia_sig_bonf_up": true,
+      "candia_sig_fdr_up": true
+    }
+  ],
+  "unmatched_published_up_proteins": [
+    {
+      "Assay": "PTPRJ",
+      "Official Protein symbol": "PTPRJ",
+      "UniProt ID": "Q12913"
+    },
+    {
+      "Assay": "TOP2B",
+      "Official Protein symbol": "TOP2B",
+      "UniProt ID": "Q02880"
+    }
+  ],
+  "published_up_not_bonf_sig_in_candia": [
+    {
+      "Assay": "sFRP-3",
+      "Official Protein symbol": "FRZB",
+      "UniProt ID": "Q92765",
+      "candia_H_mean": -0.0098155555555556,
+      "candia_pval_min": 0.777515454496974,
+      "candia_padj_min": 0.864484364715681
+    },
+    {
+      "Assay": "MAGED1",
+      "Official Protein symbol": "MAGED1",
+      "UniProt ID": "Q9Y5V3",
+      "candia_H_mean": 0.441306666666668,
+      "candia_pval_min": 5.14338747262989e-05,
+      "candia_padj_min": 0.0001444859992311
+    },
+    {
+      "Assay": "FCER2",
+      "Official Protein symbol": "FCER2",
+      "UniProt ID": "P06734",
+      "candia_H_mean": 0.0311133333333339,
+      "candia_pval_min": 0.426545102827064,
+      "candia_padj_min": 0.603871496471195
+    },
+    {
+      "Assay": "HAVCR2",
+      "Official Protein symbol": "HAVCR2",
+      "UniProt ID": "Q8TDQ0",
+      "candia_H_mean": 0.0359866666666673,
+      "candia_pval_min": 0.388583972919829,
+      "candia_padj_min": 0.564655091942733
+    }
+  ],
+  "published_down_bonf_sig_in_candia": [
+    {
+      "Assay": "MCP-2",
+      "Official Protein symbol": "CCL8",
+      "UniProt ID": "P80075",
+      "candia_H_mean": 0.280342222222222,
+      "candia_pval_min": 7.23872573701234e-08
+    }
+  ]
+}

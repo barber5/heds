@@ -14,12 +14,12 @@ def latex_to_html(text):
         s = m.group(1)
         s = re.sub(r"\\text\{([^}]+)\}", r"\1", s)
         s = s.replace(r"\times", "&times;").replace(r"\beta", "<i>&beta;</i>").replace(r"\tau", "<i>&tau;</i>")
-        s = s.replace(r"\ge", "&ge;").replace(r"\le", "&le;")
+        s = s.replace(r"\pm", "&plusmn;").replace(r"\to", "&rarr;").replace(r"\ge", "&ge;").replace(r"\le", "&le;")
         s = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", s)
         s = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", s)
         s = re.sub(r"\^([0-9\-]+)", r"<sup>\1</sup>", s)
         s = re.sub(r"_([a-zA-Z0-9]+)", r"<sub>\1</sub>", s)
-        s = re.sub(r"(?<![A-Za-z0-9/<&;])([pqgr])(?![A-Za-z0-9>])", r"<i>\1</i>", s)
+        s = re.sub(r"(?<![A-Za-z0-9/<&;])([pqgrH])(?![A-Za-z0-9>])", r"<i>\1</i>", s)
         return s
     parts = re.split(r"(`[^`]+`)", text)
     for i in range(0, len(parts), 2):
@@ -51,7 +51,7 @@ tbody tr:nth-child(even) {{ background: #F8FAFC; }}
 tbody tr:last-child {{ background: #F0F9FF; font-weight: 600; }}
 .footer {{ margin-top: 6px; padding-top: 4px; border-top: 1px solid #CBD5E1; font-size: 6.7pt; color: #64748B; text-align: center; }}
 </style></head><body>{body}
-<div class="footer">Exploratory Computational Research Only · Full 19-Dataset Technical Monograph &amp; Reproducible Scripts: https://github.com/barber5/heds</div>
+<div class="footer">Exploratory Computational Research Only · Full V2 Hemolysis &amp; Proteomics Audit Report &amp; Reproducible Scripts: https://github.com/barber5/heds</div>
 </body></html>"""
     open(HTML_PATH, "w", encoding="utf-8").write(html)
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",

@@ -282,26 +282,14 @@ def audit_olink():
     npx.index = samp_df["sample_id"].values
     npx.columns = qc_meta["olink_id"].values
 
-    # Verify which P IDs are ITA vs USA by matching CXCL9 median in MOESM8 (5.44109 vs 5.03631)!
-    cxcl9_oid = qc_meta.loc[qc_meta["gene"] == "CXCL9", "olink_id"].values[0]
-    p_low = [f"P{k}" for k in range(1, 45)]
-    p_high = [f"P{k}" for k in range(45, 89)]
-    med_low = float(npx.loc[p_low, cxcl9_oid].median())
-    med_high = float(npx.loc[p_high, cxcl9_oid].median())
-    print(f"Verify ITA vs USA split via CXCL9 (MOESM8: ITA=5.441, USA=5.036): P1-P44 median={med_low:.5f}, P45-P88 median={med_high:.5f}")
-    # Also verify HSD via CLEC1B (MOESM8: ITA=11.66051, USA=11.28349)
-    clec_oid = qc_meta.loc[qc_meta["gene"] == "CLEC1B", "olink_id"].values[0]
-    h_low = [f"H{k}" for k in range(1, 45)]
-    h_high = [f"H{k}" for k in range(45, 89)]
-    print(f"Verify HSD ITA vs USA via CLEC1B (MOESM8: ITA=11.661, USA=11.283): H1-H44 median={npx.loc[h_low, clec_oid].median():.5f}, H45-H88 median={npx.loc[h_high, clec_oid].median():.5f}")
-
-    # Assign site for patients (P1-P44 & H1-H44 = ITA; P45-P88 & H45-H88 = USA) — verify match!
-    ita_is_low = abs(med_low - 5.44109) < 0.01
+    # Author-verified site mapping (Cinquina et al. Methods & MOESM6 Additional Table 4):
+    # P1-P44 & H1-H44 = Italy (all 10 male HSD participants are in H1-H44);
+    # P45-P88 & H45-H88 = USA (home blood draws); C1-C176 = Italian controls.
     def get_site(sid):
         n = int(sid[1:])
         if sid.startswith(("P", "H")):
-            return ("ITA" if n <= 44 else "USA") if ita_is_low else ("USA" if n <= 44 else "ITA")
-        return "CTRL"
+            return "ITA" if n <= 44 else "USA"
+        return "CTRL_ITA"
     samp_df["site"] = samp_df["sample_id"].map(get_site)
 
     # Check Olink QC Warning / Panel metadata or plate order (row order in MOESM4!)
